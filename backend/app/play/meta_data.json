@@ -1,0 +1,755 @@
+{
+ "roles": [
+  {
+   "name": "Warga Desa Pria",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.0,
+   "max_hp": 1.5,
+   "votes": 1,
+   "tagline": "Warga biasa yang makin tangguh setiap pagi.",
+   "skills": [
+    {
+     "name": "Regenerasi",
+     "kind": "pasif",
+     "text": "+0.1 HP setiap pagi."
+    },
+    {
+     "name": "Deteksi aktivitas",
+     "kind": "aktif",
+     "text": "Melihat semua pemain yang beraktivitas (hanya status aktif/tidak), lalu memilih satu untuk mengetahui aksi yang dilakukannya. Pemakaian: 1x."
+    }
+   ],
+   "althea_buff": "Regenerasi menjadi +0.2 HP setiap pagi.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Warga Desa Wanita",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Satu kali bisa menentukan siapa yang diusir desa.",
+   "skills": [
+    {
+     "name": "Override voting",
+     "kind": "voting",
+     "text": "Menentukan secara absolut pemain yang keluar; menggantikan hasil voting normal. Pemakaian: 1x."
+    }
+   ],
+   "althea_buff": "Dapat melakukan override voting 2 kali.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Penjaga",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.5,
+   "max_hp": 1.5,
+   "votes": 1,
+   "tagline": "Perisai desa dari serangan fisik.",
+   "skills": [
+    {
+     "name": "Perlindungan",
+     "kind": "aktif",
+     "text": "Melindungi satu pemain dari seluruh physical damage; tidak memblokir magic atau true damage."
+    }
+   ],
+   "althea_buff": "Dapat melindungi 2 pemain dalam satu malam.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Penerawang",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Mengintip identitas asli satu pemain tiap malam.",
+   "skills": [
+    {
+     "name": "Penerawangan",
+     "kind": "aktif",
+     "text": "Mengetahui role asli satu pemain."
+    }
+   ],
+   "althea_buff": "Dapat menerawang 2 pemain dalam satu malam.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Penyihir",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.0,
+   "max_hp": 1.5,
+   "votes": 1,
+   "tagline": "Peracik ramuan racun dan obat.",
+   "skills": [
+    {
+     "name": "Ramuan",
+     "kind": "aktif",
+     "text": "Racun memberi 2 magic damage; obat memulihkan 1 HP. Beberapa ramuan dapat digunakan bersamaan. Racun dan obat pada target sama saling membatalkan. Pemakaian: membuat satu ramuan per malam; stok dapat ditumpuk."
+    }
+   ],
+   "althea_buff": "Dapat membuat 2 ramuan dalam satu malam.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Pemburu",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.5,
+   "max_hp": 1.5,
+   "votes": 1,
+   "tagline": "Penembak jitu, tapi salah sasaran bisa fatal.",
+   "skills": [
+    {
+     "name": "Tembakan",
+     "kind": "aktif",
+     "text": "Menembak satu pemain dengan true damage. Jika target jahat/netral, target mati dan Pemburu hidup; jika target baik, keduanya mati."
+    }
+   ],
+   "althea_buff": "Dapat menembak 2 pemain dalam satu malam; jika salah satu atau keduanya salah sasaran (target tim baik), Pemburu ikut mati.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Dokter",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Penyembuh dengan hasil yang kadang tak terduga.",
+   "skills": [
+    {
+     "name": "Perawatan",
+     "kind": "aktif",
+     "text": "Menyembuhkan satu pemain sebesar nilai acak 0.2–0.7. Jika memilih belajar/tidak menyembuhkan, batas bawah naik 0.1 pada malam berikutnya; batas atas tetap 0.7."
+    }
+   ],
+   "althea_buff": "Dapat menyembuhkan 2 pemain dalam satu malam; nilai heal masing-masing diacak.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Mata-mata",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Menyusup untuk melihat siapa pelaku malam itu.",
+   "skills": [
+    {
+     "name": "Pengintaian",
+     "kind": "aktif",
+     "text": "Mengunjungi satu pemain. Jika target dibunuh malam itu, mengetahui seluruh pembunuh yang menyerangnya. Bagi tim jahat, Mata-mata dipersepsikan sebagai anggota tim jahat dan kunjungannya terlihat seperti tindakan menyerang. Tim jahat tidak dapat menyerang Mata-mata sampai Sorcerer mengungkap role aslinya."
+    }
+   ],
+   "althea_buff": "Dapat mengunjungi 2 pemain dalam satu malam.",
+   "win_condition": null,
+   "notes": [
+    "Jika Sorcerer mengetahui role Mata-mata melalui ramalan malam pertama (yang bersifat privat), apakah Sorcerer sendiri boleh menyerangnya pada malam itu, meskipun anggota tim jahat lain belum mengetahui identitasnya?"
+   ]
+  },
+  {
+   "name": "Dream Maker",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Mengubah satu malam menjadi mimpi.",
+   "skills": [
+    {
+     "name": "Malam mimpi",
+     "kind": "aktif",
+     "text": "Membatalkan seluruh aksi non-informasi malam itu; aksi informasi tetap memberikan informasi. Impostor dan Warga Desa Pria tidak terpengaruh karena aksi mereka bukan aksi malam. Pemakaian: 1x."
+    }
+   ],
+   "althea_buff": "Dapat membuat malam mimpi 2 kali.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Soulweaver",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 0.1,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Menarik satu jiwa kembali dari kematian.",
+   "skills": [
+    {
+     "name": "Kebangkitan",
+     "kind": "aktif",
+     "text": "Menghidupkan satu pemain mati dengan 0.1 HP. Soulweaver mendapat informasi siapa yang akan mati malam itu. Pemakaian: 1x."
+    }
+   ],
+   "althea_buff": "Dapat menghidupkan kembali 2 pemain.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Thorn",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 0.9,
+   "max_hp": 2.0,
+   "votes": 1,
+   "tagline": "Setiap serangan berbalik menyakiti penyerangnya.",
+   "skills": [
+    {
+     "name": "Duri pantul",
+     "kind": "pasif",
+     "text": "Setiap penyerang menerima pantulan sesuai damage yang diberikannya. Jika Thorn bertahan, pantulan tiap penyerang dibatasi HP Thorn sebelum serangan. Jika Thorn mati karena serangan gabungan, setiap penyerang menerima seluruh HP Thorn sebelum serangan; pantulan tidak dibagi. Pemakaian: setiap serangan."
+    }
+   ],
+   "althea_buff": "Damage pantulan menjadi 2 kali lipat.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Hakim",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Mempersempit voting menjadi sidang khusus.",
+   "skills": [
+    {
+     "name": "Sidang khusus",
+     "kind": "voting",
+     "text": "Memilih 2–4 kandidat; vote awal di-reset dan voting diulang hanya di antara kandidat. Semua pemain hidup wajib memilih kandidat. Pemakaian: 1x."
+    }
+   ],
+   "althea_buff": "Dapat mengadakan sidang 2 kali.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Victim",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Rela berkorban demi menyelamatkan yang akan mati.",
+   "skills": [
+    {
+     "name": "Pengorbanan",
+     "kind": "aktif",
+     "text": "Mengorbankan diri untuk menyelamatkan hanya pemain yang akan mati malam itu, termasuk pemain tim jahat. Setiap yang diselamatkan memiliki tepat 0.1 HP. Kematian akibat Impostor setelah voting tidak dapat diselamatkan. Victim tetap mati meskipun tidak ada yang diselamatkan. Pemakaian: 1x."
+    }
+   ],
+   "althea_buff": "Pada pengorbanan pertama Victim, Althea menggantikan Victim dan mati; Victim tetap hidup sehingga masih dapat melakukan satu pengorbanan berikutnya. Vote tambahan Althea ikut hangus.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Awakening",
+   "faction": "good",
+   "faction_label": "Tim Baik",
+   "hp": 1.0,
+   "max_hp": 1.5,
+   "votes": 1,
+   "tagline": "Mewarisi kekuatan rekan yang gugur.",
+   "skills": [
+    {
+     "name": "Pewarisan skill",
+     "kind": "pasif",
+     "text": "Mewarisi skill pemain tim baik yang mati, mengikuti cara penggunaan dan risikonya. Skill dapat disimpan dan dipilih; maksimal satu skill digunakan per malam (maksimal lima skill warisan karena total tim baik enam pemain termasuk Awakening). Skill pasif menjadi pasif permanen. Jika Awakening mati, seluruh skill warisan hilang dan tidak diwariskan lagi. Pemakaian: satu penggunaan per skill warisan; pasif permanen."
+    }
+   ],
+   "althea_buff": "Skill warisan dapat digunakan 2 kali dalam satu aktivasi.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Werewolf",
+   "faction": "evil",
+   "faction_label": "Tim Jahat",
+   "hp": 1.0,
+   "max_hp": 1.5,
+   "votes": 1,
+   "tagline": "Pemburu malam dengan serangan fisik.",
+   "skills": [
+    {
+     "name": "Serangan fisik",
+     "kind": "aktif",
+     "text": "Damage dasar 0.8 physical. Pemain tim jahat dapat memilih target serangan masing-masing dan menggabungkan serangan pada target yang sama (burst)."
+    }
+   ],
+   "althea_buff": "Damage menjadi 1.6 physical damage pada satu target; tidak dapat dibagi dan hanya dapat digunakan satu kali.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Sorcerer",
+   "faction": "evil",
+   "faction_label": "Tim Jahat",
+   "hp": 0.2,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Peramal sekaligus penyihir tim jahat.",
+   "skills": [
+    {
+     "name": "Serangan sihir",
+     "kind": "aktif",
+     "text": "Membunuh/menyerang satu pemain dengan 1 magic damage."
+    },
+    {
+     "name": "Ramalan",
+     "kind": "aktif",
+     "text": "Mengetahui role satu pemain pada malam yang sama dengan serangannya. Pada malam pertama hasil hanya diketahui Sorcerer; mulai malam kedua hasil langsung dibagikan kepada seluruh tim jahat. Jika target adalah Mata-mata, identitasnya langsung terungkap kepada tim jahat pada malam tersebut."
+    }
+   ],
+   "althea_buff": "Damage tetap 1; dapat meramal 2 pemain dalam satu penggunaan buff.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Greed",
+   "faction": "evil",
+   "faction_label": "Tim Jahat",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Makin lapar, makin mematikan tiap malam.",
+   "skills": [
+    {
+     "name": "Serangan meningkat",
+     "kind": "aktif",
+     "text": "Menyerang satu pemain dengan 0.3 physical damage pada awalnya; damage saat ini bertambah 0.2 setiap malam. Buff Althea menambah 0.2 satu kali."
+    }
+   ],
+   "althea_buff": "Damage saat ini bertambah 0.2 satu kali; scaling +0.2 setiap malam tetap berjalan.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Ghost",
+   "faction": "evil",
+   "faction_label": "Tim Jahat",
+   "hp": 0.1,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Tetap membunuh bahkan setelah mati.",
+   "skills": [
+    {
+     "name": "Serangan arwah",
+     "kind": "aktif",
+     "text": "Memberi 0.4 magic damage kepada satu pemain; buff Althea meningkatkan damage menjadi 0.6. Pemakaian: setiap malam setelah mati."
+    }
+   ],
+   "althea_buff": "Damage meningkat menjadi 0.6 magic damage.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Impostor",
+   "faction": "evil",
+   "faction_label": "Tim Jahat",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Membunuh setelah voting, lalu identitasnya terungkap.",
+   "skills": [
+    {
+     "name": "Pembunuhan setelah voting",
+     "kind": "voting",
+     "text": "Wajib membunuh satu pemain setelah voting. Kematian diumumkan pagi berikutnya dan identitas Impostor terungkap pada hari berikutnya, kecuali aturan concealment Althea berlaku. Pemakaian: setiap sesi selama masih hidup."
+    }
+   ],
+   "althea_buff": "Pembunuhan pertama setelah voting tidak mengungkap identitas. Jika Althea menempel setelah identitas terungkap, pengungkapan berikutnya dibatalkan sampai Impostor membunuh lagi.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Dukun",
+   "faction": "evil",
+   "faction_label": "Tim Jahat",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Menebar kutukan yang menggerogoti korban.",
+   "skills": [
+    {
+     "name": "Serangan sihir",
+     "kind": "aktif",
+     "text": "Memberi 0.4 magic damage kepada satu target."
+    },
+    {
+     "name": "Kutukan",
+     "kind": "pasif",
+     "text": "Target kehilangan 0.2 magic HP setiap malam. Buff Althea mengubah damage kutukan menjadi 0.3. Pemakaian: satu kutukan per target; tidak dapat ditumpuk."
+    }
+   ],
+   "althea_buff": "Damage langsung tetap 0.4; damage kutukan meningkat menjadi 0.3.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Penghasut",
+   "faction": "evil",
+   "faction_label": "Tim Jahat",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Mengacaukan voting dan menimbun suara jadi damage.",
+   "skills": [
+    {
+     "name": "Pembatalan voting",
+     "kind": "voting",
+     "text": "Membatalkan sesi voting; tidak ada pemain yang keluar dan seluruh vote di-reset. Pemakaian: 1x."
+    },
+    {
+     "name": "Vote tersimpan",
+     "kind": "voting",
+     "text": "Pada setiap sesi voting normal, Penghasut dapat memilih vote, skip, abstain, atau menyimpan jatah voting. Pilihan menyimpan langsung dikonversi menjadi 1 physical damage tersimpan. Damage terakumulasi sampai Penghasut memilih malam untuk menggunakannya; target ditentukan pada malam penggunaan dan seluruh damage diarahkan ke satu target. Damage yang melebihi HP target hangus. Dalam sidang Hakim, Penghasut hanya boleh vote ke kandidat atau abstain. Pemakaian: bertambah sesuai jumlah vote yang disimpan."
+    }
+   ],
+   "althea_buff": "Dapat membatalkan voting 2 kali.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Bayangan",
+   "faction": "evil",
+   "faction_label": "Tim Jahat",
+   "hp": 0.5,
+   "max_hp": 0.5,
+   "votes": 1,
+   "tagline": "Menempel pada korban lalu merebut tubuhnya.",
+   "skills": [
+    {
+     "name": "Menempel",
+     "kind": "aktif",
+     "text": "Memilih satu pemain hidup untuk ditempeli; harus menempel minimal satu malam sebelum dapat mengambil alih. Pemakaian: 1x."
+    },
+    {
+     "name": "Berpindah",
+     "kind": "aktif",
+     "text": "Bayangan mati dan target yang dipilih mati akibat true damage; jiwa berpindah ke tubuh target. Pesan kematian dikategorikan sebagai serangan tim jahat dan role yang terungkap adalah role tubuh yang diambil alih. Bayangan tidak dapat mengganti target; jika target mati karena faktor eksternal sebelum perpindahan, Bayangan ikut mati. Pemakaian: 1x."
+    }
+   ],
+   "althea_buff": "Dapat berpindah pada malam attachment jika Althea telah menempel sebelum perpindahan. Jika Althea menempel setelah perpindahan, tidak mendapat upgrade skill; hanya aturan +1 vote umum yang berlaku satu kali.",
+   "win_condition": null,
+   "notes": []
+  },
+  {
+   "name": "Vampir",
+   "faction": "neutral",
+   "faction_label": "Netral",
+   "hp": 0.1,
+   "max_hp": 2.0,
+   "votes": 1,
+   "tagline": "Menghisap nyawa untuk memulihkan diri.",
+   "skills": [
+    {
+     "name": "Penghisapan",
+     "kind": "aktif",
+     "text": "Memilih satu target dan memberi 0.3 magic damage; HP Vampir pulih sebesar damage aktual yang berhasil dihisap. Dengan buff Althea, damage menjadi 0.6 kepada satu target (bukan dua target); pemulihan mengikuti damage aktual maksimal 0.6 dan tidak melebihi HP target yang tersisa. Jika tidak berhasil menghisap, Vampir kehilangan 0.1 HP."
+    }
+   ],
+   "althea_buff": "Damage meningkat menjadi 0.6 magic damage kepada satu target; pemulihan mengikuti damage aktual maksimal 0.6.",
+   "win_condition": "Menang jika Vampir masih hidup saat seluruh tim baik dan tim jahat telah tersingkir.",
+   "notes": [
+    "Aturan umum Penjaga hanya memblokir physical damage, sedangkan hisapan Vampir bertipe magic. Apakah perlindungan Penjaga tetap dapat memblokir hisapan Vampir sebagai pengecualian?"
+   ]
+  },
+  {
+   "name": "Myth",
+   "faction": "neutral",
+   "faction_label": "Netral",
+   "hp": 0.1,
+   "max_hp": 0.4,
+   "votes": 0,
+   "tagline": "Perekrut Legend yang ingin memusnahkan semua lawan.",
+   "skills": [
+    {
+     "name": "Rekrutmen",
+     "kind": "aktif",
+     "text": "Merekrut pemain dari faksi mana pun menjadi Legend; skill lama target hilang. HP saat direkrut menjadi HP awal dan maksimal Legend. Jika Legend mati, charge tidak dapat dipakai untuk mengganti. Jika Myth mati, semua Legend mati. Myth menang setelah seluruh tim baik, tim jahat, netral pengganggu lain, dan netral aktif dieliminasi; Legend dan netral pasif tidak perlu dieliminasi. Pemakaian: 2 charge; jadwal awal malam 1 dan 3; charge yang tidak dipakai tidak hangus."
+    }
+   ],
+   "althea_buff": "Mendapat 3 charge rekrutmen.",
+   "win_condition": "Menang jika seluruh tim baik, tim jahat, netral pengganggu lain, dan netral aktif dieliminasi. Legend dan netral pasif tidak perlu dieliminasi.",
+   "notes": []
+  },
+  {
+   "name": "Legend",
+   "faction": "neutral",
+   "faction_label": "Netral",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Pengikut Myth dengan serangan fisik.",
+   "skills": [
+    {
+     "name": "Serangan Legend",
+     "kind": "aktif",
+     "text": "Membunuh satu pemain dengan 1 physical damage."
+    },
+    {
+     "name": "Skill lama",
+     "kind": "aktif",
+     "text": "Tanpa buff Althea, skill role asal hilang saat menjadi Legend. Pemakaian: 1x dengan buff Althea."
+    }
+   ],
+   "althea_buff": "Dapat menggunakan skill role asal satu kali.",
+   "win_condition": "Menang bersama Myth.",
+   "notes": [
+    "Batas HP maksimal mengikuti HP saat direkrut menjadi Legend."
+   ]
+  },
+  {
+   "name": "Althea",
+   "faction": "neutral",
+   "faction_label": "Netral",
+   "hp": 0.1,
+   "max_hp": 0.1,
+   "votes": 1,
+   "tagline": "Menempel pada satu pemain dan membagikan buff.",
+   "skills": [
+    {
+     "name": "Attachment",
+     "kind": "aktif",
+     "text": "Menempel pada satu pemain (tidak boleh Althea lain), memberikan satu vote tambahan yang dapat dipilih host kapan digunakan, serta membuka satu buff khusus sesuai role. Buff aktif harus diaktifkan Althea; setelah aktif, host bebas menggunakan kesempatan tambahan kapan saja dan tidak hangus selama Althea hidup. Buff pasif berjalan otomatis. Jika host mati, Althea langsung mati dan buff yang belum digunakan hangus; kebangkitan host tidak menghidupkan Althea. Althea bergabung secara individual dengan tim/faksi host dan ikut menang jika host menang meskipun Althea mati. Pemakaian: 1x."
+    }
+   ],
+   "althea_buff": "",
+   "win_condition": "Bergabung dengan faksi pemain yang ditempeli dan ikut menang jika host menang, meskipun Althea sudah mati.",
+   "notes": []
+  },
+  {
+   "name": "Cassel",
+   "faction": "neutral",
+   "faction_label": "Netral",
+   "hp": 0.5,
+   "max_hp": 3.0,
+   "votes": 1,
+   "tagline": "Menyedot HP semua orang sedikit demi sedikit.",
+   "skills": [
+    {
+     "name": "Drain pasif",
+     "kind": "pasif",
+     "text": "Menghisap 0.1 magic HP dari semua pemain yang HP-nya lebih dari 0.3; pemain dengan HP <=0.3 tidak terpengaruh. Buff Althea menaikkan drain menjadi 0.2. Menang saat HP Cassel mencapai 3.0."
+    }
+   ],
+   "althea_buff": "Drain meningkat menjadi 0.2 magic HP setiap malam.",
+   "win_condition": "Menang saat HP Cassel mencapai 3.0.",
+   "notes": []
+  },
+  {
+   "name": "Penipu",
+   "faction": "neutral",
+   "faction_label": "Netral",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 1,
+   "tagline": "Menang jika berhasil diusir lewat voting.",
+   "skills": [
+    {
+     "name": "Kemenangan voting",
+     "kind": "kemenangan",
+     "text": "Menang jika dikeluarkan melalui voting. Pada hasil seri, hanya menang jika termasuk target dengan vote tertinggi dan sedang ditempeli Althea. Pemakaian: kondisional."
+    }
+   ],
+   "althea_buff": "Menang jika termasuk pemain yang seri pada vote tertinggi.",
+   "win_condition": "Menang jika dikeluarkan melalui voting.",
+   "notes": []
+  },
+  {
+   "name": "Survivor",
+   "faction": "neutral",
+   "faction_label": "Netral",
+   "hp": 0.1,
+   "max_hp": 1.0,
+   "votes": 2,
+   "tagline": "Bertahan hidup apa pun yang terjadi.",
+   "skills": [
+    {
+     "name": "Pengalihan vote",
+     "kind": "pasif",
+     "text": "Mengalihkan eliminasi secara acak ke pemain hidup lain; tidak dapat memilih dirinya sendiri. Pemakaian: 1x."
+    },
+    {
+     "name": "Informasi kematian",
+     "kind": "pasif",
+     "text": "Mengetahui role asli pemain yang mati."
+    },
+    {
+     "name": "Kondisi menang",
+     "kind": "kemenangan",
+     "text": "Harus hidup untuk ikut menang dengan tim pemenang. Survivor tidak dihitung sebagai pemain hidup dalam pemeriksaan parity kemenangan tim baik/jahat. Pemakaian: kondisional."
+    }
+   ],
+   "althea_buff": "Mendapat imunitas malam satu kali, termasuk terhadap true damage; pengalihan vote tetap satu kali.",
+   "win_condition": "Harus hidup di akhir permainan untuk ikut menang bersama tim pemenang.",
+   "notes": []
+  },
+  {
+   "name": "Trait",
+   "faction": "neutral",
+   "faction_label": "Netral",
+   "hp": 1.0,
+   "max_hp": 1.0,
+   "votes": 0,
+   "tagline": "Pembunuh sekali pakai dengan agenda rahasia.",
+   "skills": [
+    {
+     "name": "Pembunuhan",
+     "kind": "aktif",
+     "text": "Membunuh satu pemain dengan true damage; jika berhasil membunuh, role Trait terungkap. Pemakaian: 1x."
+    },
+    {
+     "name": "Investigasi",
+     "kind": "aktif",
+     "text": "Mengetahui faksi dan role satu pemain. Pemakaian: 1x."
+    },
+    {
+     "name": "Kondisi menang",
+     "kind": "kemenangan",
+     "text": "Jika tidak pernah membunuh dan tim baik menang, Trait ikut menang meskipun mati. Jika dieliminasi melalui voting, Trait kalah. Pemakaian: kondisional."
+    }
+   ],
+   "althea_buff": "+1 vote pada setiap sesi voting.",
+   "win_condition": "Jika tidak pernah membunuh dan tim baik menang, Trait ikut menang walau mati. Jika dieliminasi lewat voting, Trait kalah.",
+   "notes": []
+  }
+ ],
+ "rules": {
+  "cycle": [
+   {
+    "title": "Malam",
+    "text": "Semua pemain menutup mata. Pemilik kemampuan malam memilih target lewat tombol Aksi. Tim jahat bisa berdiskusi di kanal Tim Jahat."
+   },
+   {
+    "title": "Pagi",
+    "text": "Hasil malam diumumkan: siapa yang gugur dan informasi apa yang terungkap. Pemain yang gugur mengobrol di kanal Arwah."
+   },
+   {
+    "title": "Diskusi",
+    "text": "Semua pemain hidup berdiskusi di chat umum. Bagikan kecurigaan, bela dirimu, atau sembunyikan perananmu."
+   },
+   {
+    "title": "Voting",
+    "text": "Setiap pemain hidup memilih: vote seseorang, skip, atau tidak memilih. Pilihan bisa diubah sampai waktu habis."
+   },
+   {
+    "title": "Hasil Voting",
+    "text": "Suara dibuka. Pemain dengan suara tertinggi (dan lebih banyak dari jumlah skip) dikeluarkan, lalu rolenya terungkap."
+   },
+   {
+    "title": "Pasca Voting",
+    "text": "Beberapa role beraksi setelah voting (misalnya Impostor). Setelah itu malam berikutnya tiba. Ulangi sampai ada pemenang."
+   }
+  ],
+  "win_good": {
+   "title": "Kemenangan Tim Baik",
+   "intro": "Tim Baik menang jika:",
+   "bullets": [
+    "Seluruh tim jahat telah dieliminasi.",
+    "Seluruh netral pengganggu (Vampir, Myth, Legend, Cassel, dst.) telah dieliminasi."
+   ]
+  },
+  "win_evil": {
+   "title": "Kemenangan Tim Jahat",
+   "intro": "Tim Jahat menang jika:",
+   "bullets": [
+    "Seluruh netral pengganggu telah dieliminasi.",
+    "Jumlah tim baik + netral aktif yang masih hidup kurang dari atau sama dengan jumlah tim jahat yang hidup.",
+    "Survivor tidak dihitung sebagai pemain hidup dalam pemeriksaan ini."
+   ]
+  },
+  "neutral_note": "Kondisi menang role netral berbeda-beda. Lihat kartu masing-masing role di Daftar Role.",
+  "damage": {
+   "title": "Damage dan HP",
+   "intro": "Setiap pemain punya HP. Pemain mati saat HP mencapai 0.",
+   "bullets": [
+    "Ada tiga jenis damage: physical, magic, dan true.",
+    "Penjaga memblokir physical damage, tetapi tidak magic maupun true damage.",
+    "True damage mematikan tanpa memperhatikan sisa HP.",
+    "Damage diproses lebih dulu sebelum heal biasa.",
+    "Victim menyelamatkan pemain yang seharusnya mati dan menyisakan HP tepat 0.1."
+   ]
+  },
+  "voting": {
+   "title": "Aturan Voting",
+   "intro": "Pilih salah satu dari tiga opsi:",
+   "bullets": [
+    "Vote: pilih pemain lain atau dirimu sendiri.",
+    "Skip: jumlah skip dibandingkan dengan suara tertinggi. Jika suara tertinggi <= skip, tidak ada yang dikeluarkan.",
+    "Tidak memilih: tidak menambah suara maupun skip, jatah suaramu hangus.",
+    "Jika seri pada suara tertinggi, tidak ada yang dikeluarkan.",
+    "Sidang Hakim: semua pemain hidup wajib memilih di antara kandidat."
+   ]
+  },
+  "tips": [
+   "Perhatikan siapa yang membela atau menyerang siapa saat diskusi.",
+   "Catatan privatmu (hasil penerawangan dsb.) ada di panel Info, tab Catatan.",
+   "Jangan buru-buru membongkar perananmu, kecuali memang menguntungkan tim.",
+   "Pemain yang gugur masih bisa mengobrol di kanal Arwah dan kadang masih punya aksi.",
+   "Waktu terbatas. Kirim pilihanmu sebelum lingkaran timer habis."
+  ]
+ },
+ "avatars": [
+  "🐺",
+  "🦊",
+  "🐱",
+  "🐶",
+  "🐼",
+  "🐸",
+  "🐵",
+  "🦁",
+  "🐯",
+  "🐨",
+  "🐰",
+  "🐻",
+  "🦉",
+  "🐧",
+  "🦄",
+  "🐙",
+  "🦇",
+  "🐲",
+  "🦝",
+  "🐹"
+ ],
+ "limits": {
+  "players": 11,
+  "name_max": 16,
+  "chat_max": 200
+ },
+ "timer_presets": [
+  {
+   "key": "cepat",
+   "label": "Cepat",
+   "night": 30,
+   "discussion": 60,
+   "voting": 30
+  },
+  {
+   "key": "normal",
+   "label": "Normal",
+   "night": 45,
+   "discussion": 120,
+   "voting": 45
+  },
+  {
+   "key": "santai",
+   "label": "Santai",
+   "night": 75,
+   "discussion": 240,
+   "voting": 75
+  }
+ ]
+}
