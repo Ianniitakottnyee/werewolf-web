@@ -1,13 +1,14 @@
 """Ruang permainan: lobi, penempatan pemain/bot, mesin fase, jadwal bot, chat."""
 from __future__ import annotations
 
+import logging
 import random
 import secrets
 import time
 from dataclasses import dataclass
 
 from ..roles import ROLE_BY_NAME, ROLES
-from . import bots, day
+from . import bots, day, messages
 from .abilities import night_slots, soul_slot, submit_night
 from .core import ALL_NEUTRAL_START, EVIL, Match, P, evaluate_win, init_status, t
 from .night import morning, preview_deaths, resolve_night
@@ -15,11 +16,16 @@ from .night import morning, preview_deaths, resolve_night
 N_PLAYERS = 11
 PRESETS = {"cepat": (30, 60, 30), "normal": (45, 120, 45), "santai": (75, 240, 75)}
 AVATARS = ["🐺", "🦊", "🐱", "🐶", "🐼", "🐸", "🐵", "🦁", "🐯", "🐨", "🐰", "🐻", "🦉", "🐧", "🦄", "🐙", "🦇", "🐲", "🦝", "🐹"]
-PHASE_LABEL = {"night": "Aksi Di Malam Hari", "morning": "Pagi Hari", "discussion": "Waktu Diskusi", "voting": "Voting",
+PHASE_LABEL = {"intro": "Pembagian Peran", "night": "Aksi Di Malam Hari", "morning": "Pagi Hari", "discussion": "Waktu Diskusi", "voting": "Voting",
                "vote_review": "Hasil Sementara", "vote_result": "Hasil Voting", "post_vote": "Pasca Voting", "finished": "Permainan Selesai"}
 CHAT_PHASES = ("morning", "discussion", "voting", "vote_review", "vote_result", "post_vote")
 SOUL_WINDOW = 8     # detik tetap tiap malam (agar ada/tidaknya Soulweaver tidak bocor lewat durasi)
 POST_VOTE = 10      # detik tetap tiap hari (agar ada/tidaknya Impostor tidak bocor lewat durasi)
+INTRO_SECONDS = 10  # layar pembagian peran sebelum malam 1 (waktu malam tidak terpotong)
+CARD_CHANCE = 0.9   # kartu peran di lobi: peluang mendapat peran yang dipilih
+MANDATORY_ROLES = {"Penerawang", "Sorcerer"}
+DEALABLE = [r.name for r in ROLES if r.name != "Legend"]      # Legend hanya didapat lewat rekrutmen Myth
+log = logging.getLogger("werewolf.play")
 
 
 def as_int(v, label: str = "Nilai") -> int:
@@ -54,6 +60,8 @@ class Seat:
     avatar: str | None = None
     token: str | None = None
     seen: float = 0.0
+    client: str | None = None      # id perangkat (localStorage) untuk riwayat pertandingan; bukan akun
+    card: str | None = None        # kartu peran pilihan pemain (rahasia; hanya terlihat oleh pemiliknya)
 
 
 def clean_name(name: str | None) -> str:
@@ -86,6 +94,9 @@ class Room:
         self.game_no = 0
         self.result_snapshot: dict | None = None     # ResultView tanpa `my_result` (dipertahankan sampai game berikutnya)
         self.result_tokens: set[str] = set()         # token pemain yang ikut game terakhir
+        self.imp_skipped = False
+        self.on_finish = None                        # callback(room) saat game selesai (Manager menyimpan riwayat ke database)
+        self.started_at: float | None = None
 
     # ------------------------------------------------------------------ util
     def bump(self) -> None:
@@ -119,12 +130,14 @@ class Room:
         self.bump()
 
     # ------------------------------------------------------------------ lobi
-    def join(self, name: str, avatar: str | None, token: str | None = None) -> tuple[int, str]:
+    def join(self, name: str, avatar: str | None, token: str | None = None, client: str | None = None) -> tuple[int, str]:
         seat = self.seat_of(token)
         if seat:
             s = self.seats[seat - 1]
             if self.status == "lobby":
                 s.name, s.avatar = clean_name(name), avatar or s.avatar
+            if client:
+                s.client = client
             s.seen = self.clock()
             self.bump()
             return seat, s.token
@@ -136,7 +149,7 @@ class Room:
         if free is None:
             raise RoomError("Ruang sudah penuh.", 409)
         tok = secrets.token_urlsafe(12)
-        self.seats[free] = Seat("human", clean_name(name), avatar if avatar in AVATARS else self.rng.choice(AVATARS), tok, self.clock())
+        self.seats[free] = Seat("human", clean_name(name), avatar if avatar in AVATARS else self.rng.choice(AVATARS), tok, self.clock(), client)
         if self.host is None:
             self.host = free + 1
         self.bump()
@@ -195,10 +208,7 @@ class Room:
             raise RoomError(blockers[0])
         seed = self.rng.randrange(2 ** 32)
         rr = random.Random(seed)
-        by = lambda f, ex: [r.name for r in ROLES if r.faction == f and r.name != ex]
-        roles = ["Penerawang"] + rr.sample(by("good", "Penerawang"), 5) + ["Sorcerer"] + rr.sample(by("evil", "Sorcerer"), 2) \
-            + rr.sample(ALL_NEUTRAL_START, 2)
-        rr.shuffle(roles)
+        roles = self._deal(rr)
         players = []
         for i, role in enumerate(roles, 1):
             r, s = ROLE_BY_NAME[role], self.seats[i - 1]
@@ -208,10 +218,57 @@ class Room:
         self.m.now = self.clock
         self.game_no += 1
         self.status = "playing"
+        self.started_at = self.clock()
         self.quiet, self.last_alive = 0, N_PLAYERS
         self.chat, self.last_result = [], None
         self.m.log("Permainan dimulai. Selamat bermain!", "system")
-        self.begin_night()
+        self.m.tl("Permainan dimulai. Peran: " + ", ".join(f"{x.name} = {x.role}" for x in players) + ".", "sys")
+        for tr, sv in self.m.acquainted:
+            self.m.tl(f"{self.m.lab(tr)} dan {self.m.lab(sv)} saling mengenal sejak awal permainan.", "info", [tr, sv])
+        self._new_phase("intro", INTRO_SECONDS)       # layar pembagian peran; malam 1 dimulai setelahnya
+
+    def _deal(self, rr: random.Random) -> list[str]:
+        """Komposisi 11 peran (Penerawang + 5 Tim Baik, Sorcerer + 2 Tim Jahat, 2 netral), lalu pembagian ke kursi.
+        Pemain yang memakai kartu peran mendapat peran pilihannya dengan peluang CARD_CHANCE; bila perannya tidak ada di komposisi,
+        satu peran lain di faksi yang sama (bukan Penerawang/Sorcerer dan bukan hasil kartu pemain lain) diganti olehnya."""
+        by = lambda f, ex: [r.name for r in ROLES if r.faction == f and r.name != ex]
+        roles = ["Penerawang"] + rr.sample(by("good", "Penerawang"), 5) + ["Sorcerer"] + rr.sample(by("evil", "Sorcerer"), 2) \
+            + rr.sample(ALL_NEUTRAL_START, 2)
+        wants = [(i, s.card) for i, s in enumerate(self.seats) if s.kind == "human" and s.card in DEALABLE]
+        if not wants:
+            rr.shuffle(roles)
+            return roles
+        rr.shuffle(wants)
+        given: dict[int, str] = {}
+        for i, role in wants:
+            if role in given.values() or rr.random() >= CARD_CHANCE:
+                continue
+            if role not in roles:
+                fac = ROLE_BY_NAME[role].faction
+                swappable = [k for k, r in enumerate(roles)
+                             if ROLE_BY_NAME[r].faction == fac and r not in MANDATORY_ROLES and r not in given.values()]
+                if not swappable:
+                    continue
+                roles[rr.choice(swappable)] = role
+            given[i] = role
+        rest = list(roles)
+        for r in given.values():
+            rest.remove(r)
+        rr.shuffle(rest)
+        it = iter(rest)
+        return [given[i] if i in given else next(it) for i in range(N_PLAYERS)]
+
+    def set_card(self, seat: int, role) -> None:
+        """Kartu peran: hanya di lobi, privat, pemakaian tak terbatas (tahap pengembangan)."""
+        self._need_lobby()
+        s = self.seats[seat - 1]
+        if role in (None, "", False):
+            s.card = None
+        elif isinstance(role, str) and role in DEALABLE:
+            s.card = role
+        else:
+            raise RoomError("Peran ini tidak bisa dipilih untuk kartu peran.")
+        self.bump()
 
     # ------------------------------------------------------------------ malam
     def begin_night(self) -> None:
@@ -296,14 +353,12 @@ class Room:
         m.morning_queue = []
         if rep["dream"]:
             m.log("Malam mimpi: semua kemampuan non-informasi malam ini dibatalkan.")
-        for seat, causes in rep["died"].items():
-            x = m.p(seat)
-            tail = "" if x.st.get("hide_role") else f" Rolenya: {x.role}."
-            m.log(f"Pemain {seat} ({x.name}) gugur akibat {', '.join(dict.fromkeys(causes))}.{tail}")
+        for seat in rep["died"]:
+            m.log(m.death_line(seat))
         if not rep["died"]:
             m.log("Malam berlalu tanpa ada yang gugur.")
         for seat in rep.get("revived", []):
-            m.log(f"Pemain {seat} ({m.p(seat).name}) dihidupkan kembali dengan HP 0,1.")
+            m.log(messages.revived_sentence(m.lab(seat, role=False)))
         morning(m)
         win = evaluate_win(m)
         if win:
@@ -374,6 +429,8 @@ class Room:
 
     def _after_special(self) -> None:
         m = self.m
+        if m.vote and m.vote.cancelled and m.vote.stage != "result":
+            return self._resolve_vote()          # Penghasut membatalkan: langsung ke hasil (tanpa eksekusi, tanpa voting ulang)
         if m.vote and m.vote.stage == "voting" and (self.phase == "vote_review" or m.vote.round_no != self.vote_round):
             self.vote_round = m.vote.round_no
             self._new_phase("voting", max(20, int(self.timers()["voting"] * 0.7)))
@@ -395,21 +452,23 @@ class Room:
     def _post_vote(self) -> None:
         m = self.m
         imp = next((x for x in m.alive() if x.role == "Impostor" and day.impostor_targets(m, x)), None)
-        self.imp_done, self.imp_target = False, None
+        self.imp_done, self.imp_target, self.imp_skipped = False, None, False
         self._new_phase("post_vote", POST_VOTE)
         if imp is not None and imp.is_bot:
-            self._later(self.rng.uniform(1.5, 5), lambda: self._auto_impostor(imp, bots.impostor_choice(m, imp, self.rng)))
+            self._later(self.rng.uniform(1.5, 5), lambda: self._bot_impostor(imp))
 
-    def _auto_impostor(self, imp: P, first: int | None = None) -> None:
-        """Pembunuhan Impostor otomatis (bot / waktu habis). Kalau yang terpilih Mata-mata yang belum terungkap,
-        pembunuhan ditolak (sama seperti untuk pemain manusia) dan target lain dicoba."""
-        pool = day.impostor_targets(self.m, imp)
-        order = ([first] if first in pool else []) + self.rng.sample([s for s in pool if s != first], len(pool) - (first in pool))
-        for target in order:
+    def _bot_impostor(self, imp: P) -> None:
+        """Pembunuhan Impostor opsional: bot boleh memilih untuk tidak membunuh. Tidak ada pilihan otomatis untuk manusia."""
+        if self.imp_done or not imp.alive:
+            return
+        choice = bots.impostor_choice(self.m, imp, self.rng)
+        if choice is not None:
             try:
-                return self._do_impostor(target)
+                return self._do_impostor(choice)
             except ValueError:
-                continue
+                pass
+        self.imp_skipped = True
+        self.bump()
 
     def _do_impostor(self, target: int) -> None:
         m = self.m
@@ -417,7 +476,7 @@ class Room:
         if imp is None or self.imp_done:
             return
         day.impostor_kill(m, imp, target)
-        self.imp_done, self.imp_target = True, target
+        self.imp_done, self.imp_target, self.imp_skipped = True, target, False
         win = evaluate_win(m)
         if win:
             return self._finish(win)
@@ -440,10 +499,16 @@ class Room:
         self.status = "finished"
         self._new_phase("finished", None)
         m.log(f"{win['headline']} {win['reason']}", "system")
+        m.tl(f"{win['headline']} {win['reason']}", "sys")
         from . import views  # impor lambat: views mengimpor konstanta dari modul ini
         self.last_result = {"win": win, "days": m.day}
         self.result_snapshot = views.build_result(self)
         self.result_tokens = {s.token for s in self.seats if s.kind == "human" and s.token}
+        if self.on_finish is not None:
+            try:
+                self.on_finish(self)                       # simpan riwayat pertandingan (kegagalan tidak boleh mengganggu permainan)
+            except Exception:
+                log.exception("gagal menyimpan riwayat pertandingan")
 
     # ------------------------------------------------------------------ tick
     def tick(self) -> None:
@@ -462,6 +527,8 @@ class Room:
                 self._finish_collect()
             elif self.sub == "soul" and over:
                 self._resolve_night()
+        elif ph == "intro" and over:
+            self.begin_night()
         elif ph == "morning" and over:
             self._start_discussion()
         elif ph == "discussion" and over:
@@ -476,12 +543,6 @@ class Room:
         elif ph == "vote_result" and over:
             self._post_vote()
         elif ph == "post_vote" and over:
-            if not self.imp_done:
-                imp = next((x for x in m.alive() if x.role == "Impostor"), None)
-                if imp is not None and day.impostor_targets(m, imp):
-                    self._auto_impostor(imp)
-                    if self.status != "playing":
-                        return
             self._end_day()
 
     def abort(self, reason: str) -> None:
@@ -503,6 +564,8 @@ class Room:
             ch.append("all")
         if x.faction == EVIL and self.m.evil_known and self.phase == "night" and (x.alive or x.role == "Ghost"):
             ch.append("evil")
+        elif x.alive and seat in self.m.spy_fake and self.m.evil_known and self.phase == "night":
+            ch.append("evil")                       # Mata-mata penyusup (rekan palsu): boleh ikut obrolan Tim Jahat sebagai penyadap anonim
         return ch
 
     def _say(self, seat: int, text: str, channel: str) -> None:
@@ -586,6 +649,8 @@ class Room:
             return self.back_to_lobby()
         if kind == "rename":
             return self.rename(seat, str(body.get("name", "")), body.get("avatar"))
+        if kind == "card":
+            return self.set_card(seat, body.get("role"))
         if kind == "bots_fill":
             self._need_host(seat), self._need_lobby()
             return self.fill_bots()
@@ -637,9 +702,12 @@ class Room:
             elif pid == "impostor_kill" and self.phase == "post_vote":
                 if x.role != "Impostor" or not x.alive or self.imp_done:
                     raise RoomError("Aksi ini tidak tersedia.")
-                if skip or len(targets) != 1:
-                    raise RoomError("Impostor wajib memilih satu korban.")
-                self._do_impostor(targets[0])
+                if skip:
+                    self.imp_skipped = True                # opsional: boleh tidak membunuh siapa pun
+                elif len(targets) != 1:
+                    raise RoomError("Pilih satu korban, atau lewati.")
+                else:
+                    self._do_impostor(targets[0])
             else:
                 raise RoomError("Aksi ini tidak tersedia pada fase sekarang.")
         except ValueError as e:

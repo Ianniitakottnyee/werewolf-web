@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from ..roles import ROLE_BY_NAME
 from . import catalog, day
-from .abilities import night_slots, slot_status, soul_slot
-from .core import EVIL, FACTION_LABEL, NEUTRAL, fl
+from .abilities import MARK_ABS, night_slots, slot_status, soul_slot
+from .core import EVIL, FACTION_LABEL, NEUTRAL, fl, shown_role
 from .room import N_PLAYERS, PHASE_LABEL, PRESETS, Room
 
 CONNECT_WINDOW = 30.0
@@ -49,7 +49,7 @@ def room_view(room: Room, token: str | None) -> dict:
         "code": room.code,
         "status": room.status,
         "me": {"seat": seat, "token_valid": seat is not None, "is_host": bool(seat and seat == room.host),
-               "name": s.name if s else None, "avatar": s.avatar if s else None},
+               "name": s.name if s else None, "avatar": s.avatar if s else None, "card": s.card if s else None},
         "host_seat": room.host,
         "slots": slots_view(room),
         "settings": {"timer_preset": room.preset, "timers": room.timers()},
@@ -76,7 +76,9 @@ def known_role(room: Room, viewer: int, target: int) -> str | None:
     if viewer == target or m.winner:
         return x.role
     if x.revealed:
-        return x.role
+        if x.st.get("cover_role") and m.knowledge[viewer].get(target) == x.role:
+            return x.role                             # rekan Tim Jahat tetap melihat Bayangan yang berpindah sebagai Bayangan
+        return shown_role(x)
     return m.knowledge[viewer].get(target)           # termasuk roster rekan Tim Jahat (dicatat saat saling kenal)
 
 
@@ -89,16 +91,20 @@ def _tags(room: Room, viewer: int, x) -> list[str]:
     elif x.revealed and x.seat != viewer:
         tags.append("Terungkap")
     if x.seat != viewer:
-        if x.seat in m.evil_mates.get(viewer, ()):
+        if x.role == "Althea" and x.st.get("host") and m.knowledge[viewer].get(x.seat) == "Althea":
+            tags.append("Althea")                      # Althea yang menempel padaku / pada timku
+        elif x.seat in m.evil_mates.get(viewer, ()):
             tags.append("Rekan")
         if v.role == "Althea" and v.st.get("host") == x.seat:
             tags.append("Host")
         if v.role == "Bayangan" and v.st.get("shadow_host") == x.seat:
             tags.append("Target")
-        if v.role == "Myth" and x.role == "Legend" and m.knowledge[viewer].get(x.seat) == "Legend":
-            tags.append("Legend")
+        if v.role in ("Myth", "Legend") and x.role == "Legend" and m.knowledge[viewer].get(x.seat) == "Legend":
+            tags.append("Legend")                       # Myth dan sesama Legend saling mengenal (langsung saat rekrutmen selesai)
         if v.role == "Legend" and x.role == "Myth" and m.knowledge[viewer].get(x.seat) == "Myth":
             tags.append("Myth")
+        if {v.role, x.role} == {"Trait", "Survivor"} and m.knowledge[viewer].get(x.seat) == x.role:
+            tags.append("Saling kenal")                  # Trait dan Survivor saling mengetahui role sejak awal permainan
     return tags
 
 
@@ -128,6 +134,7 @@ def players_view(room: Room, viewer: int) -> list[dict]:
             "hp": fl(x.hp) if show_hp else None,
             "role": role,
             "role_faction": _faction_of(role) if role else None,
+            "exposed": bool(x.role == "Impostor" and x.revealed and x.st.get("kills", 0) > 0),    # nama merah: Impostor yang sudah membunuh
             "tags": _tags(room, viewer, x),
             "vote_count": (totals.get(x.seat, 0) if totals is not None and x.alive else None),
         })
@@ -191,7 +198,9 @@ def prompts_view(room: Room, viewer: int) -> list[dict]:
         for p in day.vote_prompts(m, x):
             pid, base = p["id"], p
             c = v.choices.get(viewer) if pid == "vote" else None
-            if pid == "vote" and c is not None:
+            if pid == "vote" and day.vote_block_reason(m, x):
+                st = {"status": "locked", "chosen": None, "result": day.vote_block_reason(m, x)}       # jatah vote 0: menu dinonaktifkan
+            elif pid == "vote" and c is not None:
                 st = {"status": "locked" if c["choice"] == "store" else "submitted",
                       "chosen": {"option": c["choice"], "targets": [c["target"]] if c["target"] else [],
                                  "flags": ["althea"] if c["althea"] else []}, "result": None}
@@ -208,10 +217,15 @@ def prompts_view(room: Room, viewer: int) -> list[dict]:
         ts = day.impostor_targets(m, x)
         if ts or room.imp_done:
             p = {"id": "impostor_kill", "kind": "pick", "group": "post", "title": "Pembunuhan Impostor",
-                 "desc": "Wajib: bunuh satu pemain sekarang. Kematian diumumkan besok pagi dan identitasmu terungkap.",
-                 "targets": ts, "min": 1, "max": 1, "options": [], "flags": [], "required": True}
-            st = ({"status": "locked", "chosen": {"option": None, "targets": [room.imp_target] if room.imp_target else [], "flags": []},
-                   "result": "Korban sudah dipilih."} if room.imp_done else {"status": "open", "chosen": None, "result": None})
+                 "desc": "Opsional: bunuh satu pemain sekarang, atau lewati. Kematian diumumkan besok pagi dan identitasmu terungkap.",
+                 "targets": ts, "min": 1, "max": 1, "options": [], "flags": [], "required": False, "tap": True}
+            if room.imp_done:
+                st = {"status": "locked", "chosen": {"option": None, "targets": [room.imp_target] if room.imp_target else [], "flags": []},
+                      "result": "Korban sudah dipilih."}
+            elif room.imp_skipped:
+                st = {"status": "submitted", "chosen": {"option": None, "targets": [], "flags": []}, "result": "Kamu memilih tidak membunuh."}
+            else:
+                st = {"status": "open", "chosen": None, "result": None}
             out.append(_finish_prompt(p, st, dl))
     return out
 
@@ -225,7 +239,19 @@ def _chips(room: Room, p) -> list[dict]:
         chips.append({"label": label, "tone": tone})
 
     al = p.st.get("althea")
-    if al:
+    if al and p.role == "Ghost":
+        by_alive = room.m.p(al["by"]).alive
+        if p.alive:
+            if al.get("armed"):
+                add("Buff Althea: bunuh diri → wujud arwah siap dipakai (1×)", "good")
+            elif not al.get("activated"):
+                add("Berkah Althea: kemampuan bunuh diri menunggu diaktifkan Althea", "info")
+            if al.get("vote"):
+                add("+1 vote tambahan siap dipakai", "good")
+        add("Serangan arwahmu 0,6 magic damage (buff Althea)", "good")
+        if not by_alive:
+            add("Althea sudah gugur — buffnya tetap berlaku", "info")
+    elif al:
         if al.get("armed"):
             add("Buff Althea aktif — siap dipakai", "good")
         elif al.get("active_kind") and not al.get("activated"):
@@ -235,8 +261,10 @@ def _chips(room: Room, p) -> list[dict]:
         if al.get("vote"):
             add("+1 vote tambahan siap dipakai", "good")
     if p.role == "Penyihir":
-        pt = p.st["potions"]
+        pt, bw = p.st["potions"], p.st["brew"]
         add(f"Stok ramuan: racun {pt['poison']}, obat {pt['cure']}")
+        if bw["poison"] or bw["cure"]:
+            add(f"Sedang diracik (siap malam depan): racun {bw['poison']}, obat {bw['cure']}", "info")
     if p.role == "Penghasut" and p.st.get("stored"):
         add(f"Damage tersimpan: {p.st['stored']}", "warn")
     if p.role == "Awakening":
@@ -249,12 +277,18 @@ def _chips(room: Room, p) -> list[dict]:
         add(f"Drain membunuh: {p.st.get('drain_kills', 0)}/2", "warn")
     if p.role == "Cassel":
         add(f"HP {_fmt(p.hp)} / 3,0", "info")
+        add("Pemulihan Massal: siap dipakai 1×" if p.st["uses"].get("mass_heal") else "Pemulihan Massal sudah terpakai",
+            "good" if p.st["uses"].get("mass_heal") else "info")
+    if p.role == "Dukun":
+        cursed = sorted(t_ for t_, cu in room.m.curses.items() if cu["by"] == p.seat and room.m.p(t_).alive)
+        if cursed:
+            add("Kutukan aktif pada pemain " + ", ".join(map(str, cursed)), "warn")
     if p.role == "Trait" and p.st.get("kills"):
         add("Kamu sudah membunuh: kini netral pengganggu", "warn")
     if p.role == "Impostor" and p.revealed:
         add("Identitasmu sudah terungkap", "bad")
     if p.role == "Survivor" and p.st.get("immune"):
-        add("Imunitas malam (Althea) siap", "good")
+        add(f"Imunitas malam: lolos dari {p.st['immune']} kematian", "good")
     if p.role == "Bayangan" and p.st.get("shadow_host"):
         add(f"Menempel pada pemain {p.st['shadow_host']}", "info")
     if p.role == "Althea" and p.st.get("host"):
@@ -281,10 +315,12 @@ def me_view(room: Room, seat: int) -> dict:
             continue
         role = known_role(room, seat, x.seat)
         tags = _tags(room, seat, x)
-        label = next((t for t in ("Rekan", "Host", "Target", "Legend", "Myth") if t in tags), None)
+        label = next((t for t in ("Althea", "Rekan", "Host", "Target", "Legend", "Myth", "Saling kenal") if t in tags), None)
         if label:
-            allies.append({"seat": x.seat, "role": role, "label": {"Rekan": "Rekan Tim Jahat", "Host": "Host Althea-mu",
-                                                                    "Target": "Target menempel", "Legend": "Legend-mu", "Myth": "Myth-mu"}[label]})
+            names = {"Althea": "Althea yang menempel padamu" if x.st.get("host") == seat else "Althea (menempel pada timmu)", "Rekan": "Rekan Tim Jahat", "Host": "Host Althea-mu", "Target": "Target menempel",
+                     "Legend": "Sesama Legend" if p.role == "Legend" else "Legend-mu", "Myth": "Myth-mu",
+                     "Saling kenal": "Survivor (saling mengenal, tak bisa kamu bunuh)" if p.role == "Trait" else "Trait (saling mengenal, tak bisa membunuhmu)"}
+            allies.append({"seat": x.seat, "role": role, "label": names[label]})
     notes = [{"id": n["id"], "text": n["text"], "kind": n["kind"] if n["kind"] in ("info", "warn", "result") else "info"}
              for n in m.notes[seat][-80:]]
     short = p.role.replace("Warga Desa ", "Warga ")
@@ -312,6 +348,8 @@ def status_text(room: Room, viewer: int, prompts: list[dict]) -> str:
         if open_req:
             return "Pilih aksi malammu sebelum waktu habis."
         return "Silakan menunggu tindakan pemain yang lain"
+    if ph == "intro":
+        return "Kenali perananmu. Malam pertama segera dimulai."
     if ph == "morning":
         return "Pagi tiba. Simak kabar semalam."
     if ph == "discussion":
@@ -330,7 +368,7 @@ def status_text(room: Room, viewer: int, prompts: list[dict]) -> str:
         return (m.last_vote or {}).get("text") or "Hasil voting."
     if ph == "post_vote":
         if any(p["id"] == "impostor_kill" and p["status"] == "open" for p in prompts):
-            return "Pilih korbanmu sekarang. Ini wajib."
+            return "Mau membunuh seseorang? Kamu boleh melewatkannya."
         return "Menjelang malam..."
     return ""
 
@@ -338,12 +376,17 @@ def status_text(room: Room, viewer: int, prompts: list[dict]) -> str:
 def chat_view(room: Room, viewer: int) -> list[dict]:
     m, x = room.m, room.m.p(viewer)
     over = bool(m.winner)
+    infiltrator = x.alive and viewer in m.spy_fake        # Mata-mata penyusup: membaca obrolan Tim Jahat tanpa tahu pengirimnya
     out = []
     for c in room.chat[-200:]:
         ch = c["channel"]
+        row = {"id": c["id"], "seat": c["seat"], "name": c["name"], "avatar": c["avatar"], "channel": ch, "text": c["text"], "ts": c["ts"]}
         if over or ch == "all" or (ch == "dead" and not x.alive) or (ch == "evil" and x.faction == EVIL and x.orig_role != "Althea"):
-            out.append({"id": c["id"], "seat": c["seat"], "name": c["name"], "avatar": c["avatar"], "channel": ch,
-                        "text": c["text"], "ts": c["ts"]})
+            out.append(row)
+        elif ch == "evil" and infiltrator:
+            if c["seat"] != viewer:
+                row.update(seat=0, name="Anonim", avatar="❔")
+            out.append(row)
     return out[-150:]
 
 
@@ -361,6 +404,23 @@ def log_view(room: Room, viewer: int) -> list[dict]:
 
 
 # ------------------------------------------------------------------ game & hasil
+def night_marks(room: Room, viewer: int) -> list[dict]:
+    """Tanda penyerang di foto target, hanya untuk Tim Jahat (mulai malam 2, setelah saling kenal). Pengintaian Mata-mata penyusup
+    sengaja tampil sama persis dengan serangan rekan."""
+    m, x = room.m, room.m.p(viewer)
+    if room.phase != "night" or room.sub != "collect" or x.faction != EVIL or not m.evil_known:
+        return []
+    roster = set(m.evil_mates.get(viewer, ())) | {viewer}
+    out = []
+    for seat, slots in sorted(m.intents.items()):
+        if seat not in roster:
+            continue
+        for sid, it in slots.items():
+            if sid.split("@")[0] in MARK_ABS and not it.get("skip"):
+                out.extend({"from": seat, "to": t} for t in it.get("targets", []))
+    return out
+
+
 def game_view(room: Room, seat: int) -> dict:
     m = room.m
     prompts = prompts_view(room, seat)
@@ -377,6 +437,8 @@ def game_view(room: Room, seat: int) -> dict:
         "chat": chat_view(room, seat),
         "log": log_view(room, seat),
         "voting": voting_view(room, seat),
+        "night_marks": night_marks(room, seat),
+        "actions": [{"id": a["id"], "stage": a["stage"], "kind": a["kind"], "text": a["text"]} for a in m.alog[seat][-250:]],
         "result": _with_my_result(room.result_snapshot, seat) if finished and room.result_snapshot else None,
     }
 
@@ -390,8 +452,9 @@ def build_result(room: Room) -> dict:
     timeline = [{"id": e["id"], "day": e["day"], "phase": e["phase"], "ts": e["ts"],
                  "kind": e["kind"] if e["kind"] in ("public", "system", "team") else "public", "text": e["text"]}
                 for e in m.events if e["seats"] is None]
+    chronicle = [{"id": e["id"], "stage": e["stage"], "kind": e["kind"], "text": e["text"], "seats": e["seats"]} for e in m.timeline]
     return {"game_no": room.game_no, "winner_key": win["key"], "headline": win["headline"], "reason": win["reason"],
-            "winning_seats": sorted(winners), "players": players, "days": m.day, "timeline": timeline,
+            "winning_seats": sorted(winners), "players": players, "days": m.day, "timeline": timeline, "chronicle": chronicle,
             "token_seats": {s.token: i for i, s in enumerate(room.seats, 1) if s.kind == "human" and s.token}}
 
 

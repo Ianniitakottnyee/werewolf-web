@@ -1,0 +1,214 @@
+{
+ "version": "0.15.0",
+ "kinds": [
+  {
+   "kind": "buff",
+   "symbol": "▲",
+   "label": "Buff",
+   "color": "green"
+  },
+  {
+   "kind": "nerf",
+   "symbol": "▼",
+   "label": "Nerf",
+   "color": "red"
+  },
+  {
+   "kind": "adjust",
+   "symbol": "~",
+   "label": "Penyesuaian",
+   "color": "gray"
+  },
+  {
+   "kind": "revamp",
+   "symbol": "►",
+   "label": "Revamp",
+   "color": "purple"
+  }
+ ],
+ "entries": [
+  {
+   "id": "ghost-suicide",
+   "at": "2026-11-30T09:45:00+07:00",
+   "kind": "buff",
+   "roles": [
+    "Ghost",
+    "Althea"
+   ],
+   "title": "Ghost mendapat buff Althea baru: bunuh diri menjadi arwah",
+   "before": "Buff Althea hanya menaikkan serangan arwah menjadi 0.6 magic damage.",
+   "after": "Selain damage 0.6, setelah diaktifkan Althea, Ghost boleh bunuh diri 1x agar langsung berubah ke wujud arwah dan menyerang di malam yang sama."
+  },
+  {
+   "id": "althea-ghost-link",
+   "at": "2026-11-30T09:45:00+07:00",
+   "kind": "adjust",
+   "roles": [
+    "Althea",
+    "Ghost"
+   ],
+   "title": "Althea yang menempel pada Ghost ikut gugur bersama Ghost, buffnya tetap berlaku",
+   "before": "Buff aktif host hangus begitu Althea gugur.",
+   "after": "Pada host Ghost, buff tetap berlaku di wujud arwah (juga bila Althea gugur lebih dulu). Althea tetap otomatis gugur saat Ghost gugur."
+  },
+  {
+   "id": "trait-no-survivor",
+   "at": "2026-11-30T09:45:00+07:00",
+   "kind": "nerf",
+   "roles": [
+    "Trait",
+    "Survivor"
+   ],
+   "title": "Trait tidak bisa membunuh Survivor",
+   "before": "Pembunuhan Murni dapat menarget siapa saja.",
+   "after": "Survivor dikecualikan dari daftar target Trait."
+  },
+  {
+   "id": "trait-survivor-know",
+   "at": "2026-11-30T09:45:00+07:00",
+   "kind": "adjust",
+   "roles": [
+    "Trait",
+    "Survivor"
+   ],
+   "title": "Trait dan Survivor saling mengenal",
+   "before": "Keduanya tidak tahu role satu sama lain.",
+   "after": "Jika keduanya ada dalam satu permainan, mereka saling mengetahui role sejak awal."
+  },
+  {
+   "id": "trait-evil-ally",
+   "at": "2026-11-29T17:50:00+07:00",
+   "kind": "revamp",
+   "roles": [
+    "Trait"
+   ],
+   "title": "Trait yang sudah membunuh berpihak pada Tim Jahat",
+   "before": "Setelah membunuh, Trait tidak ikut menang bersama Tim Jahat.",
+   "after": "Setelah membunuh, Trait ikut menang bersama Tim Jahat (walau mati), tidak dihitung dalam jumlah Tim Jahat dan tidak menghalangi kemenangan mereka. Tim Baik tetap harus menyingkirkannya."
+  },
+  {
+   "id": "vote-lock",
+   "at": "2026-11-29T17:50:00+07:00",
+   "kind": "adjust",
+   "roles": [
+    "Trait",
+    "Myth",
+    "Althea"
+   ],
+   "title": "Menu voting dinonaktifkan bila jatah vote kurang dari 1",
+   "before": "Menu voting tetap terbuka dan pilihan Skip masih menambah 1 skip.",
+   "after": "Menu voting terkunci dan server menolak suara dari pemain berjatah vote 0 (Myth, Trait, Althea yang sudah menempel)."
+  },
+  {
+   "id": "cassel-mass-heal",
+   "at": "2026-11-29T09:30:00+07:00",
+   "kind": "buff",
+   "roles": [
+    "Cassel"
+   ],
+   "title": "Cassel mendapat skill aktif Pemulihan Massal",
+   "before": "Hanya drain pasif: menghisap 0.1 HP dari pemain ber-HP di atas 0.3 tiap malam.",
+   "after": "Ditambah skill aktif 1x: semua pemain hidup lain dipulihkan ke HP maksimal, dan Cassel pulih 0.1 untuk setiap pemain yang sudah tereliminasi (maksimal 3.0)."
+  },
+  {
+   "id": "dukun-curse",
+   "at": "2026-11-29T09:30:00+07:00",
+   "kind": "revamp",
+   "roles": [
+    "Dukun"
+   ],
+   "title": "Kutukan Dukun lebih jelas dan bisa ditahan",
+   "before": "Target kehilangan 0.2 magic HP tiap malam; tidak ada cara menahannya, dan tidak ada aturan setelah Dukun gugur.",
+   "after": "Kutukan dipasang opsional saat menyerang, bisa ditahan lewat aksi Kutukan Aktif (mis. pada Thorn saat Dukun sekarat). Bila Dukun gugur, kutukannya berlaku sekali lagi malam berikutnya lalu berhenti."
+  },
+  {
+   "id": "legend-share",
+   "at": "2026-11-29T09:30:00+07:00",
+   "kind": "adjust",
+   "roles": [
+    "Myth",
+    "Legend"
+   ],
+   "title": "Legend saling mengenal saat direkrut",
+   "before": "Legend baru tidak langsung melihat Legend lain yang direkrut di malam yang sama.",
+   "after": "Begitu rekrutmen selesai, Legend baru, Legend lain, dan Myth langsung saling mengenal di malam itu juga."
+  },
+  {
+   "id": "althea-visible",
+   "at": "2026-11-28T23:30:00+07:00",
+   "kind": "adjust",
+   "roles": [
+    "Althea"
+   ],
+   "title": "Althea terlihat oleh host dan timnya",
+   "before": "Host dan timnya tidak diberi tahu role Althea.",
+   "after": "Saat menempel, host dan Althea saling melihat role. Bila host di Tim Jahat atau tim Myth, seluruh timnya ikut melihat Althea agar tidak membunuhnya."
+  },
+  {
+   "id": "penyihir-delay",
+   "at": "2026-11-28T23:30:00+07:00",
+   "kind": "nerf",
+   "roles": [
+    "Penyihir"
+   ],
+   "title": "Ramuan baru siap dipakai mulai malam berikutnya",
+   "before": "Ramuan yang dibuat bisa langsung dipakai di malam yang sama.",
+   "after": "Ramuan yang baru dibuat baru siap dipakai di malam berikutnya."
+  },
+  {
+   "id": "survivor-immune",
+   "at": "2026-11-28T23:30:00+07:00",
+   "kind": "buff",
+   "roles": [
+    "Survivor"
+   ],
+   "title": "Survivor mendapat imunitas malam pasif",
+   "before": "Tanpa imunitas bawaan; imunitas hanya didapat lewat buff Althea.",
+   "after": "Lolos dari satu kematian di malam hari (termasuk true damage) dengan HP tersisa 0.1. Penyerang melihat \"Penyerangan gagal!\" dan Survivor melihat \"Kamu diserang! Waspadalah!\". Buff Althea menambah satu imunitas lagi."
+  },
+  {
+   "id": "spy-fake-ally",
+   "at": "2026-11-28T11:40:00+07:00",
+   "kind": "revamp",
+   "roles": [
+    "Mata-mata"
+   ],
+   "title": "Mata-mata menyamar sebagai rekan Tim Jahat",
+   "before": "Kunjungannya terlihat sebagai tindakan menyerang, dan Tim Jahat tidak menyerangnya sampai Sorcerer mengungkap role aslinya.",
+   "after": "Bagi Tim Jahat ia tampil sebagai rekan dengan role palsu, boleh membaca dan mengirim chat Tim Jahat secara anonim, dan kunjungannya tampil sebagai tanda serangan biasa. Malam 1 ia masih bisa diserang; mulai malam 2 tidak diserang sampai Sorcerer mengungkapnya."
+  },
+  {
+   "id": "shadow-visible",
+   "at": "2026-11-28T23:30:00+07:00",
+   "kind": "adjust",
+   "roles": [
+    "Bayangan"
+   ],
+   "title": "Bayangan tetap terlihat sebagai Bayangan oleh Tim Jahat setelah berpindah",
+   "before": "Kematian dicatat sebagai serangan Tim Jahat dengan role tubuh yang diambil alih.",
+   "after": "Publik melihat kematian \"tercabik\" dengan role tubuh yang diambil alih, sementara Tim Jahat tetap melihat Bayangan dan tahu ke tubuh siapa ia berpindah."
+  },
+  {
+   "id": "impostor-optional",
+   "at": "2026-11-28T11:40:00+07:00",
+   "kind": "adjust",
+   "roles": [
+    "Impostor"
+   ],
+   "title": "Pembunuhan Impostor menjadi opsional dan namanya memerah setelah membunuh",
+   "before": "Wajib membunuh satu pemain setelah voting.",
+   "after": "Boleh tidak membunuh (tidak ada target otomatis). Setelah membunuh, namanya tampil merah bagi semua pemain."
+  },
+  {
+   "id": "penghasut-cancel",
+   "at": "2026-11-28T11:40:00+07:00",
+   "kind": "revamp",
+   "roles": [
+    "Penghasut"
+   ],
+   "title": "Pembatalan voting tanpa pemungutan suara ulang",
+   "before": "Voting dibatalkan dan seluruh vote di-reset.",
+   "after": "Voting dibatalkan, tidak ada yang dieksekusi hari itu, suara tidak diulang, dan permainan langsung lanjut ke malam."
+  }
+ ]
+}

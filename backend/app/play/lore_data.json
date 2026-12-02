@@ -1,0 +1,1149 @@
+{
+ "story": [
+  {
+   "title": "Cerita Utama",
+   "label": "Bagian I",
+   "items": [
+    {
+     "type": "p",
+     "text": "Sejak zaman dahulu kala, Desa [Nama Desa] berdiri terisolasi di tengah hutan belantara yang diselimuti oleh kabut dan kegelapan abadi. Bukan kegelapan biasa, melainkan kabut pekat yang menyembunyikan monster, kutukan, dan entitas tak dikenal yang selalu mengintai batas desa."
+    },
+    {
+     "type": "p",
+     "text": "Satu-satunya alasan desa ini tetap bertahan adalah Penerawang. Dengan mata batinnya yang tajam dan jiwa yang tulus, ia menjadi mercusuar bagi seluruh penduduk, mendeteksi bahaya yang mengintai di balik bayangan sebelum malapetaka tiba."
+    },
+    {
+     "type": "p",
+     "text": "Dahulu, Penerawang tidak sendirian. Ia menyelamatkan seorang gadis sebatang kara dari ambang kehancuran dan membawanya masuk ke dalam kehangatan desa. Gadis itu kelak dikenal sebagai Sorcerer. Penerawang mengajarinya cara memahami energi alam, berharap mereka bisa menjaga desa bersama-sama."
+    },
+    {
+     "type": "p",
+     "text": "Namun, kebaikan hati Penerawang yang terbagi rata kepada seluruh warga justru menumbuhkan benih racun di hati Sorcerer. Ia merasa kasih sayang Penerawang padanya tidaklah istimewa. Rasa iri perlahan berubah menjadi obsesi dan kebencian. Merasa terabaikan, Sorcerer melarikan diri menembus batas desa dan menyerahkan dirinya pada kegelapan di luar sana."
+    },
+    {
+     "type": "p",
+     "text": "Kini, Sorcerer kembali. Tidak lagi sebagai gadis yang rapuh, melainkan sebagai dalang yang merobek perisai pelindung desa. Ia memanggil para Werewolf yang haus darah, membangkitkan arwah penasaran, dan menanamkan benih keserakahan di hati warga yang lemah."
+    },
+    {
+     "type": "p",
+     "text": "Kabut kegelapan kini telah menyusup ke dalam pemukiman. Di balik wajah ramah para tetangga, ancaman nyata sedang bersembunyi. Cahaya Penerawang mulai meredup, dan nasib desa kini bergantung pada siapa yang mampu bertahan, siapa yang bisa dipercaya, dan siapa yang berkhianat di balik selimut malam."
+    }
+   ]
+  },
+  {
+   "title": "Lanjutan Kisah (Retaknya Perisai Cahaya)",
+   "label": "Bagian II",
+   "items": [
+    {
+     "type": "p",
+     "text": "Kepergian Sorcerer menembus batas kabut awalnya disambut kesunyian oleh penduduk desa. Penerawang sempat berharap mantan muridnya itu hanya membutuhkan waktu untuk menenangkan hati dan suatu hari akan pulang. Namun, waktu berlalu tanpa kabar, sementara hawa dingin dari luar hutan perlahan terasa semakin menusuk tulang setiap malam."
+    },
+    {
+     "type": "p",
+     "text": "Di kedalaman hutan kelam, Sorcerer ternyata tidak berdiam diri. Ia mengikat persekutuan dengan Dukun—musuh bebuyutan desa sejak zaman dahulu—serta menghimpun kekuatan sihir terlarang dari balik bayangan. Pada suatu malam tanpa bulan, Sorcerer kembali berdiri di depan batas desa. Dengan sekali hantaman energi gelap yang pekat, ia merobek kubah perisai cahaya yang selama bertahun-tahun dijaga ketat oleh Penerawang."
+    },
+    {
+     "type": "p",
+     "text": "Suara retakan perisai itu menggema hingga ke penjuru pemukiman, memicu gelombang kejut sihir yang mengubah segalanya dalam sekejap:"
+    },
+    {
+     "type": "bullet",
+     "text": "Dari balik kegelapan, Sorcerer menyusupkan para kaki tangannya ke tengah warga—mulai dari monster hutan yang haus darah, arwah penuh dendam, serpihan bayangan, hingga penduduk yang hatinya diracuni keserakahan dan hasutan."
+    },
+    {
+     "type": "bullet",
+     "text": "Dari kedalaman hutan dan masa lalu, guncangan sihir tersebut membangunkan entitas-entitas kuno yang selama ini tertidur atau tersegel, menarik kembali makhluk pendendam ke pemukiman, sekaligus menjebak para pengembara luar di dalam kabut yang tak lagi memiliki jalan keluar."
+    },
+    {
+     "type": "p",
+     "text": "Kini, desa yang dulunya damai telah berubah menjadi arena pertarungan takdir. Di siang hari mereka berkumpul di balai sidang dengan wajah ramah penuh kepura-puraan, namun begitu matahari terbenam, taring, kutukan, dan rahasia mulai bergerak mencari mangsa."
+    },
+    {
+     "type": "p",
+     "text": "Perisai cahaya telah runtuh dan musuh kini bersembunyi di balik wajah para tetangga. Bagaimana cara Tim Baik mengalahkan semua ancaman yang ada? Di tengah kabut tipu daya dan pengkhianatan yang mengintai setiap malam, mampukah mereka menyingkap kebenaran sebelum desa ini jatuh sepenuhnya ke dalam kegelapan?"
+    }
+   ]
+  }
+ ],
+ "relation_legend": [
+  "Arah → (relasi>) : Karakter merupakan [hubungan] bagi Target Relasi.",
+  "Arah ← (<relasi) : Karakter menganggap Target Relasi sebagai [hubungan].",
+  "Arah ↔ (<relasi>) : Relasi timbal balik dua arah."
+ ],
+ "factions": [
+  {
+   "key": "good",
+   "label": "Tim Baik",
+   "roles": [
+    "Warga Desa Pria",
+    "Warga Desa Wanita",
+    "Penjaga",
+    "Penerawang",
+    "Penyihir",
+    "Pemburu",
+    "Dokter",
+    "Mata-mata",
+    "Victim",
+    "Thorn",
+    "Hakim",
+    "Dream Maker",
+    "Soulweaver",
+    "Awakening"
+   ]
+  },
+  {
+   "key": "evil",
+   "label": "Tim Jahat",
+   "roles": [
+    "Werewolf",
+    "Sorcerer",
+    "Greed",
+    "Impostor",
+    "Ghost",
+    "Dukun",
+    "Penghasut",
+    "Bayangan"
+   ]
+  },
+  {
+   "key": "neutral",
+   "label": "Tim Netral",
+   "roles": [
+    "Penipu",
+    "Vampir",
+    "Myth",
+    "Legend",
+    "Survivor",
+    "Trait",
+    "Althea",
+    "Cassel"
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "name": "Warga Desa Pria",
+   "gender": "L",
+   "faction": "good",
+   "paragraphs": [
+    "Lahir dan besar di bawah naungan cahaya Penerawang, ia adalah tulang punggung desa yang bekerja mengolah ladang dan menjaga perbatasan kebun di pinggir hutan. Hidup di lingkungan yang terus-menerus diterpa hawa dingin kabut luar membuat tubuhnya terbiasa beradaptasi dan pulih dengan cepat dari kelelahan maupun luka ringan.",
+    "Meski tidak dibekali ilmu sihir tinggi atau senjata mematikan, insting bertani dan kepekaannya terhadap perubahan alam sekitar sangat tajam. Ketika sihir Sorcerer mulai merobek perisai desa, ia tidak hanya berdiam diri; ia memanjat menara pantau atau bersembunyi di balik semak malam hari untuk mengawasi gerak-gerik mencurigakan para tetangganya demi membantu Penerawang menjaga kedamaian desa."
+   ],
+   "relations": [
+    {
+     "dir": "<>",
+     "target": "Dokter",
+     "rel": "Kekasih",
+     "sentence": "Warga Desa Pria dan Dokter adalah sepasang kekasih.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Warga Desa Wanita",
+   "gender": "P",
+   "faction": "good",
+   "paragraphs": [
+    "Ia adalah salah satu tetua sekaligus tokoh masyarakat yang paling dihormati di balai desa. Sejak muda, ia mengurus pembagian hasil panen, menengahi sengketa antarwarga, dan menjadi jembatan komunikasi antara penduduk biasa dengan Penerawang. Karena ketegasan dan kebijaksanaannya yang tidak pernah memihak, suaranya selalu menjadi kata putus yang ditaati seluruh warga.",
+    "Ketika kegelapan Sorcerer menyusup dan memecah belah kepercayaan warga lewat fitnah serta bisikan jahat, ia sadar bahwa musyawarah biasa sering kali buntu. Di saat-saat genting ketika desa terancam salah mengambil keputusan, ia berani menggunakan hak suaranya yang mutlak untuk menentukan siapa yang harus disingkirkan demi menyelamatkan desa dari kehancuran."
+   ],
+   "relations": [
+    {
+     "dir": "<>",
+     "target": "Penjaga",
+     "rel": "Kekasih",
+     "sentence": "Warga Desa Wanita dan Penjaga adalah sepasang kekasih.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<>",
+     "target": "Dokter",
+     "rel": "Teman",
+     "sentence": "Dokter dan Warga Desa Wanita berteman.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Penjaga",
+   "gender": "L",
+   "faction": "good",
+   "paragraphs": [
+    "Ia adalah panglima garis depan sekaligus pemegang perisai warisan kuno desa yang ditempa dari logam meteor dan diberkati langsung oleh cahaya Penerawang. Sejak muda, ia mendedikasikan hidupnya berjaga di gerbang utama desa—titik paling rawan yang berbatasan langsung dengan kabut kegelapan. Baginya, tidak ada satu pun warga desa yang boleh terluka selama ia masih sanggup berdiri.",
+    "Ketika teror Werewolf dari hutan mulai menerobos masuk setiap malam, Penjaga berpatroli dari satu rumah ke rumah lain tanpa kenal lelah. Dengan perisai besarnya, ia siap pasang badan menahan cakaran, taring, maupun senjata tajam apa pun yang mengarah ke warga yang ia lindungi. Namun, ia sadar bahwa kekuatan fisik dan perisai besinya punya batas: perisai itu hanya mampu menahan benturan nyata, dan tak berdaya menghadapi kutukan atau serangan sihir gelap yang menembus jiwa."
+   ],
+   "relations": [
+    {
+     "dir": "<>",
+     "target": "Warga Desa Wanita",
+     "rel": "Kekasih",
+     "sentence": "Warga Desa Wanita dan Penjaga adalah sepasang kekasih.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<>",
+     "target": "Penerawang",
+     "rel": "Teman",
+     "sentence": "Penjaga dan Penerawang berteman.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": ">",
+     "from": "Werewolf",
+     "rel": "Benci",
+     "sentence": "Werewolf membenci Penjaga."
+    }
+   ]
+  },
+  {
+   "name": "Penerawang",
+   "gender": "P",
+   "faction": "good",
+   "paragraphs": [
+    "Penjaga spiritual sekaligus lentera harapan bagi seluruh penghuni desa. Sejak mewarisi mata batin dari leluhurnya, Penerawang mengabdikan seluruh hidupnya untuk merawat perisai cahaya yang memisahkan desa dari kegelapan abadi di luar sana. Hatinya yang tulus dan kasih sayangnya yang tidak pernah membeda-bedakan membuat seluruh warga mencintainya—sebuah ketulusan yang ironisnya justru memicu rasa iri dan pengkhianatan dari Sorcerer, gadis yang dulu pernah ia selamatkan dan besarkan seperti adik sendiri.",
+    "Kini, setelah Sorcerer merobek perisai desa dan menyusupkan agen-agen kegelapan di antara penduduk, cahaya Penerawang tak lagi cukup untuk membentengi seluruh wilayah. Sebagai gantinya, ia memusatkan sisa energi batinnya untuk menembus tabir penyamaran setiap malam. Dengan menatap ke dalam kabut takdir, ia berusaha membaca wujud asli di balik topeng ramah para warga sebelum desa jatuh sepenuhnya ke tangan mantan muridnya itu."
+   ],
+   "relations": [
+    {
+     "dir": "<>",
+     "target": "Penjaga",
+     "rel": "Teman",
+     "sentence": "Penjaga dan Penerawang berteman.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Sorcerer",
+     "rel": "Murid",
+     "sentence": "Penerawang menganggap Sorcerer sebagai murid.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<>",
+     "target": "Penyihir",
+     "rel": "Sahabat",
+     "sentence": "Penerawang dan Penyihir bersahabat.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Myth",
+     "rel": "Ancaman",
+     "sentence": "Penerawang menganggap Myth sebagai ancaman.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Dukun",
+     "rel": "Musuh",
+     "sentence": "Penerawang menganggap Dukun sebagai musuh.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": "<",
+     "from": "Mata-mata",
+     "rel": "Penyelamat",
+     "sentence": "Mata-mata menganggap Penerawang sebagai penyelamat."
+    },
+    {
+     "dir": ">",
+     "from": "Dream Maker",
+     "rel": "Kagum",
+     "sentence": "Dream Maker mengagumi Penerawang."
+    },
+    {
+     "dir": "<",
+     "from": "Awakening",
+     "rel": "Guru",
+     "sentence": "Awakening menganggap Penerawang sebagai guru."
+    },
+    {
+     "dir": "<",
+     "from": "Sorcerer",
+     "rel": "Musuh",
+     "sentence": "Sorcerer menganggap Penerawang sebagai musuh."
+    },
+    {
+     "dir": ">",
+     "from": "Greed",
+     "rel": "Benci",
+     "sentence": "Greed membenci Penerawang."
+    },
+    {
+     "dir": ">",
+     "from": "Dukun",
+     "rel": "Musuh",
+     "sentence": "Dukun merupakan musuh bagi Penerawang."
+    },
+    {
+     "dir": ">",
+     "from": "Penghasut",
+     "rel": "Benci",
+     "sentence": "Penghasut membenci Penerawang."
+    },
+    {
+     "dir": "<",
+     "from": "Myth",
+     "rel": "Musuh",
+     "sentence": "Myth menganggap Penerawang sebagai musuh."
+    }
+   ]
+  },
+  {
+   "name": "Penyihir",
+   "gender": "P",
+   "faction": "good",
+   "paragraphs": [
+    "Tinggal di sebuah pondok penuh botol kaca dan tanaman herbal langka di ujung desa, Penyihir adalah ahli alkimia sekaligus penawar racun terbaik di pemukiman. Dahulu, ia adalah sahabat seperguruan Penerawang dan Sorcerer yang memilih mendalami sifat-sifat elemen alam ketimbang kekuatan batin atau sihir murni. Ketika Sorcerer berkhianat dan kabur ke dalam kegelapan, Penyihir bersumpah akan menggunakan seluruh pengetahuannya tentang tumbuhan bercahaya dan getah beracun hutan untuk melindungi desa.",
+    "Setiap malam di bawah cahaya lilin, ia meracik bahan-bahan langka menjadi dua jenis eliksir: ramuan emas penghangat jiwa yang mampu menutup luka parah seketika, serta cairan ungu pekat dari sari bunga malam yang membakar esensi sihir musuh. Karena kedua ramuan itu memiliki energi alam yang berlawanan, mencampurkannya pada satu orang hanya akan membuat keduanya saling menetralkan dan menguap sia-sia."
+   ],
+   "relations": [
+    {
+     "dir": "<>",
+     "target": "Penerawang",
+     "rel": "Sahabat",
+     "sentence": "Penerawang dan Penyihir bersahabat.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Pemburu",
+     "rel": "Teman",
+     "sentence": "Penyihir menganggap Pemburu sebagai teman.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Sorcerer",
+     "rel": "Mantan-teman",
+     "sentence": "Penyihir menganggap Sorcerer sebagai mantan-teman.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": "<",
+     "from": "Pemburu",
+     "rel": "Sahabat",
+     "sentence": "Pemburu menganggap Penyihir sebagai sahabat."
+    },
+    {
+     "dir": "<",
+     "from": "Thorn",
+     "rel": "Penyelamat",
+     "sentence": "Thorn menganggap Penyihir sebagai penyelamat."
+    },
+    {
+     "dir": ">",
+     "from": "Sorcerer",
+     "rel": "Benci",
+     "sentence": "Sorcerer membenci Penyihir."
+    },
+    {
+     "dir": ">",
+     "from": "Ghost",
+     "rel": "Benci",
+     "sentence": "Ghost membenci Penyihir."
+    }
+   ]
+  },
+  {
+   "name": "Pemburu",
+   "gender": "L",
+   "faction": "good",
+   "paragraphs": [
+    "Sebelum kabut kegelapan Sorcerer menerobos masuk, Pemburu adalah satu-satunya warga desa yang berani melangkahkan kaki menembus batas hutan kelam untuk berburu dan memetakan sarang monster. Ia mengenal bau darah Werewolf, jejak kaki makhluk bayangan, serta cara melumpuhkan target dalam satu tarikan pelatuk. Senapan laras panjang miliknya menggunakan peluru perak khusus yang ditempa dengan abu kayu suci dari altar Penerawang.",
+    "Pemburu hidup dengan kode kehormatan yang kaku dan tanpa kompromi: pelurunya tidak boleh meleset dari monster. Baginya, menumpahkan darah warga tak berdosa dengan tangannya sendiri adalah dosa terberat yang tak termaafkan. Jika suatu malam pelurunya menembus jantung orang yang ternyata merupakan warga desa yang baik, rasa bersalah dan sumpah jiwanya akan langsung merenggut nyawanya sendiri di tempat yang sama."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Werewolf",
+     "rel": "Musuh",
+     "sentence": "Pemburu menganggap Werewolf sebagai musuh.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Penyihir",
+     "rel": "Sahabat",
+     "sentence": "Pemburu menganggap Penyihir sebagai sahabat.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": "<",
+     "from": "Penyihir",
+     "rel": "Teman",
+     "sentence": "Penyihir menganggap Pemburu sebagai teman."
+    },
+    {
+     "dir": "<",
+     "from": "Thorn",
+     "rel": "Penyelamat",
+     "sentence": "Thorn menganggap Pemburu sebagai penyelamat."
+    },
+    {
+     "dir": "<",
+     "from": "Werewolf",
+     "rel": "Ancaman",
+     "sentence": "Werewolf menganggap Pemburu sebagai ancaman."
+    }
+   ]
+  },
+  {
+   "name": "Dokter",
+   "gender": "P",
+   "faction": "good",
+   "paragraphs": [
+    "Sebagai tabib utama di klinik kecil tengah desa, Dokter adalah sosok tenang yang tangannya selalu cekatan merawat warga yang sakit maupun terluka. Berbeda dengan Penyihir yang meramu cairan magis berenergi besar, Dokter mengandalkan ilmu medis tradisional, perban herbal, dan salep penyembuh yang diracik dari tanaman kebun desa. Karena pengobatannya bergantung pada kondisi fisik pasien dan ketersediaan bahan obat di tasnya, hasil perawatannya tidak selalu sama—terkadang hanya cukup menutup luka ringan, namun di saat tepat bisa memulihkan luka yang cukup dalam.",
+    "Ia memiliki dedikasi tinggi yang tak pernah padam. Setiap kali ia berjaga di malam hari namun tidak ada pasien yang berhasil ia rawat—entah karena targetnya tidak terluka atau ia salah mengantisipasi—ia justru menggunakan waktu luang itu untuk meracik salep yang lebih pekat dan menyiapkan peralatan medis yang jauh lebih matang untuk malam berikutnya."
+   ],
+   "relations": [
+    {
+     "dir": "<>",
+     "target": "Warga Desa Pria",
+     "rel": "Kekasih",
+     "sentence": "Warga Desa Pria dan Dokter adalah sepasang kekasih.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<>",
+     "target": "Warga Desa Wanita",
+     "rel": "Teman",
+     "sentence": "Dokter dan Warga Desa Wanita berteman.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Mata-mata",
+   "gender": "L",
+   "faction": "good",
+   "paragraphs": [
+    "Dahulu ia adalah seorang pengembara dan pencari jejak yang diselamatkan Penerawang dari badai kabut hutan. Sebagai balas budi, ia tinggal di desa sebagai penjaga rahasia yang bergerak dalam diam. Mengenakan jubah kelam yang membaur dengan bayangan malam, Mata-mata memiliki kemampuan menyelinap tanpa suara dan mengaburkan aura jiwanya sehingga menyerupai energi makhluk kegelapan.",
+    "Saking sempurnanya teknik penyamaran aura itu, para kaki tangan Sorcerer di malam hari sering mengira dirinya adalah salah satu pembunuh dari pihak mereka sendiri. Memanfaatkan celah ini, ia menyelinap ke rumah-rumah warga untuk mengawasi dari balik atap atau celah jendela. Jika penghuni rumah itu diserang dan dibunuh, Mata-mata mampu mencatat wajah dan identitas seluruh penyerang yang datang sebelum mereka sempat kabur ke dalam kabut—kecuali jika mata sihir Sorcerer berhasil menembus penyamarannya."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Penerawang",
+     "rel": "Penyelamat",
+     "sentence": "Mata-mata menganggap Penerawang sebagai penyelamat.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Sorcerer",
+     "rel": "Ancaman",
+     "sentence": "Mata-mata menganggap Sorcerer sebagai ancaman.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Victim",
+   "gender": "L",
+   "faction": "good",
+   "paragraphs": [
+    "Dahulu ia adalah seorang penyihir gelap pengembara yang mempelajari seni terlarang pemindahan jiwa di luar batas desa. Namun, setelah menyaksikan kehancuran yang ditimbulkan oleh ambisi buta Sorcerer dan tersentuh oleh ketulusan hati Penerawang serta warga desa yang menerimanya tanpa prasangka, ia memutuskan untuk bertobat. Ia menyegel seluruh sihir penyerangnya, menyisakan satu-satunya mantra terlarang yang ia ubah tujuannya menjadi jalan penebusan dosa: Ritual Penukaran Nyawa.",
+    "Karena mantranya berasal dari sihir gelap kuno, energi tersebut tidak bisa memilih-milih siapa yang layak diselamatkan—ia bekerja secara mutlak dengan membatalkan seluruh benang kematian yang terjadi di desa pada malam itu, bahkan jika yang seharusnya mati adalah musuh desa sekalipun. Dan sesuai hukum alam sihir gelap, nyawa perapalnyalah yang langsung diambil sebagai harga bayaran begitu mantra diaktifkan, terlepas dari ada atau tidaknya nyawa yang terselamatkan malam itu."
+   ],
+   "relations": [
+    {
+     "dir": "<>",
+     "target": "Soulweaver",
+     "rel": "Guru-murid",
+     "sentence": "Victim dan Soulweaver terikat hubungan guru dan murid.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Thorn",
+   "gender": "P",
+   "faction": "good",
+   "paragraphs": [
+    "Ia adalah seorang tuan putri yang melarikan diri dari istana kerajaannya yang megah demi mencari kebebasan. Dalam pelariannya, ia tersesat masuk ke dalam hutan berkabut gelap di luar desa dan terpapar energi magis purba hutan tersebut hingga jatuh tak sadarkan diri. Beruntung, Pemburu menemukannya di tengah patroli dan membawanya ke desa, lalu menitipkannya kepada Penyihir untuk dirawat hingga pulih.",
+    "Ketika ia akhirnya siuman, energi magis hutan kabut itu ternyata telah menyatu dengan darah bangsawannya dan bermutasi menjadi sulur-sulur mawar kristal berduri yang melindungi tubuhnya. Merasa berhutang budi pada Pemburu, Penyihir, dan warga desa yang telah memberinya rumah serta kebebasan sejati, Thorn bersumpah menjaga desa. Sulur berduri di tubuhnya bereaksi otomatis memantulkan kembali setiap serangan yang menyentuhnya—dan jika ia gugur, seluruh energi magis hutan yang tersimpan di tubuhnya akan meledak sekaligus menghukum para penyerangnya."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Pemburu",
+     "rel": "Penyelamat",
+     "sentence": "Thorn menganggap Pemburu sebagai penyelamat.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Penyihir",
+     "rel": "Penyelamat",
+     "sentence": "Thorn menganggap Penyihir sebagai penyelamat.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Hakim",
+   "gender": "L",
+   "faction": "good",
+   "paragraphs": [
+    "Ia adalah pemegang Kitab Hukum Kuno sekaligus penegak keadilan tertinggi di balai pengadilan desa. Sejak sebelum kabut kegelapan Sorcerer merobek perbatasan, Hakim dikenal sebagai sosok berwibawa yang selalu menuntut bukti nyata dan menolak penghakiman massal yang gegabah. Baginya, kepanikan warga di tengah teror malam sering kali dimanfaatkan oleh para pengkhianat untuk menggiring opini dan menyingkirkan orang yang tidak bersalah.",
+    "Ketika perdebatan di balai desa mulai kacau, saling tuduh tidak terkendali, atau warga cenderung memilih untuk diam tanpa keputusan, Hakim akan mengetukkan palu hukumnya dengan keras. Sekali palu itu diketukkan, seluruh hasil pemungutan suara awal dinyatakan batal demi hukum. Ia kemudian menetapkan sejumlah nama tersangka utama yang paling mencurigakan berdasarkan pengamatannya, memaksa seluruh warga desa untuk memberikan keputusan tegas tanpa ada lagi yang boleh menghindar atau bersembunyi di balik sikap netral."
+   ],
+   "relations": [
+    {
+     "dir": ">",
+     "target": "Penghasut",
+     "rel": "Benci",
+     "sentence": "Hakim membenci Penghasut.",
+     "target_is_role": true
+    },
+    {
+     "dir": ">",
+     "target": "Penipu",
+     "rel": "Benci",
+     "sentence": "Hakim membenci Penipu.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": "<",
+     "from": "Vampir",
+     "rel": "Teman",
+     "sentence": "Vampir menganggap Hakim sebagai teman."
+    }
+   ]
+  },
+  {
+   "name": "Dream Maker",
+   "gender": "P",
+   "faction": "good",
+   "paragraphs": [
+    "Sesosok entitas misterius berjubah bintang yang wujud aslinya selalu tersembunyi di balik topeng bulan sabit pucat. Dream Maker muncul dari celah antara dunia nyata dan alam mimpi ketika energi sihir Penerawang berbenturan dengan kabut kegelapan Sorcerer. Tidak memihak pada kegelapan, ia memilih menetap di menara lonceng tua desa untuk melindungi pikiran para warga dari teror malam.",
+    "Dengan menaburkan pasir mimpi ke udara malam, Dream Maker mampu menarik seluruh penduduk desa—termasuk monster dan penyihir yang berkeliaran—ke dalam kondisi tidur lelap yang dalam (Malam Mimpi). Di dalam alam mimpi tersebut, semua senjata menjadi tumpul, cakaran tak dapat menembus kulit, dan mantra penghancur maupun penyembuh lumpuh seketika. Hanya kekuatan pikiran, penglihatan batin, dan pengintaian yang masih bisa bergerak menembus kabut mimpi tersebut."
+   ],
+   "relations": [
+    {
+     "dir": ">",
+     "target": "Penerawang",
+     "rel": "Kagum",
+     "sentence": "Dream Maker mengagumi Penerawang.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Soulweaver",
+   "gender": "P",
+   "faction": "good",
+   "paragraphs": [
+    "Dahulu ia adalah seorang gadis perawat makam keramat desa yang sering melihat arwah penasaran bergentayangan di perbatasan kabut, namun tidak memiliki cara untuk membantu mereka. Setelah Victim bertobat dan diterima tinggal di desa, gadis ini menjadi satu-satunya orang yang berani mendekati mantan penyihir gelap tersebut dan memohon untuk berguru. Melihat ketulusan hatinya, Victim pun menerimanya sebagai murid.",
+    "Menyadari betapa berbahayanya ilmu pemindahan jiwa yang dulu ia kuasai, Victim membuang seluruh elemen sihir gelap dan tumbal nyawa dari ajarannya, lalu memurnikannya hanya menjadi teknik dasar untuk merajut dan mengikat benang jiwa. Di luar dugaan, di tangan Soulweaver yang berhati murni, teknik yang telah dimurnikan itu justru berevolusi menjadi sihir cahaya perak yang jauh lebih stabil. Ia mampu melihat benang jiwa penduduk yang terputus di langit malam dan menenunnya kembali ke dalam raga yang telah dingin tanpa harus mengorbankan nyawa siapa pun—meski raga yang dibangkitkan tetap berada dalam kondisi yang sangat rapuh akibat guncangan kematian."
+   ],
+   "relations": [
+    {
+     "dir": "<>",
+     "target": "Victim",
+     "rel": "Guru-murid",
+     "sentence": "Victim dan Soulweaver terikat hubungan guru dan murid.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Awakening",
+   "gender": "L",
+   "faction": "good",
+   "paragraphs": [
+    "Ia adalah seorang pemuda yatim piatu yang tumbuh besar tanpa bakat sihir maupun keahlian bertarung khusus—sebuah \"wadah kosong\" di mata para tetua desa. Namun, Penerawang pernah melihat bahwa jiwa pemuda ini sebenarnya adalah cermin murni yang mampu menyerap dan membangkitkan jejak kekuatan orang lain ketika desa berada di ambang kehancuran.",
+    "Ketika teror Sorcerer mencapai puncaknya dan darah mulai tumpah di desa, potensi terpendam di dalam diri Awakening akhirnya terbangun. Jiwa cerminnya menyelaraskan diri dengan salah satu kekuatan pelindung yang ada di takdir desa, mewarisi seluruh ingatan tempur, teknik, maupun kemampuan magis dari sumber kekuatan tersebut secara utuh. Dari sekadar pemuda biasa, ia bangkit menjadi penerus harapan yang siap memikul beban peran apa pun yang diwariskan kepadanya."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Penerawang",
+     "rel": "Guru",
+     "sentence": "Awakening menganggap Penerawang sebagai guru.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Werewolf",
+   "gender": "L",
+   "faction": "evil",
+   "paragraphs": [
+    "Monster pemburu purba dari kedalaman hutan berkabut yang wujudnya terbelah antara manusia biasa di siang hari dan siluman serigala buas ketika bulan naik. Dahulu, para Werewolf selalu tertahan di luar batas desa oleh perisai cahaya Penerawang. Namun, setelah Sorcerer merobek perisai tersebut dan membuka jalan masuk, Werewolf menyusup ke dalam pemukiman dan berbaur di antara warga layaknya tetangga biasa.",
+    "Di bawah selimut malam, insting berburunya bangkit sepenuhnya. Dengan cakar tajam dan kekuatan fisik yang brutal, ia mengintai mangsa seorang diri dari rumah ke rumah. Karena keserakahan akan darah yang menguasai pikirannya di malam hari, ia tidak bekerja dalam kawanan teratur pada awalnya—ia menyerang siapa saja yang menjadi incarannya dengan serangan fisik murni yang sanggup merobek pertahanan biasa, kecuali jika terhadang oleh perisai kokoh sang Penjaga."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Pemburu",
+     "rel": "Ancaman",
+     "sentence": "Werewolf menganggap Pemburu sebagai ancaman.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Sorcerer",
+     "rel": "Tuan",
+     "sentence": "Werewolf menganggap Sorcerer sebagai tuan.",
+     "target_is_role": true
+    },
+    {
+     "dir": ">",
+     "target": "Penjaga",
+     "rel": "Benci",
+     "sentence": "Werewolf membenci Penjaga.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": "<",
+     "from": "Pemburu",
+     "rel": "Musuh",
+     "sentence": "Pemburu menganggap Werewolf sebagai musuh."
+    }
+   ]
+  },
+  {
+   "name": "Sorcerer",
+   "gender": "P",
+   "faction": "evil",
+   "paragraphs": [
+    "Dalang utama di balik runtuhnya kedamaian desa. Dahulu ia adalah seorang gadis yatim piatu yang diselamatkan Penerawang dari kehancuran dan dibesarkan penuh kasih sayang di desa. Namun, kebaikan Penerawang yang terbagi rata kepada semua warga menumbuhkan rasa iri dan kehausan akan pengakuan di hati Sorcerer. Merasa tidak pernah menjadi satu-satunya yang istimewa, ia melarikan diri menembus kabut kegelapan dan mengikat perjanjian dengan sihir terlarang.",
+    "Kini ia kembali sebagai penyihir kegelapan yang mengendalikan kekuatan penghancur dan mata batin kelam. Setiap malam, ia menembus tabir pikiran warga untuk menyingkap jati diri mereka sekaligus melancarkan ledakan sihir gelap yang menembus pertahanan fisik biasa. Pada malam pertama penyusupannya, kabut kegelapan masih memisahkan dirinya dengan para kaki tangan jahat lainnya sehingga mereka belum saling mengenali. Baru setelah fajar pertama menyingsing dan ikatan kegelapan menyatu, ia memimpin seluruh pasukan jahat dengan membagikan seluruh hasil penglihatan gelapnya kepada mereka."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Penerawang",
+     "rel": "Musuh",
+     "sentence": "Sorcerer menganggap Penerawang sebagai musuh.",
+     "target_is_role": true
+    },
+    {
+     "dir": ">",
+     "target": "Penyihir",
+     "rel": "Benci",
+     "sentence": "Sorcerer membenci Penyihir.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Dukun",
+     "rel": "Sekutu",
+     "sentence": "Sorcerer menganggap Dukun sebagai sekutu.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Myth",
+     "rel": "Musuh",
+     "sentence": "Sorcerer menganggap Myth sebagai musuh.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Bayangan",
+     "rel": "Alat",
+     "sentence": "Sorcerer menganggap Bayangan sebagai alat.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": "<",
+     "from": "Penerawang",
+     "rel": "Murid",
+     "sentence": "Penerawang menganggap Sorcerer sebagai murid."
+    },
+    {
+     "dir": "<",
+     "from": "Penyihir",
+     "rel": "Mantan-teman",
+     "sentence": "Penyihir menganggap Sorcerer sebagai mantan-teman."
+    },
+    {
+     "dir": "<",
+     "from": "Mata-mata",
+     "rel": "Ancaman",
+     "sentence": "Mata-mata menganggap Sorcerer sebagai ancaman."
+    },
+    {
+     "dir": "<",
+     "from": "Werewolf",
+     "rel": "Tuan",
+     "sentence": "Werewolf menganggap Sorcerer sebagai tuan."
+    },
+    {
+     "dir": "<",
+     "from": "Greed",
+     "rel": "Tuan",
+     "sentence": "Greed menganggap Sorcerer sebagai tuan."
+    },
+    {
+     "dir": ">",
+     "from": "Impostor",
+     "rel": "Utusan",
+     "sentence": "Impostor merupakan utusan bagi Sorcerer."
+    },
+    {
+     "dir": "<",
+     "from": "Ghost",
+     "rel": "Penyelamat",
+     "sentence": "Ghost menganggap Sorcerer sebagai penyelamat."
+    },
+    {
+     "dir": ">",
+     "from": "Dukun",
+     "rel": "Sekutu",
+     "sentence": "Dukun merupakan sekutu bagi Sorcerer."
+    },
+    {
+     "dir": "<",
+     "from": "Penghasut",
+     "rel": "Teman",
+     "sentence": "Penghasut menganggap Sorcerer sebagai teman."
+    },
+    {
+     "dir": "<",
+     "from": "Bayangan",
+     "rel": "Pencipta",
+     "sentence": "Bayangan menganggap Sorcerer sebagai pencipta."
+    },
+    {
+     "dir": "<",
+     "from": "Penipu",
+     "rel": "Ancaman",
+     "sentence": "Penipu menganggap Sorcerer sebagai ancaman."
+    },
+    {
+     "dir": "<",
+     "from": "Myth",
+     "rel": "Musuh",
+     "sentence": "Myth menganggap Sorcerer sebagai musuh."
+    }
+   ]
+  },
+  {
+   "name": "Greed",
+   "gender": "L",
+   "faction": "evil",
+   "paragraphs": [
+    "Dahulu ia adalah seorang saudagar dan penambang batu mulia di desa yang terobsesi menimbun kekayaan melebihi siapa pun. Ketika kabut gelap Sorcerer menyusup ke dalam desa, rasa tamak di hatinya menjadi celah sempurna bagi bisikan kegelapan untuk meracuni jiwanya. Sorcerer memberinya sebuah kapak berlapis emas terkutuk yang menyerap emosi keserakahan penggunanya dan mengubahnya menjadi kekuatan fisik yang buas.",
+    "Di awal malam penyusupannya, senjata terkutuk itu masih terasa berat dan hanya menghasilkan tebasan yang lemah. Namun, seiring berjalannya waktu dan semakin banyak kekacauan serta ketakutan yang melanda desa, hasrat serakah di dalam dirinya terus meluap tak terbendung. Setiap malam yang berlalu membuat tebasannya semakin berat, cepat, dan mematikan, hingga pada malam-malam terakhir ia menjelma menjadi monster penebas yang nyaris tak terhentikan."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Sorcerer",
+     "rel": "Tuan",
+     "sentence": "Greed menganggap Sorcerer sebagai tuan.",
+     "target_is_role": true
+    },
+    {
+     "dir": ">",
+     "target": "Penerawang",
+     "rel": "Benci",
+     "sentence": "Greed membenci Penerawang.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Impostor",
+   "gender": "L",
+   "faction": "evil",
+   "paragraphs": [
+    "Seorang pembunuh bayaran misterius dari luar desa yang disewa dan diselundupkan oleh Sorcerer dengan topeng penyamaran sempurna. Berbeda dengan monster hutan yang berburu di bawah kegelapan malam, Impostor justru memanfaatkan momen ketika seluruh warga desa berkumpul di balai sidang. Ia membaur di tengah kerumunan, bersorak paling keras saat pemungutan suara berlangsung, dan menunggu detik ketika perhatian semua orang teralihkan oleh hasil sidang.",
+    "Begitu ketegangan sidang berakhir dan warga mulai bubar sebelum malam tiba, Impostor menyelinap di balik kerumunan untuk menghabisi satu target secara senyap namun brutal. Karena aksinya dilakukan secara nekat di siang atau senja hari tepat setelah sidang, jejak darah dan identitas penyamarannya biasanya langsung terbongkar saat matahari terbit keesokan paginya—kecuali jika energi mistis Althea menyelimuti dirinya dan menghapus seluruh jejak pada pembunuhan pertamanya."
+   ],
+   "relations": [
+    {
+     "dir": ">",
+     "target": "Sorcerer",
+     "rel": "Utusan",
+     "sentence": "Impostor merupakan utusan bagi Sorcerer.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Ghost",
+   "gender": "P",
+   "faction": "evil",
+   "paragraphs": [
+    "Dahulu ia adalah seorang gadis desa yang meninggal secara tragis di tepi hutan berkabut dan merasa dilupakan oleh orang-orang di sekitarnya. Melihat arwah gadis itu yang terus dirundung kesedihan, Sorcerer mendekatinya dan menawarkan bantuan untuk membangkitkannya kembali dalam sebuah raga fana agar ia bisa pulang dan merasakan kehangatan desa lagi. Namun, karena kebangkitannya terjadi tepat setelah insiden robeknya perisai cahaya Penerawang yang memicu kepanikan dan kekacauan besar, penduduk desa justru terlalu sibuk menyelamatkan diri dan kembali mengabaikan kehadirannya.",
+    "Merasa dikhianati harapan dan terabaikan untuk kedua kalinya, kesedihan di hatinya berubah menjadi amarah yang pekat. Selama masih terkurung di dalam raga fananya, ia tidak bisa melukai siapa pun. Namun, begitu raga tersebut kembali hancur dan ia mati untuk kedua kalinya, arwahnya melayang bebas sebagai wujud pendendam yang meneror penduduk desa setiap malam dengan serangan energi gaib yang dingin dan mematikan."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Sorcerer",
+     "rel": "Penyelamat",
+     "sentence": "Ghost menganggap Sorcerer sebagai penyelamat.",
+     "target_is_role": true
+    },
+    {
+     "dir": ">",
+     "target": "Penyihir",
+     "rel": "Benci",
+     "sentence": "Ghost membenci Penyihir.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Dukun",
+   "gender": "X",
+   "faction": "evil",
+   "paragraphs": [
+    "Sesosok praktisi ilmu hitam kuno berjubah lusuh dan bertopeng tengkorak hewan yang wujud aslinya tak pernah diketahui siapa pun. Sejak zaman dahulu kala, Dukun sudah menjadi musuh bebuyutan desa yang selalu berusaha menembus perisai cahaya leluhur Penerawang dari balik kabut hutan. Tidak hanya memusuhi penduduk desa, ia juga menyimpan permusuhan lama dengan Myth—entitas purba yang dianggapnya selalu menghalangi ambisinya menguasai energi mistis di wilayah tersebut.",
+    "Ketika Sorcerer melarikan diri meninggalkan desa dan terjerumus ke dalam kegelapan, Sorcerer sendirilah yang mendatangi sarang Dukun di kedalaman hutan untuk mengajaknya bekerja sama menghancurkan ketentraman desa. Melihat kesempatan emas untuk menuntaskan permusuhan lamanya, Dukun menyetujui persekutuan itu. Setiap malam ia melancarkan serangan sihir gelap sekaligus menanamkan kutukan ilmu hitam yang terus menggerogoti nyawa korbannya malam demi malam, meski satu jiwa hanya bisa diikat oleh satu kutukan pada waktu yang sama."
+   ],
+   "relations": [
+    {
+     "dir": ">",
+     "target": "Myth",
+     "rel": "Musuh",
+     "sentence": "Dukun merupakan musuh bagi Myth.",
+     "target_is_role": true
+    },
+    {
+     "dir": ">",
+     "target": "Penerawang",
+     "rel": "Musuh",
+     "sentence": "Dukun merupakan musuh bagi Penerawang.",
+     "target_is_role": true
+    },
+    {
+     "dir": ">",
+     "target": "Sorcerer",
+     "rel": "Sekutu",
+     "sentence": "Dukun merupakan sekutu bagi Sorcerer.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": "<",
+     "from": "Penerawang",
+     "rel": "Musuh",
+     "sentence": "Penerawang menganggap Dukun sebagai musuh."
+    },
+    {
+     "dir": "<",
+     "from": "Sorcerer",
+     "rel": "Sekutu",
+     "sentence": "Sorcerer menganggap Dukun sebagai sekutu."
+    }
+   ]
+  },
+  {
+   "name": "Penghasut",
+   "gender": "P",
+   "faction": "evil",
+   "paragraphs": [
+    "Dahulu ia adalah seorang juru bicara dan orator di balai desa yang pandai memainkan kata-kata untuk memengaruhi kerumunan. Namun, ambisinya untuk menguasai keputusan desa membuatnya mudah diracuni oleh bisikan Sorcerer. Sebagai agen rahasia kegelapan di siang hari, Penghasut tidak mengandalkan cakaran atau sihir penghancur dari luar, melainkan mengacaukan keputusan sidang warga dari dalam.",
+    "Dengan kelicikannya, ia sering sengaja menahan diri dan menyimpan hak suaranya di tengah ketegangan sidang; setiap suara yang ia tahan diubah menjadi energi kebencian dan tekanan fisik yang ia kumpulkan diam-diam untuk dilepaskan sekaligus sebagai serangan brutal pada malam yang tepat. Selain itu, dengan satu teriakan provokasi yang memecah belah kepercayaan warga, ia mampu membuat seluruh jalannya sidang menjadi kacau balau hingga keputusan penghakiman harus dibatalkan secara total."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Sorcerer",
+     "rel": "Teman",
+     "sentence": "Penghasut menganggap Sorcerer sebagai teman.",
+     "target_is_role": true
+    },
+    {
+     "dir": ">",
+     "target": "Penerawang",
+     "rel": "Benci",
+     "sentence": "Penghasut membenci Penerawang.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": ">",
+     "from": "Hakim",
+     "rel": "Benci",
+     "sentence": "Hakim membenci Penghasut."
+    }
+   ]
+  },
+  {
+   "name": "Bayangan",
+   "gender": "X",
+   "faction": "evil",
+   "paragraphs": [
+    "Sesosok entitas tanpa wujud tetap yang tercipta dari serpihan kegelapan pekat saat Sorcerer merobek perisai cahaya desa. Di awal kemunculannya, Bayangan hanyalah kabut tipis yang lemah dan tidak berdaya jika berdiri sendirian di bawah cahaya. Untuk bertahan hidup dan menyembunyikan keberadaannya dari mata batin Penerawang, ia harus menyelinap di malam hari dan menyatukan dirinya dengan bayangan tubuh salah satu penghuni desa yang masih hidup.",
+    "Begitu berhasil menempel, keberadaan Bayangan terikat erat dengan jiwa inang yang ia tumpangi. Ia bergerak mengikuti ke mana pun targetnya melangkah tanpa bisa berpindah tempat secara sembarangan—kecuali jika energi mistis Althea lebih dulu menyelimutinya dan memberinya kekuatan untuk melompat pindah seketika. Ikatan parasit ini memiliki satu kelemahan fatal: jika inang yang ia tumpangi tewas oleh sebab apa pun sebelum ia sempat berpindah, bayangan tubuh inang tersebut akan lenyap dan menarik Bayangan ikut musnah bersama kematiannya."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Sorcerer",
+     "rel": "Pencipta",
+     "sentence": "Bayangan menganggap Sorcerer sebagai pencipta.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": "<",
+     "from": "Sorcerer",
+     "rel": "Alat",
+     "sentence": "Sorcerer menganggap Bayangan sebagai alat."
+    }
+   ]
+  },
+  {
+   "name": "Penipu",
+   "gender": "L",
+   "faction": "neutral",
+   "paragraphs": [
+    "Seorang pengelana eksentrik pemuja kekacauan yang menyusup ke dalam desa tepat saat perisai cahaya Penerawang retak. Berbeda dengan warga yang ingin bertahan hidup atau pasukan Sorcerer yang ingin menguasai desa, Penipu tidak peduli pada keselamatan maupun kehancuran wilayah ini. Ia terikat oleh sebuah kutukan keabadian yang aneh: jiwanya baru bisa terbebas dan mencapai kemenangan sejati apabila ia berhasil membuat seluruh penduduk desa membencinya dan mengeksekusinya di tiang penghakiman balai sidang.",
+    "Karena itulah, setiap hari ia sengaja menyebarkan kebohongan, bersikap mencurigakan, dan memancing amarah warga agar menuduhnya sebagai kaki tangan kegelapan. Baginya, mati di malam hari oleh cakaran monster atau sihir gelap hanyalah kegagalan yang sia-sia—satu-satunya panggung kemenangan yang ia dambakan adalah ketika palu sidang menjatuhkan hukuman eliminasi kepadanya."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Sorcerer",
+     "rel": "Ancaman",
+     "sentence": "Penipu menganggap Sorcerer sebagai ancaman.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": ">",
+     "from": "Hakim",
+     "rel": "Benci",
+     "sentence": "Hakim membenci Penipu."
+    }
+   ]
+  },
+  {
+   "name": "Vampir",
+   "gender": "L",
+   "faction": "neutral",
+   "paragraphs": [
+    "Dahulu, Vampir adalah seorang bangsawan pengembara yang diterima dengan tangan terbuka oleh warga desa karena mereka tidak mengetahui jati diri aslinya sebagai makhluk pengisap darah. Ia sempat merasakan kedamaian hidup berdampingan dengan manusia—hingga suatu ketika rasa haus alami kutukannya tak lagi tertahankan dan memaksanya mengisap darah demi bertahan hidup. Aksinya pun terbongkar; warga desa yang ketakutan berbalik membencinya dan mengusirnya secara paksa ke dalam kabut hutan kelam.",
+    "Kini, di tengah kekacauan runtuhnya perisai desa, ia kembali bukan untuk mengabdi pada Sorcerer maupun membela Penerawang, melainkan untuk menuntaskan dendam pribadinya sendiri. Di bawah selimut malam, ia menyelinap untuk mengisap energi kehidupan para korbannya guna memulihkan vitalitas tubuhnya sendiri. Ia bersumpah baru akan puas dan mengklaim kemenangannya setelah berhasil merenggut dua nyawa dengan taring kutukannya dan tetap berdiri hidup di atas dendamnya."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Hakim",
+     "rel": "Teman",
+     "sentence": "Vampir menganggap Hakim sebagai teman.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Myth",
+   "gender": "P",
+   "faction": "neutral",
+   "paragraphs": [
+    "Sesosok entitas kuno tak berwujud pasti yang oleh warga desa selama ini hanya dianggap sebagai dongeng pengantar tidur atau mitos penunggu hutan. Namun sesungguhnya, Myth adalah pemilik sah sekaligus roh penguasa utama dari hutan magis berkabut tempat desa ini berdiri. Kemarahannya bermula sejak zaman dahulu kala ketika leluhur Penerawang menerobos masuk, membabat pepohonan keramat, dan membangun peradaban manusia di atas tanah persemayamannya. Di sisi lain, ia juga membenci seluruh pasukan kegelapan karena sihir hitam serta ambisi mereka turut mengotori dan merusak keseimbangan alam hutan tempatnya bersemayam.",
+    "Kini, ketika bentrokan antara Penerawang dan Sorcerer merobek batas alam, Myth bangkit dari tidur panjangnya untuk menyapu bersih seluruh peradaban dan penyusup tanpa terkecuali. Karena ia adalah entitas astral penjaga alam yang melampaui hukum manusia, ia tidak ikut campur dalam perdebatan tak berarti di desa. Sebagai gantinya, ia memilih jiwa-jiwa terpilih di antara penghuni desa untuk dibangkitkan menjadi utusan sejatinya (Legend) yang akan membantunya membersihkan hutan ini dari semua pihak yang mengganggu."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Penerawang",
+     "rel": "Musuh",
+     "sentence": "Myth menganggap Penerawang sebagai musuh.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Sorcerer",
+     "rel": "Musuh",
+     "sentence": "Myth menganggap Sorcerer sebagai musuh.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Althea",
+     "rel": "Ciptaan",
+     "sentence": "Myth menganggap Althea sebagai ciptaan.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": "<",
+     "from": "Penerawang",
+     "rel": "Ancaman",
+     "sentence": "Penerawang menganggap Myth sebagai ancaman."
+    },
+    {
+     "dir": "<",
+     "from": "Sorcerer",
+     "rel": "Musuh",
+     "sentence": "Sorcerer menganggap Myth sebagai musuh."
+    },
+    {
+     "dir": ">",
+     "from": "Dukun",
+     "rel": "Musuh",
+     "sentence": "Dukun merupakan musuh bagi Myth."
+    },
+    {
+     "dir": "<",
+     "from": "Legend",
+     "rel": "Tuan",
+     "sentence": "Legend menganggap Myth sebagai tuan."
+    },
+    {
+     "dir": "<",
+     "from": "Trait",
+     "rel": "Ancaman",
+     "sentence": "Trait menganggap Myth sebagai ancaman."
+    },
+    {
+     "dir": ">",
+     "from": "Althea",
+     "rel": "Ciptaan",
+     "sentence": "Althea merupakan ciptaan bagi Myth."
+    }
+   ]
+  },
+  {
+   "name": "Legend",
+   "gender": "-",
+   "faction": "neutral",
+   "paragraphs": [
+    "Legend bukanlah penduduk asli maupun monster yang datang dari luar, melainkan simbol kelahiran kembali dari jiwa siapa saja yang dipilih langsung oleh Myth. Ketika benih roh hutan purba ditanamkan ke dalam diri seorang penghuni desa—tak peduli apakah ia dulunya warga baik, kaki tangan kegelapan, ataupun pengelana netral—identitas serta seluruh kemampuan masa lalunya akan terhapus sepenuhnya dan digantikan oleh takdir baru yang legendaris.",
+    "Sebagai utusan fisik dari sang penguasa hutan, Legend dianugerahi kekuatan alam purba yang murni untuk memburu dan melenyapkan siapa saja yang dianggap merusak keseimbangan wilayah tersebut setiap malam. Seluruh keberadaan dan nyawanya terikat mutlak pada eksistensi Myth; selama sang entitas mitos masih bersemayam, Legend akan terus bertarung tanpa kenal takut—kecuali jika energi mistis Althea turut menempel padanya dan sempat membangkitkan kembali satu kenangan kekuatan masa lalunya."
+   ],
+   "relations": [
+    {
+     "dir": "<",
+     "target": "Myth",
+     "rel": "Tuan",
+     "sentence": "Legend menganggap Myth sebagai tuan.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Survivor",
+   "gender": "L",
+   "faction": "neutral",
+   "paragraphs": [
+    "Seorang pengelana tangguh dari negeri jauh yang tersesat masuk ke dalam desa bersama sahabat karibnya, Trait, tepat sebelum badai kabut kegelapan menutup seluruh jalan keluar. Tidak seperti penduduk desa yang terikat sumpah leluhur atau pasukan kegelapan yang haus kekuasaan, satu-satunya tujuan Survivor hanyalah bertahan hidup hingga kekacauan ini berakhir dan keluar dari hutan terkutuk ini dalam keadaan utuh.",
+    "Karena statusnya sebagai orang luar yang netral dan tidak memihak kubu mana pun, pandangannya yang objektif dan pembawaannya yang tenang membuat suara pendapatnya di balai sidang sangat diperhitungkan oleh warga desa. Meski tubuhnya rapuh seperti manusia biasa, insting bertahan hidupnya yang terasah di berbagai medan berbahaya membuatnya sangat licin; jika warga desa hendak menghukumnya di sidang, ia selalu punya cara cerdik untuk membelokkan tuduhan itu kepada orang lain secara acak, serta diam-diam mengamati identitas asli setiap jasad yang tumbang demi menghitung peluang keselamatannya sendiri."
+   ],
+   "relations": [
+    {
+     "dir": "<>",
+     "target": "Trait",
+     "rel": "Sahabat",
+     "sentence": "Survivor dan Trait bersahabat.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Trait",
+   "gender": "L",
+   "faction": "neutral",
+   "paragraphs": [
+    "Sahabat dekat sekaligus rekan seperjalanan Survivor yang ikut terjebak di dalam desa ketika perisai cahaya Penerawang runtuh. Sebagai pengelana yang bergerak di balik bayang-bayang perbatasan, Trait dikenal sebagai sosok penuh misteri yang enggan ikut campur dalam urusan politik warga—ia memilih untuk tidak pernah memberikan suaranya di balai sidang agar tidak menarik perhatian pihak mana pun. Dengan ketajaman matanya, ia juga mampu menyelidiki latar belakang sejati seseorang secara diam-diam.",
+    "Di balik pembawaannya yang tenang demi melindungi dirinya dan sahabatnya, Trait menyimpan sebilah belati sihir pemutus takdir yang hanya bisa digunakan satu kali. Ia berjanji pada dirinya sendiri untuk tidak menumpahkan darah dan berharap warga desa yang baik mampu membereskan kekacauan ini agar ia dan Survivor bisa pulang dengan selamat. Namun, jika situasi memaksanya mencabut nyawa seseorang dengan belati tersebut, ia sadar tangannya telah ternoda darah—seketika itu juga ia tidak lagi dianggap sebagai pengelana netral biasa, melainkan ancaman berbahaya yang harus disingkirkan oleh penduduk desa."
+   ],
+   "relations": [
+    {
+     "dir": "<>",
+     "target": "Survivor",
+     "rel": "Sahabat",
+     "sentence": "Survivor dan Trait bersahabat.",
+     "target_is_role": true
+    },
+    {
+     "dir": "<",
+     "target": "Myth",
+     "rel": "Ancaman",
+     "sentence": "Trait menganggap Myth sebagai ancaman.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": []
+  },
+  {
+   "name": "Althea",
+   "gender": "P",
+   "faction": "neutral",
+   "paragraphs": [
+    "Sesosok entitas roh cahaya yang tercipta dari eksperimen gagal Myth di kedalaman hutan magis. Dahulu, sebelum menemukan cara merekrut manusia menjadi Legend, Myth mencoba menciptakan utusan penjaga hutan secara langsung dari sari energi alam murni tanpa menyiapkan wadah raga yang kokoh. Akibatnya, Althea terlahir sebagai wujud yang tidak stabil dan sangat rapuh—ia dianggap sebagai ciptaan yang gagal dan hendak dimusnahkan kembali oleh sang penciptanya.",
+    "Merasa takut dan ingin merasakan arti kehidupan yang sesungguhnya, Althea berhasil melarikan diri keluar dari cengkeraman Myth menuju pemukiman desa. Karena tidak memiliki wadah fisik yang kuat untuk bertahan hidup sendirian, Althea melayang di malam hari dan menyatukan jiwanya ke dalam tubuh salah satu penghuni desa sebagai inang. Sebagai bentuk rasa terima kasih dan ikatan simbiotik, Althea menyalurkan seluruh energi alam murninya untuk membangkitkan potensi terpendam, namun jika raga inangnya gugur, keberadaan Althea yang rapuh pun ikut padam selamanya tanpa bisa dipulihkan lagi."
+   ],
+   "relations": [
+    {
+     "dir": ">",
+     "target": "Myth",
+     "rel": "Ciptaan",
+     "sentence": "Althea merupakan ciptaan bagi Myth.",
+     "target_is_role": true
+    }
+   ],
+   "mentioned_by": [
+    {
+     "dir": "<",
+     "from": "Myth",
+     "rel": "Ciptaan",
+     "sentence": "Myth menganggap Althea sebagai ciptaan."
+    }
+   ]
+  },
+  {
+   "name": "Cassel",
+   "gender": "X",
+   "faction": "neutral",
+   "paragraphs": [
+    "Sesosok entitas parasit kristal misterius tanpa jenis kelamin yang lahir dari sebuah kecelakaan besar di masa lalu. Ratusan tahun silam, ketika leluhur Penerawang sedang meneliti batas-batas sihir cahaya dan energi alam hutan, sebuah eksperimen yang melenceng justru memadatkan sisa-sisa energi liar menjadi wujud hidup yang tidak terkendali: Cassel. Menyadari betapa berbahayanya entitas yang tak sengaja mereka ciptakan—karena sifat alaminya yang terus menyerap sari kehidupan di sekitarnya—leluhur Penerawang segera menyegel Cassel jauh di ruang bawah tanah desa sebelum ia sempat mencapai wujud sempurnanya.",
+    "Segel kuno itu bertahan selama berabad-abad, hingga akhirnya bentrokan sihir hebat antara Penerawang dan Sorcerer meretakkan dinding segel tersebut dan membebaskan Cassel dalam wujudnya yang masih lemah dan belum utuh. Tidak peduli dengan peperangan di permukaan, Cassel hanya mengikuti insting penciptaannya: memancarkan gelombang energi setiap malam untuk menyedot vitalitas seluruh penghuni desa secara perlahan (meski gelombangnya tidak mampu menarik sisa energi dari mereka yang sudah berada di ambang sekarat). Begitu energi yang ia serap mencapai batas puncaknya, segel kelemahannya akan hancur total dan Cassel bangkit sebagai wujud absolut yang mengakhiri segalanya."
+   ],
+   "relations": [
+    {
+     "dir": ">",
+     "target": "Leluhur Penerawang",
+     "rel": "Ciptaan",
+     "sentence": "Cassel merupakan ciptaan bagi Leluhur Penerawang.",
+     "target_is_role": false
+    }
+   ],
+   "mentioned_by": []
+  }
+ ]
+}

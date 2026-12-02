@@ -152,22 +152,26 @@ def test_myth_and_legend_know_each_other_only():
     assert labels == {target.seat: "Legend-mu"}
 
 
-def test_althea_sees_her_host_but_the_host_does_not_see_althea():
+def test_althea_and_her_host_see_each_other_and_both_get_an_attach_note():
     room, clock, tokens = start_game(seed=8)
     m = room.m
     althea = m.p(next(x.seat for x in m.players if x.faction == "neutral"))
     althea.role, althea.orig_role = "Althea", "Althea"
     althea.st = {"uses": {"attach": 1, "activate": 1}}
-    host = next(x for x in m.players if x.seat != althea.seat and x.role != "Althea")
+    host = next(x for x in m.players if x.seat != althea.seat and x.faction == "good")
     submit_night(m, althea, "attach", {"targets": [host.seat]})
-    assert role_in(view(room, althea.seat), host.seat) == host.role
-    assert {a["seat"]: a["label"] for a in view(room, althea.seat)["me"]["allies"]} == {host.seat: "Host Althea-mu"}
-    gh = view(room, host.seat)
-    assert role_in(gh, althea.seat) is None and gh["me"]["allies"] == []
+    ga, gh = view(room, althea.seat), view(room, host.seat)
+    assert role_in(ga, host.seat) == host.role and role_in(gh, althea.seat) == "Althea"
+    assert {a["seat"]: a["label"] for a in ga["me"]["allies"]} == {host.seat: "Host Althea-mu"}
+    assert {a["seat"]: a["label"] for a in gh["me"]["allies"]} == {althea.seat: "Althea yang menempel padamu"}
     assert any("Althea" in c["label"] for c in gh["me"]["chips"])
+    assert any("menempel pada" in n["text"] for n in ga["me"]["notes"])
+    assert any(f"Pemain {althea.seat}" in n["text"] and "Althea" in n["text"] for n in gh["me"]["notes"])
+    bystander = next(x for x in m.players if x.seat not in (althea.seat, host.seat) and x.faction == "good")
+    assert role_in(view(room, bystander.seat), althea.seat) is None        # Tim Baik tidak saling mengenal
 
 
-def test_althea_attached_to_evil_host_is_not_an_evil_ally():
+def test_althea_attached_to_an_evil_host_is_visible_to_the_whole_evil_team_but_does_not_join_its_chat():
     room, clock, tokens = start_game(seed=9)
     m = room.m
     evil = [x for x in m.players if x.faction == "evil"]
@@ -178,8 +182,41 @@ def test_althea_attached_to_evil_host_is_not_an_evil_ally():
     m.night_no = 1
     morning(m)
     for e in evil:
-        assert role_in(view(room, e.seat), althea.seat) is None
-    assert role_in(view(room, althea.seat), evil[1].seat) is None
+        g = view(room, e.seat)
+        assert role_in(g, althea.seat) == "Althea"                          # tim host melihatnya: tidak membunuhnya tanpa sengaja
+        assert any(a["seat"] == althea.seat for a in g["me"]["allies"])
+        assert althea.seat in m.evil_mates[e.seat] or e.seat == evil[0].seat
+    ga = view(room, althea.seat)
+    assert role_in(ga, evil[1].seat) is None                                # Althea sendiri tidak otomatis mengenal tim jahat
+    assert "evil" not in ga["chat_channels"]
+    # roster jahat membekukan Althea sebagai sekutu: tidak masuk daftar target serangan
+    m.night_no = 2
+    from app.play.abilities import night_slots
+    checked = 0
+    for e in evil:
+        for slot in night_slots(m, e):
+            if slot["id"] in ("claw", "sorc_attack", "greed_attack", "dukun_attack", "release"):
+                assert althea.seat not in slot["targets"], f"{e.role} bisa menyerang Althea timnya"
+                checked += 1
+    assert checked >= 1                                                     # Sorcerer selalu ada di komposisi
+
+
+def test_althea_attached_to_the_myth_team_is_visible_to_myth_and_legend():
+    room, clock, tokens = start_game(seed=9)
+    m = room.m
+    myth, legend, althea = m.p(1), m.p(2), m.p(3)
+    myth.role = myth.orig_role = "Myth"
+    legend.role = legend.orig_role = "Legend"
+    legend.faction = myth.faction = "neutral"
+    althea.role = althea.orig_role = "Althea"
+    althea.faction = "neutral"
+    althea.st = {"uses": {"attach": 1, "activate": 1}}
+    m.knowledge[1][2], m.knowledge[2][1] = "Legend", "Myth"
+    althea_attach(m, althea, myth)
+    from app.play.abilities import althea_share
+    althea_share(m, althea)
+    assert role_in(view(room, legend.seat), althea.seat) == "Althea"
+    assert role_in(view(room, myth.seat), althea.seat) == "Althea"
 
 
 def test_everything_is_revealed_after_the_game_ends():

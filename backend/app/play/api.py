@@ -23,6 +23,7 @@ from starlette.routing import Route
 
 from . import catalog, views
 from .room import AVATARS, Room, RoomError
+from .store import Store, clean_client, default_store
 
 log = logging.getLogger("werewolf.play")
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
@@ -34,11 +35,27 @@ MAX_WAIT = 25.0
 
 
 class Manager:
-    def __init__(self, clock=time.time):
+    def __init__(self, clock=time.time, store: Store | None = None):
         self.clock = clock
         self.rooms: dict[str, Room] = {}
         self.task: asyncio.Task | None = None
         self.errors: dict[str, int] = {}
+        self._store = store
+
+    @property
+    def store(self) -> Store:
+        """Database riwayat. Bila tidak diberikan, dibuat saat pertama dipakai dari variabel lingkungan WEREWOLF_DB."""
+        return self._store if self._store is not None else default_store()
+
+    def record(self, room: Room) -> None:
+        """Dipanggil Room saat permainan selesai: simpan hasil + lini masa ke riwayat untuk pemain manusia yang punya id perangkat."""
+        snap = room.result_snapshot
+        clients = {i: s.client for i, s in enumerate(room.seats, 1) if s.kind == "human" and s.client}
+        if snap is None or not clients:
+            return
+        now = time.time()
+        started = now - max(0.0, self.clock() - room.started_at) if room.started_at is not None else None
+        self.store.save(snap, clients, room.code, started_at=started, finished_at=now)
 
     def create(self) -> Room:
         if len(self.rooms) >= MAX_ROOMS:
@@ -49,6 +66,7 @@ class Manager:
             code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(5))
             if code not in self.rooms:
                 room = Room(code, clock=self.clock)
+                room.on_finish = self.record
                 self.rooms[code] = room
                 return room
         raise RoomError("Gagal membuat kode ruang.", 500)
@@ -156,10 +174,39 @@ async def get_meta(request: Request):
 
 
 @guarded
+async def get_lore(request: Request):
+    return JSONResponse(catalog.lore(), headers={"Cache-Control": "public, max-age=300"})
+
+
+@guarded
+async def history_list(request: Request):
+    """Riwayat pertandingan milik id perangkat (`?client=`). Tanpa id yang sah, daftar kosong."""
+    client = request.query_params.get("client")
+    try:
+        limit = int(request.query_params.get("limit") or 50)
+    except ValueError:
+        raise RoomError("Parameter tidak valid.")
+    return ok({"matches": MGR.store.list_for(client, limit)})
+
+
+@guarded
+async def history_detail(request: Request):
+    """Rincian satu pertandingan (hasil, semua role, lini masa lengkap). Hanya untuk perangkat yang ikut bermain di dalamnya."""
+    try:
+        match_id = int(request.path_params["match_id"])
+    except ValueError:
+        raise RoomError("Pertandingan tidak ditemukan.", 404)
+    snap = MGR.store.get(match_id, request.query_params.get("client"))
+    if snap is None:
+        raise RoomError("Pertandingan tidak ditemukan.", 404)
+    return ok(snap)
+
+
+@guarded
 async def create_room(request: Request):
     data = await body_of(request)
     room = MGR.create()
-    seat, token = room.join(str(data.get("name", "")), data.get("avatar"))
+    seat, token = room.join(str(data.get("name", "")), data.get("avatar"), client=clean_client(data.get("client")))
     return ok({"code": room.code, "token": token, "seat": seat}, 201)
 
 
@@ -168,7 +215,7 @@ async def join_room(request: Request):
     data = await body_of(request)
     room = MGR.get(request.path_params["code"])
     token = data.get("token") if isinstance(data.get("token"), str) else None
-    seat, tok = room.join(str(data.get("name", "")), data.get("avatar"), token)
+    seat, tok = room.join(str(data.get("name", "")), data.get("avatar"), token, client=clean_client(data.get("client")))
     return ok({"code": room.code, "token": tok, "seat": seat})
 
 
@@ -206,6 +253,9 @@ async def act(request: Request):
 routes = [
     Route("/health", health),
     Route("/meta", get_meta),
+    Route("/lore", get_lore),
+    Route("/history", history_list),
+    Route("/history/{match_id}", history_detail),
     Route("/rooms", create_room, methods=["POST"]),
     Route("/rooms/{code}/join", join_room, methods=["POST"]),
     Route("/rooms/{code}/act", act, methods=["POST"]),

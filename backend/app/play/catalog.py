@@ -14,6 +14,9 @@ from pathlib import Path
 from ..roles import ROLE_BY_NAME, ROLES
 
 DATA = Path(__file__).with_name("meta_data.json")
+PATCH_DATA = Path(__file__).with_name("patch_notes.json")
+LORE_DATA = Path(__file__).with_name("lore_data.json")
+PATCH_KINDS = ("buff", "nerf", "adjust", "revamp")
 LIMITS = {"players": 11, "name_max": 16, "chat_max": 200}
 
 # Kondisi menang role netral (ditampilkan di Daftar Role, bukan di halaman Aturan).
@@ -25,7 +28,9 @@ NEUTRAL_WIN = {
     "Althea": "Menang jika pemain yang ditempelinya menang, bahkan jika Althea sudah mati.",
     "Cassel": "Langsung menang saat HP-nya mencapai 3,0.",
     "Survivor": "Menang bersama pihak pemenang jika masih hidup di akhir permainan. Tidak dihitung dalam jumlah Tim Baik maupun Tim Jahat.",
-    "Trait": "Jika tidak pernah membunuh dan Tim Baik menang, ikut menang walau sudah mati. Jika dieliminasi lewat voting, kalah. Setelah berhasil membunuh, Trait menjadi netral pengganggu.",
+    "Trait": ("Belum membunuh: ikut menang bila Tim Baik menang, walau sudah mati. Setelah membunuh: menjadi netral pengganggu yang berpihak pada Tim Jahat; "
+              "ikut menang bila Tim Jahat menang (walau sudah mati), tidak dihitung dalam jumlah Tim Jahat dan tidak menghalangi kemenangan mereka. "
+              "Jika dieliminasi lewat voting, kalah."),
 }
 # Catatan tambahan untuk pemain (bukan pertanyaan klarifikasi pengembang).
 EXTRA_NOTES = {
@@ -39,7 +44,7 @@ USES_KEY = {
     "Deteksi aktivitas": "detect", "Override voting": "override", "Sidang khusus": "trial", "Malam mimpi": "dream",
     "Kebangkitan": "revive", "Pengorbanan": "sacrifice", "Pembatalan voting": "cancel", "Pengalihan vote": "redirect",
     "Menempel": "attach", "Attachment": "attach", "Berpindah": "transfer", "Rekrutmen": "recruit",
-    "Pembunuhan": "kill", "Investigasi": "inspect",
+    "Pembunuhan": "kill", "Investigasi": "inspect", "Pemulihan Massal": "mass_heal",
 }
 DEC = re.compile(r"(?<=\d)\.(?=\d)")
 
@@ -92,15 +97,17 @@ def rules_doc() -> dict:
         if sec.get("intro"):
             sec["intro"] = _id(sec["intro"])
     doc["win_evil"]["bullets"] = [
-        "Seluruh netral pengganggu (Vampir, Myth, Legend, Cassel, Althea yang belum menempel, Trait setelah membunuh) sudah tereliminasi.",
+        "Seluruh netral pengganggu (Vampir, Myth, Legend, Cassel, Althea yang belum menempel) sudah tereliminasi.",
+        "Trait yang sudah membunuh berpihak pada Tim Jahat: ia tidak menghalangi kemenangan mereka, tidak dihitung dalam jumlah Tim Jahat, dan ikut menang bersama mereka.",
         "Jumlah Tim Baik + netral aktif (Penipu, Trait yang belum membunuh) yang hidup kurang dari atau sama dengan jumlah Tim Jahat yang hidup.",
         "Netral pasif (Survivor, Althea yang sudah menempel) tidak dihitung.",
     ]
     doc["win_good"]["bullets"] = [
         "Seluruh anggota Tim Jahat sudah dieliminasi.",
-        "Seluruh netral pengganggu sudah dieliminasi.",
+        "Seluruh netral pengganggu (termasuk Trait yang sudah membunuh) sudah dieliminasi.",
         "Netral aktif dan netral pasif tidak harus dieliminasi.",
     ]
+    doc["voting"]["bullets"].append("Pemain berjatah vote 0 (Myth, Trait, Althea yang sudah menempel) tidak dapat memberi suara: menu votenya dinonaktifkan.")
     doc["tips"] = [_id(t) for t in doc["tips"]]
     doc["composition"] = ("11 pemain: 6 Tim Baik (selalu ada Penerawang), 3 Tim Jahat (selalu ada Sorcerer), dan 2 Netral. "
                           "Setiap role hanya muncul sekali. Role dibagikan acak dan hanya kamu yang tahu rolemu.")
@@ -109,11 +116,27 @@ def rules_doc() -> dict:
     return doc
 
 
+@lru_cache(maxsize=1)
+def patch_notes() -> dict:
+    """Catatan pembaruan untuk halaman Daftar Role: entri terbaru di atas; teks sebelum/sesudah memakai desimal Indonesia."""
+    doc = json.loads(PATCH_DATA.read_text(encoding="utf-8"))
+    entries = [{**e, "title": _id(e["title"]), "before": _id(e["before"]), "after": _id(e["after"])} for e in doc["entries"]]
+    entries.sort(key=lambda e: e["at"], reverse=True)          # format ISO dengan zona waktu yang sama -> urutan teks = urutan waktu
+    return {"version": doc["version"], "kinds": doc["kinds"], "entries": entries}
+
+
+@lru_cache(maxsize=1)
+def lore() -> dict:
+    """Cerita utama, lore tiap role, dan relasi antar karakter (bersumber dari dokumen Lore & Relasi Karakter)."""
+    return json.loads(LORE_DATA.read_text(encoding="utf-8"))
+
+
 def meta() -> dict:
     from .room import AVATARS, PRESETS  # impor lambat: hindari siklus
     return {
         "roles": role_cards(),
         "rules": rules_doc(),
+        "patch_notes": patch_notes(),
         "avatars": AVATARS,
         "limits": LIMITS,
         "timer_presets": [{"key": k, "label": k.capitalize(), "night": v[0], "discussion": v[1], "voting": v[2]} for k, v in PRESETS.items()],
@@ -132,4 +155,27 @@ def check() -> list[str]:
             errs.append(f"role netral {c['name']} tanpa kondisi menang")
         if c["name"] not in ROLE_BY_NAME:
             errs.append(f"kartu {c['name']} tidak ada di roles.py")
+    kinds = {k["kind"] for k in patch_notes()["kinds"]}
+    ids = set()
+    for e in patch_notes()["entries"]:
+        if e["id"] in ids:
+            errs.append(f"catatan pembaruan {e['id']} ganda")
+        ids.add(e["id"])
+        if e["kind"] not in kinds or e["kind"] not in PATCH_KINDS:
+            errs.append(f"catatan pembaruan {e['id']} berjenis tidak dikenal: {e['kind']}")
+        for r in e["roles"]:
+            if r not in ROLE_BY_NAME:
+                errs.append(f"catatan pembaruan {e['id']} menyebut role tak dikenal: {r}")
+        if not (e["title"].strip() and e["before"].strip() and e["after"].strip()):
+            errs.append(f"catatan pembaruan {e['id']} belum lengkap")
+    lr = {r["name"]: r for r in lore()["roles"]}
+    for r in ROLES:
+        if r.name not in lr:
+            errs.append(f"role {r.name} tidak punya lore")
+        elif lr[r.name]["faction"] != r.faction:
+            errs.append(f"faksi lore {r.name} berbeda dari roles.py")
+    for r in lr.values():
+        for rel in r["relations"]:
+            if rel["target_is_role"] != (rel["target"] in lr):
+                errs.append(f"relasi {r['name']} -> {rel['target']} salah menandai target role")
     return errs

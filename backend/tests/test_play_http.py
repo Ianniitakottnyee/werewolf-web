@@ -268,3 +268,39 @@ def test_full_game_over_http_then_back_to_lobby_and_second_game(fast):
     assert status == 200 and res["view"]["status"] == "playing"
     last = _play_http(server, code, [host, guest], rng, time.monotonic() + 120)
     assert all(last[t]["status"] == "finished" for t in (host, guest))
+
+
+def test_history_and_lore_endpoints_over_http(fast):
+    server = fast
+    cid, other = "client-http-0001", "client-http-0002"
+    status, data, _ = jcall(server, "POST", "/api/play/rooms", {"name": "Andi", "client": cid})
+    assert status == 201
+    code, host = data["code"], data["token"]
+    assert jcall(server, "GET", f"/api/play/history?client={cid}")[1] == {"matches": []}
+    assert act(server, code, host, type="bots_fill")[0] == 200
+    assert act(server, code, host, type="settings", timer_preset="cepat")[0] == 200
+    assert act(server, code, host, type="start")[0] == 200
+    last = _play_http(server, code, [host], random.Random(11), time.monotonic() + 120)
+    assert last[host]["status"] == "finished"
+
+    status, res, headers = jcall(server, "GET", f"/api/play/history?client={cid}")
+    assert status == 200 and len(res["matches"]) == 1 and headers["cache-control"] == "no-store"
+    row = res["matches"][0]
+    assert row["my_seat"] == 1 and row["my_name"] == "Andi" and row["my_result"] in ("win", "lose", "draw") and row["headline"]
+    assert row["my_result"] == last[host]["game"]["result"]["my_result"]
+    status, snap, _ = jcall(server, "GET", f"/api/play/history/{row['id']}?client={cid}")
+    assert status == 200 and snap["my_seat"] == 1 and len(snap["players"]) == 11 and snap["chronicle"] and snap["timeline"]
+    assert host not in json.dumps(snap) and "token_seats" not in snap
+
+    assert jcall(server, "GET", f"/api/play/history/{row['id']}?client={other}")[0] == 404          # bukan peserta
+    assert jcall(server, "GET", f"/api/play/history/{row['id']}")[0] == 404                          # tanpa id perangkat
+    assert jcall(server, "GET", f"/api/play/history/abc?client={cid}")[0] == 404
+    assert jcall(server, "GET", f"/api/play/history/999999?client={cid}")[0] == 404
+    assert jcall(server, "GET", f"/api/play/history?client={other}")[1] == {"matches": []}
+    assert jcall(server, "GET", "/api/play/history?client=salah!")[1] == {"matches": []}
+    assert jcall(server, "GET", f"/api/play/history?client={cid}&limit=x")[0] == 400
+
+    status, lore, headers = jcall(server, "GET", "/api/play/lore")
+    assert status == 200 and len(lore["roles"]) == 30 and lore["story"] and "max-age" in headers["cache-control"]
+    status, meta, _ = jcall(server, "GET", "/api/play/meta")
+    assert meta["patch_notes"]["entries"] and meta["patch_notes"]["entries"][0]["before"]

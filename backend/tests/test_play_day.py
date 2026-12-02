@@ -34,7 +34,7 @@ def test_plurality_eliminates_and_announces_role_and_votes():
         vote(m, s, 1)
     res = resolve(m)
     assert res["eliminated"] == 1 and not m.p(1).alive
-    assert "dengan 3 suara" in res["text"] and "Rolenya: Werewolf" in res["text"]
+    assert res["totals"][1] == 3 and "dieksekusi warga desa" in res["text"] and "Rolenya: Werewolf" in res["text"]
     assert m.p(1).revealed
 
 
@@ -118,15 +118,42 @@ def test_survivor_counts_two_votes():
     vote(m, 1, 2)                                                    # bobot 2
     vote(m, 3, 4)                                                    # bobot 1
     res = resolve(m)
-    assert res["eliminated"] == 2 and "dengan 2 suara" in res["text"]
+    assert res["eliminated"] == 2 and res["totals"][2] == 2
 
 
-def test_trait_and_myth_have_no_voting_weight():
+def test_trait_and_myth_have_no_voting_weight_and_their_vote_menu_is_disabled():
     m = fresh(["Trait", "Myth"])
-    vote(m, 1, 3)
-    vote(m, 2, 3)
+    for seat in (1, 2):
+        assert day.weight(m, m.p(seat)) == 0 and day.vote_block_reason(m, m.p(seat))
+        for call in (lambda: vote(m, seat, 3), lambda: choose(m, seat, "skip"), lambda: choose(m, seat, "abstain")):
+            with pytest.raises(ValueError):
+                call()                                               # jatah vote 0: vote, skip, maupun abstain ditolak server
+    assert m.vote.choices == {}
+    for x in m.alive():                                              # semua pemain lain memilih -> sesi boleh selesai tanpa menunggu 0-vote
+        if x.seat > 2:
+            choose(m, x.seat, "skip")
+    assert day.all_voted(m)
+    day.fill_abstain(m)
     res = resolve(m)
-    assert res["eliminated"] is None                                 # suara bobot 0 tidak bisa mengeliminasi
+    assert res["eliminated"] is None and res["skips"] == 9           # skip Trait/Myth tidak ikut dihitung
+
+
+def test_trait_with_althea_gets_one_vote_and_a_zero_weight_host_can_only_vote_with_althea():
+    m = fresh(["Trait", "Althea", "Myth", "Althea"])
+    althea_attach(m, m.p(2), m.p(1))
+    assert day.weight(m, m.p(1)) == 1 and day.vote_block_reason(m, m.p(1)) is None
+    vote(m, 1, 5)                                                    # Trait + Althea: bobot 1
+    assert day.tally(m)["totals"] == {5: 1}
+    # Myth (bobot 0) yang punya Althea: menu terbuka tetapi hanya sah dengan vote tambahan Althea
+    m2 = fresh(["Myth", "Althea"])
+    althea_attach(m2, m2.p(2), m2.p(1))
+    assert day.weight(m2, m2.p(1)) == 0 and day.vote_block_reason(m2, m2.p(1)) is None
+    with pytest.raises(ValueError):
+        vote(m2, 1, 5)
+    with pytest.raises(ValueError):
+        choose(m2, 1, "skip")
+    vote(m2, 1, 5, flags=["althea"])
+    assert day.tally(m2)["totals"] == {5: 1}
 
 
 def test_althea_gives_host_one_extra_vote_used_once():
@@ -136,7 +163,7 @@ def test_althea_gives_host_one_extra_vote_used_once():
     vote(m, 1, 5, flags=["althea"])                                  # bobot 1 + 1
     vote(m, 3, 6)
     res = resolve(m)
-    assert res["eliminated"] == 5 and "dengan 2 suara" in res["text"]
+    assert res["eliminated"] == 5 and res["totals"][5] == 2
     assert m.p(1).st["althea"]["vote"] is False
     day.new_vote(m)
     with pytest.raises(ValueError):
@@ -219,11 +246,15 @@ def test_penghasut_can_only_vote_or_abstain_in_a_trial():
         choose(m, 2, "store")
 
 
-def test_penghasut_cancel_wipes_votes_and_is_single_use():
+def test_penghasut_cancel_ends_the_session_without_execution_or_revote_and_is_single_use():
     m = fresh(["Penghasut"])
     vote(m, 2, 3)
+    vote(m, 4, 3)
     day.special(m, m.p(1), "cancel", {})
-    assert m.vote.choices == {} and m.vote.round_no == 2 and m.p(1).st["uses"]["cancel"] == 0
+    assert m.vote.cancelled and m.vote.round_no == 1 and m.p(1).st["uses"]["cancel"] == 0     # tidak ada voting ulang
+    res = resolve(m)
+    assert res["eliminated"] is None and res["cancelled"] and res["text"] == "Sesi voting dibatalkan! Hari ini tidak ada yang dieksekusi."
+    assert all(x.alive for x in m.players)
     with pytest.raises(ValueError):
         day.special(m, m.p(1), "cancel", {})
     with pytest.raises(ValueError):
@@ -238,9 +269,8 @@ def test_penghasut_store_becomes_damage_once_per_voting_session():
         vote(m, 1, 2)                                                # suara tersimpan terkunci
     with pytest.raises(ValueError):
         choose(m, 2, "store")                                        # hanya Penghasut
-    day.special(m, m.p(1), "cancel", {})                             # voting diulang di sesi yang sama
     with pytest.raises(ValueError):
-        choose(m, 1, "store")                                        # tidak bisa menyimpan dua kali
+        choose(m, 1, "store")                                        # tidak bisa menyimpan dua kali di sesi yang sama
     assert m.p(1).st["stored"] == 1
     day.new_vote(m)                                                  # hari berikutnya: boleh lagi
     choose(m, 1, "store")
@@ -312,7 +342,7 @@ def test_impostor_kill_targets_and_delayed_reveal():
     assert 2 not in targets and 3 in targets and 4 in targets        # bukan sekutu; Mata-mata tetap di daftar (tidak bisa dikenali)
     day.impostor_kill(m, imp, 4)
     assert not m.p(4).alive and imp.st["kills"] == 1
-    assert "gugur akibat aksi Impostor" in m.morning_queue[0]
+    assert "mati dibunuh impostor" in m.morning_queue[0] and "Rolenya: Penerawang" in m.morning_queue[0]
     with pytest.raises(ValueError):
         day.impostor_kill(m, imp, 2)
     assert not imp.revealed
@@ -321,15 +351,26 @@ def test_impostor_kill_targets_and_delayed_reveal():
     assert imp.revealed                                              # terungkap pagi berikutnya
 
 
-def test_impostor_cannot_kill_an_unrevealed_spy_until_the_sorcerer_reveals_it():
-    m = make_match(pad(["Impostor", "Mata-mata", "Penerawang"]))
+def test_impostor_can_kill_the_spy_on_night_one_but_not_once_it_infiltrated_the_roster():
+    m = make_match(pad(["Impostor", "Werewolf", "Mata-mata", "Penerawang"]))
     imp = m.p(1)
-    with pytest.raises(ValueError):
-        day.impostor_kill(m, imp, 2)
-    assert m.p(2).alive and imp.st["kills"] == 0 and m.knowledge[1][2] == "Mata-mata"     # penolakan membuka identitasnya
-    m.spy_known.add(imp.seat)
-    day.impostor_kill(m, imp, 2)
-    assert not m.p(2).alive
+    assert 3 in day.impostor_targets(m, imp)                         # sebelum roster terbentuk semua bisa jadi korban (malam 1)
+    m.night_no = 1
+    morning(m)                                                       # pagi 1: Mata-mata tampil sebagai rekan palsu
+    assert 3 in m.evil_mates[1] and 3 not in day.impostor_targets(m, imp)
+    m.night_no = 2
+    from app.play.abilities import expose_spy
+    expose_spy(m, m.p(3))                                            # Sorcerer mengungkapnya: kini boleh diserang
+    assert 3 in day.impostor_targets(m, imp)
+    day.impostor_kill(m, imp, 3)
+    assert not m.p(3).alive
+
+
+def test_impostor_kill_is_optional():
+    m = make_match(pad(["Impostor", "Werewolf", "Penerawang"]))
+    imp = m.p(1)
+    assert day.impostor_targets(m, imp)                              # ada target, tetapi tidak ada pembunuhan otomatis
+    assert imp.st["kills"] == 0 and all(x.alive for x in m.players)
 
 
 def test_impostor_victim_cannot_be_saved_by_victim_skill():

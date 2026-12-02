@@ -9,7 +9,7 @@ from app.play import views
 from app.play.abilities import submit_night
 from app.play.core import Match, P, init_status, t
 from app.play.night import resolve_night
-from app.play.room import Room, RoomError
+from app.play.room import INTRO_SECONDS, Room, RoomError
 from app.roles import ROLE_BY_NAME
 
 FILLER = "Warga Desa Wanita"        # tidak punya aksi malam
@@ -61,9 +61,15 @@ def new_room(seed: int = 1, humans: int = 1, preset: str = "cepat", fill: bool =
     return room, clock, tokens
 
 
-def start_game(seed: int = 1, humans: int = 1, preset: str = "cepat"):
+def start_game(seed: int = 1, humans: int = 1, preset: str = "cepat", skip_intro: bool = True):
+    """Mulai permainan. Secara bawaan layar pembagian peran (fase intro) dilewati sehingga langsung masuk malam 1."""
     room, clock, tokens = new_room(seed, humans, preset)
     room.act(tokens[0], {"type": "start"})
+    if skip_intro:
+        assert room.phase == "intro"
+        clock.t += INTRO_SECONDS + 0.1
+        room.tick()
+        assert room.phase == "night"
     return room, clock, tokens
 
 
@@ -118,7 +124,7 @@ def auto_act(room: Room, token: str, rng: random.Random) -> list[str]:
 
 
 # ---------------------------------------------------------------- invarian & kerahasiaan
-EVIL_ONLY_PROMPTS = {"claw", "sorc_attack", "sorc_divine", "greed_attack", "ghost_attack", "dukun_attack", "release",
+EVIL_ONLY_PROMPTS = {"claw", "sorc_attack", "sorc_divine", "greed_attack", "ghost_attack", "ghost_suicide", "dukun_attack", "release",
                      "shadow_attach", "shadow_transfer", "impostor_kill"}
 SECRET_FIELDS = ("role", "orig_role", "faction", "hp", "max_hp", "votes", "st")
 
@@ -136,8 +142,14 @@ def expected_role(room: Room, viewer: int, target: int):
     """Role yang seharusnya tampil: role sebenarnya bila publik/diri sendiri, selain itu apa yang dulu diketahui
     (catatan pengetahuan bisa basi, mis. rekan yang kemudian direkrut Myth)."""
     m = room.m
-    if viewer == target or m.winner or m.p(target).revealed:
-        return m.p(target).role
+    x = m.p(target)
+    if viewer == target or m.winner:
+        return x.role
+    if x.revealed:
+        cover = x.st.get("cover_role")           # Bayangan yang berpindah tampil publik sebagai role tubuh yang diambil alih
+        if cover and m.knowledge[viewer].get(target) == x.role:
+            return x.role                        # kecuali bagi rekan Tim Jahat yang memang mengenalnya
+        return cover or x.role
     return m.knowledge[viewer].get(target)
 
 
@@ -189,7 +201,8 @@ def assert_view_safe(room: Room, token: str) -> dict:
             if c["channel"] == "dead":
                 assert not viewer.alive
             if c["channel"] == "evil":
-                assert viewer.faction == "evil" and viewer.orig_role != "Althea"
+                infiltrator = viewer.role == "Mata-mata" and viewer.seat in m.spy_fake        # Mata-mata penyusup membaca anonim
+                assert (viewer.faction == "evil" and viewer.orig_role != "Althea") or infiltrator
     return view
 
 

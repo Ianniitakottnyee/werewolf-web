@@ -93,7 +93,7 @@
     {
      "name": "Ramuan",
      "kind": "aktif",
-     "text": "Racun memberi 2 magic damage; obat memulihkan 1 HP. Beberapa ramuan dapat digunakan bersamaan. Racun dan obat pada target sama saling membatalkan. Pemakaian: membuat satu ramuan per malam; stok dapat ditumpuk."
+     "text": "Racun memberi 2 magic damage; obat memulihkan 1 HP. Beberapa ramuan dapat digunakan bersamaan. Racun dan obat pada target sama saling membatalkan. Pemakaian: membuat satu ramuan per malam; stok dapat ditumpuk. Ramuan yang baru dibuat baru siap dipakai mulai malam berikutnya (tidak bisa dipakai di malam pembuatannya)."
     }
    ],
    "althea_buff": "Dapat membuat 2 ramuan dalam satu malam.",
@@ -150,14 +150,12 @@
     {
      "name": "Pengintaian",
      "kind": "aktif",
-     "text": "Mengunjungi satu pemain. Jika target dibunuh malam itu, mengetahui seluruh pembunuh yang menyerangnya. Bagi tim jahat, Mata-mata dipersepsikan sebagai anggota tim jahat dan kunjungannya terlihat seperti tindakan menyerang. Tim jahat tidak dapat menyerang Mata-mata sampai Sorcerer mengungkap role aslinya."
+     "text": "Mengunjungi satu pemain (dipilih dengan menekan foto pemain). Jika target dibunuh malam itu, mengetahui seluruh pembunuh yang menyerangnya. Pada pagi pertama Mata-mata tampil bagi Tim Jahat sebagai rekan dengan role Tim Jahat palsu; kunjungannya terlihat oleh Tim Jahat sebagai tanda serangan biasa. Di malam hari ia dapat membaca chat Tim Jahat secara anonim dan ikut mengirim pesan (terbaca sebagai pesan rekan palsunya). Pada malam 1 Mata-mata masih bisa diserang Tim Jahat; mulai malam 2 Tim Jahat tidak menyerangnya sampai Sorcerer mengungkap role aslinya."
     }
    ],
    "althea_buff": "Dapat mengunjungi 2 pemain dalam satu malam.",
    "win_condition": null,
-   "notes": [
-    "Jika Sorcerer mengetahui role Mata-mata melalui ramalan malam pertama (yang bersifat privat), apakah Sorcerer sendiri boleh menyerangnya pada malam itu, meskipun anggota tim jahat lain belum mengetahui identitasnya?"
-   ]
+   "notes": []
   },
   {
    "name": "Dream Maker",
@@ -347,10 +345,10 @@
     {
      "name": "Serangan arwah",
      "kind": "aktif",
-     "text": "Memberi 0.4 magic damage kepada satu pemain; buff Althea meningkatkan damage menjadi 0.6. Pemakaian: setiap malam setelah mati."
+     "text": "Memberi 0.4 magic damage kepada satu pemain; buff Althea meningkatkan damage menjadi 0.6 dan membuka opsi bunuh diri (lihat Buff Althea). Pemakaian: setiap malam setelah mati."
     }
    ],
-   "althea_buff": "Damage meningkat menjadi 0.6 magic damage.",
+   "althea_buff": "Damage arwah meningkat menjadi 0.6 magic damage (langsung aktif). Buff aktif (harus diaktifkan Althea, sekali pakai): Ghost boleh bunuh diri selagi hidup agar langsung berubah ke wujud arwah dan menyerang satu pemain di malam itu juga. Althea ikut gugur bila Ghost gugur, tetapi buff tetap berlaku di wujud arwah (juga bila Althea gugur lebih dulu).",
    "win_condition": null,
    "notes": []
   },
@@ -366,7 +364,7 @@
     {
      "name": "Pembunuhan setelah voting",
      "kind": "voting",
-     "text": "Wajib membunuh satu pemain setelah voting. Kematian diumumkan pagi berikutnya dan identitas Impostor terungkap pada hari berikutnya, kecuali aturan concealment Althea berlaku. Pemakaian: setiap sesi selama masih hidup."
+     "text": "Boleh (tidak wajib) membunuh satu pemain setelah voting; tidak ada target otomatis. Kematian diumumkan pagi berikutnya dan nama Impostor berubah merah di mata semua pemain setelah ia membunuh (identitasnya terungkap), kecuali aturan concealment Althea berlaku. Pemakaian: setiap sesi selama masih hidup."
     }
    ],
    "althea_buff": "Pembunuhan pertama setelah voting tidak mengungkap identitas. Jika Althea menempel setelah identitas terungkap, pengungkapan berikutnya dibatalkan sampai Impostor membunuh lagi.",
@@ -385,12 +383,12 @@
     {
      "name": "Serangan sihir",
      "kind": "aktif",
-     "text": "Memberi 0.4 magic damage kepada satu target."
+     "text": "Memberi 0.4 magic damage kepada satu target (dipilih dengan menekan foto pemain)."
     },
     {
      "name": "Kutukan",
-     "kind": "pasif",
-     "text": "Target kehilangan 0.2 magic HP setiap malam. Buff Althea mengubah damage kutukan menjadi 0.3. Pemakaian: satu kutukan per target; tidak dapat ditumpuk."
+     "kind": "aktif",
+     "text": "Opsional saat menyerang: pasang kutukan pada target. Mulai malam berikutnya target kehilangan 0.2 magic HP setiap malam sampai ia gugur. Kutukan berjalan otomatis, tetapi Dukun dapat menahannya pada malam tertentu lewat aksi Kutukan Aktif (mis. kutukan pada Thorn yang bisa memantul ke Dukun yang sekarat). Jika Dukun gugur, setiap kutukannya berlaku satu kali lagi pada malam berikutnya lalu berhenti. Buff Althea mengubah damage kutukan menjadi 0.3. Pemakaian: satu kutukan per target; tidak dapat ditumpuk."
     }
    ],
    "althea_buff": "Damage langsung tetap 0.4; damage kutukan meningkat menjadi 0.3.",
@@ -409,7 +407,7 @@
     {
      "name": "Pembatalan voting",
      "kind": "voting",
-     "text": "Membatalkan sesi voting; tidak ada pemain yang keluar dan seluruh vote di-reset. Pemakaian: 1x."
+     "text": "Membatalkan sesi voting yang sedang berjalan: tidak ada pemain yang dieksekusi hari itu, suara tidak diulang, dan permainan langsung berlanjut ke malam berikutnya. Pengumuman: \"Sesi voting dibatalkan! Hari ini tidak ada yang dieksekusi.\" Pemakaian: 1x."
     },
     {
      "name": "Vote tersimpan",
@@ -438,7 +436,7 @@
     {
      "name": "Berpindah",
      "kind": "aktif",
-     "text": "Bayangan mati dan target yang dipilih mati akibat true damage; jiwa berpindah ke tubuh target. Pesan kematian dikategorikan sebagai serangan tim jahat dan role yang terungkap adalah role tubuh yang diambil alih. Bayangan tidak dapat mengganti target; jika target mati karena faktor eksternal sebelum perpindahan, Bayangan ikut mati. Pemakaian: 1x."
+     "text": "Bayangan mati dan target yang dipilih mati akibat true damage; jiwa berpindah ke tubuh target. Pengumuman publik menampilkan kematian \"tercabik\" dengan role tubuh yang diambil alih sebagai role Bayangan yang terungkap. Tim Jahat tetap melihat Bayangan sebagai Bayangan sehingga tahu ke tubuh siapa ia berpindah. Bayangan tidak dapat mengganti target; jika target mati karena faktor eksternal sebelum perpindahan, Bayangan ikut mati. Pemakaian: 1x."
     }
    ],
    "althea_buff": "Dapat berpindah pada malam attachment jika Althea telah menempel sebelum perpindahan. Jika Althea menempel setelah perpindahan, tidak mendapat upgrade skill; hanya aturan +1 vote umum yang berlaku satu kali.",
@@ -478,7 +476,7 @@
     {
      "name": "Rekrutmen",
      "kind": "aktif",
-     "text": "Merekrut pemain dari faksi mana pun menjadi Legend; skill lama target hilang. HP saat direkrut menjadi HP awal dan maksimal Legend. Jika Legend mati, charge tidak dapat dipakai untuk mengganti. Jika Myth mati, semua Legend mati. Myth menang setelah seluruh tim baik, tim jahat, netral pengganggu lain, dan netral aktif dieliminasi; Legend dan netral pasif tidak perlu dieliminasi. Pemakaian: 2 charge; jadwal awal malam 1 dan 3; charge yang tidak dipakai tidak hangus."
+     "text": "Merekrut pemain dari faksi mana pun menjadi Legend; skill lama target hilang. HP saat direkrut menjadi HP awal dan maksimal Legend. Jika Legend mati, charge tidak dapat dipakai untuk mengganti. Jika Myth mati, semua Legend mati. Myth menang setelah seluruh tim baik, tim jahat, netral pengganggu lain, dan netral aktif dieliminasi; Legend dan netral pasif tidak perlu dieliminasi. Pemakaian: 2 charge; jadwal awal malam 1 dan 3; charge yang tidak dipakai tidak hangus. Legend baru dan seluruh tim Myth (Myth + Legend hidup) langsung saling mengenal pada saat rekrutmen selesai."
     }
    ],
    "althea_buff": "Mendapat 3 charge rekrutmen.",
@@ -523,7 +521,7 @@
     {
      "name": "Attachment",
      "kind": "aktif",
-     "text": "Menempel pada satu pemain (tidak boleh Althea lain), memberikan satu vote tambahan yang dapat dipilih host kapan digunakan, serta membuka satu buff khusus sesuai role. Buff aktif harus diaktifkan Althea; setelah aktif, host bebas menggunakan kesempatan tambahan kapan saja dan tidak hangus selama Althea hidup. Buff pasif berjalan otomatis. Jika host mati, Althea langsung mati dan buff yang belum digunakan hangus; kebangkitan host tidak menghidupkan Althea. Althea bergabung secara individual dengan tim/faksi host dan ikut menang jika host menang meskipun Althea mati. Pemakaian: 1x."
+     "text": "Menempel pada satu pemain (tidak boleh Althea lain), memberikan satu vote tambahan yang dapat dipilih host kapan digunakan, serta membuka satu buff khusus sesuai role. Saat menempel, host dan Althea saling melihat role masing-masing dan keduanya menerima pesan keterangan; bila host di Tim Jahat atau tim Myth, seluruh timnya ikut melihat role Althea agar tidak membunuhnya tanpa sengaja. Buff aktif harus diaktifkan Althea; setelah aktif, host bebas menggunakan kesempatan tambahan kapan saja dan tidak hangus selama Althea hidup. Buff pasif berjalan otomatis. Jika host mati, Althea langsung mati dan buff yang belum digunakan hangus (kecuali host Ghost: buff Althea pada Ghost tetap berlaku di wujud arwahnya, juga bila Althea gugur lebih dulu); kebangkitan host tidak menghidupkan Althea. Althea bergabung secara individual dengan tim/faksi host dan ikut menang jika host menang meskipun Althea mati. Jatah vote Althea menjadi 0 setelah menempel (menu voting dinonaktifkan). Pemakaian: 1x."
     }
    ],
    "althea_buff": "",
@@ -537,12 +535,17 @@
    "hp": 0.5,
    "max_hp": 3.0,
    "votes": 1,
-   "tagline": "Menyedot HP semua orang sedikit demi sedikit.",
+   "tagline": "Menyedot HP semua orang sedikit demi sedikit, lalu memulihkan semuanya sekali.",
    "skills": [
     {
      "name": "Drain pasif",
      "kind": "pasif",
      "text": "Menghisap 0.1 magic HP dari semua pemain yang HP-nya lebih dari 0.3; pemain dengan HP <=0.3 tidak terpengaruh. Buff Althea menaikkan drain menjadi 0.2. Menang saat HP Cassel mencapai 3.0."
+    },
+    {
+     "name": "Pemulihan Massal",
+     "kind": "aktif",
+     "text": "Skill aktif malam hari: semua pemain hidup lain dipulihkan ke HP maksimalnya, dan Cassel memulihkan HP-nya sendiri sebanyak 0.1 untuk setiap pemain yang sudah tereliminasi (tidak melebihi 3.0). Dibatalkan oleh Malam Mimpi. Pemakaian: 1x."
     }
    ],
    "althea_buff": "Drain meningkat menjadi 0.2 magic HP setiap malam.",
@@ -583,9 +586,19 @@
      "text": "Mengalihkan eliminasi secara acak ke pemain hidup lain; tidak dapat memilih dirinya sendiri. Pemakaian: 1x."
     },
     {
+     "name": "Imunitas malam",
+     "kind": "pasif",
+     "text": "Lolos dari satu kematian di malam hari (termasuk true damage); HP tersisa 0.1. Penyerang menerima pesan \"Penyerangan gagal!\" dan Survivor menerima pesan \"Kamu diserang! Waspadalah!\". Pemakaian: 1x."
+    },
+    {
      "name": "Informasi kematian",
      "kind": "pasif",
      "text": "Mengetahui role asli pemain yang mati."
+    },
+    {
+     "name": "Mengenal Trait",
+     "kind": "pasif",
+     "text": "Jika ada Trait dalam permainan, Survivor dan Trait saling mengetahui role satu sama lain sejak awal permainan; Trait tidak bisa membunuh Survivor."
     },
     {
      "name": "Kondisi menang",
@@ -593,7 +606,7 @@
      "text": "Harus hidup untuk ikut menang dengan tim pemenang. Survivor tidak dihitung sebagai pemain hidup dalam pemeriksaan parity kemenangan tim baik/jahat. Pemakaian: kondisional."
     }
    ],
-   "althea_buff": "Mendapat imunitas malam satu kali, termasuk terhadap true damage; pengalihan vote tetap satu kali.",
+   "althea_buff": "Mendapat satu imunitas malam tambahan (total dua), termasuk terhadap true damage; pengalihan vote tetap satu kali.",
    "win_condition": "Harus hidup di akhir permainan untuk ikut menang bersama tim pemenang.",
    "notes": []
   },
@@ -609,7 +622,7 @@
     {
      "name": "Pembunuhan",
      "kind": "aktif",
-     "text": "Membunuh satu pemain dengan true damage; jika berhasil membunuh, role Trait terungkap. Pemakaian: 1x."
+     "text": "Membunuh satu pemain dengan true damage (tidak bisa dipakai pada Survivor); jika berhasil membunuh, role Trait terungkap. Pemakaian: 1x."
     },
     {
      "name": "Investigasi",
@@ -617,13 +630,18 @@
      "text": "Mengetahui faksi dan role satu pemain. Pemakaian: 1x."
     },
     {
+     "name": "Mengenal Survivor",
+     "kind": "pasif",
+     "text": "Jika ada Survivor dalam permainan, Trait dan Survivor saling mengetahui role satu sama lain sejak awal permainan."
+    },
+    {
      "name": "Kondisi menang",
      "kind": "kemenangan",
-     "text": "Jika tidak pernah membunuh dan tim baik menang, Trait ikut menang meskipun mati. Jika dieliminasi melalui voting, Trait kalah. Pemakaian: kondisional."
+     "text": "Belum membunuh: jika Tim Baik menang, Trait ikut menang meskipun mati. Setelah membunuh: Trait menjadi netral pengganggu yang berpihak pada Tim Jahat; ia ikut menang bila Tim Jahat menang (meskipun mati), tidak dihitung dalam jumlah Tim Jahat, dan tidak menghalangi kemenangan mereka. Tim Baik tetap harus menyingkirkannya. Jika dieliminasi melalui voting, Trait kalah. Jatah vote Trait 0 (menu voting dinonaktifkan) kecuali ditempeli Althea. Pemakaian: kondisional."
     }
    ],
    "althea_buff": "+1 vote pada setiap sesi voting.",
-   "win_condition": "Jika tidak pernah membunuh dan tim baik menang, Trait ikut menang walau mati. Jika dieliminasi lewat voting, Trait kalah.",
+   "win_condition": "Belum membunuh: ikut menang bila Tim Baik menang (walau mati). Sudah membunuh: ikut menang bersama Tim Jahat (walau mati) tanpa dihitung sebagai anggota mereka. Jika dieliminasi lewat voting, Trait kalah.",
    "notes": []
   }
  ],

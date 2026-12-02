@@ -7,6 +7,7 @@ import pytest
 from app.play.abilities import night_slots, submit_night
 from app.play.core import fl, t
 from app.play.night import morning, preview_deaths, resolve_night
+from app.roles import ROLE_BY_NAME
 from play_helpers import make_match, night, pad
 
 
@@ -29,7 +30,7 @@ def test_damage_from_all_sources_is_summed_before_death_check():
     m = make_match(pad(["Werewolf", "Penerawang", "Sorcerer"]))
     rep = night(m, (1, "claw", [2]), (3, "sorc_attack", [2]))
     assert not m.p(2).alive and m.p(2).hp == 0
-    assert set(rep["died"][2]) == {"serangan fisik", "serangan sihir"}     # semua penyebab dicatat (9.2)
+    assert set(rep["died"][2]) == {"phys", "magic"}                        # semua penyebab dicatat (9.2)
 
 
 def test_penjaga_blocks_physical_but_not_magic():
@@ -73,7 +74,7 @@ def test_penghasut_release_is_physical_and_blockable():
     m = make_match(pad(["Penghasut", "Penerawang"]))
     m.p(1).st["stored"] = 2
     rep = night(m, (1, "release", [2]))
-    assert not m.p(2).alive and "serangan fisik" in rep["died"][2]
+    assert not m.p(2).alive and "phys" in rep["died"][2]
 
 
 # ---------------------------------------------------------------- heal, racun, obat
@@ -109,9 +110,24 @@ def test_dokter_minimum_heal_grows_only_when_it_did_not_heal():
 
 def test_poison_deals_2_magic_damage():
     m = make_match(pad(["Penyihir", "Penerawang"]))
-    rep = night(m, (1, "potion_make", [], "poison"), (1, "poison_use", [2]))
-    assert not m.p(2).alive and "racun" in rep["died"][2]
+    m.p(1).st["potions"] = {"poison": 1, "cure": 0}
+    rep = night(m, (1, "poison_use", [2]))
+    assert not m.p(2).alive and rep["died"][2] == ["poison"]
     assert m.p(1).st["potions"] == {"poison": 0, "cure": 0}
+
+
+def test_potions_brewed_tonight_are_only_usable_from_the_next_night():
+    m = make_match(pad(["Penyihir", "Penerawang"]))
+    night(m, (1, "potion_make", [], "poison"))
+    assert m.p(1).st["potions"] == {"poison": 0, "cure": 0} and m.p(1).st["brew"] == {"poison": 1, "cure": 0}
+    with pytest.raises(ValueError):                                  # malam yang sama: belum ada stok
+        submit_night(m, m.p(1), "poison_use", {"targets": [2]})
+    morning(m)                                                       # pagi: ramuan selesai diracik
+    assert m.p(1).st["potions"] == {"poison": 1, "cure": 0} and m.p(1).st["brew"] == {"poison": 0, "cure": 0}
+    assert any("Ramuan selesai diracik" in n["text"] for n in m.notes[1])
+    m.night_no = 2
+    rep = night(m, (1, "poison_use", [2]))
+    assert not m.p(2).alive and rep["died"][2] == ["poison"]
 
 
 def test_poison_and_cure_on_same_target_cancel_each_other():
@@ -133,7 +149,7 @@ def test_victim_saves_everyone_who_would_die_and_dies():
     m = make_match(pad(["Werewolf", "Penerawang", "Victim", "Sorcerer"]))
     rep = night(m, (1, "claw", [2]), (4, "sorc_attack", [2]), (3, "sacrifice"))
     assert m.p(2).alive and m.p(2).hp == 1                         # diselamatkan dengan HP 0,1
-    assert not m.p(3).alive and "pengorbanan Victim" in rep["died"][3]
+    assert not m.p(3).alive and rep["died"][3] == ["victim"]
     assert rep["saved"] == [2]
 
 
@@ -163,7 +179,7 @@ def test_althea_replaces_first_victim_sacrifice_then_victim_can_sacrifice_again(
     rep = night(m, (1, "claw", [2]), (5, "sorc_attack", [2]), (3, "sacrifice"))
     assert m.p(2).alive and m.p(2).hp == 1
     assert m.p(3).alive and not m.p(4).alive                       # 10.1: Althea mati, Victim tetap hidup
-    assert "menggantikan pengorbanan Victim" in rep["died"][4]
+    assert rep["died"][4] == ["victim"]
     assert m.p(3).st["uses"]["sacrifice"] == 1                     # masih punya satu pengorbanan
     m.night_no = 2
     night(m, (1, "claw", [3]), (5, "sorc_attack", [3]), (3, "sacrifice"))
@@ -183,14 +199,14 @@ def test_thorn_death_reflects_its_full_prior_hp_to_each_attacker():
     rep = night(m, (1, "claw", [2]), (3, "sorc_attack", [2]))
     assert not m.p(2).alive
     assert m.p(1).alive and m.p(1).hp == 1                         # 1,0 - 0,9
-    assert not m.p(3).alive and "pantulan duri" in rep["died"][3]  # 0,2 - 0,9
+    assert not m.p(3).alive and "thorn" in rep["died"][3]          # 0,2 - 0,9
 
 
 def test_thorn_with_althea_buff_doubles_reflection():
     m = make_match(pad(["Werewolf", "Thorn"]))
     m.p(2).st["thorn_x2"] = True
     rep = night(m, (1, "claw", [2]))
-    assert not m.p(1).alive and "pantulan duri" in rep["died"][1]  # 2 x 0,8 = 1,6 > 1,0
+    assert not m.p(1).alive and "thorn" in rep["died"][1]          # 2 x 0,8 = 1,6 > 1,0
 
 
 # ---------------------------------------------------------------- Pemburu, Trait, Bayangan
@@ -205,7 +221,7 @@ def test_pemburu_hitting_a_good_player_dies_too():
     m = make_match(pad(["Pemburu", "Penerawang"]))
     rep = night(m, (1, "shoot", [2]))
     assert not m.p(2).alive and not m.p(1).alive
-    assert "salah sasaran" in rep["died"][1]
+    assert "hunter" in rep["died"][1]
 
 
 def test_pemburu_shot_ignores_penjaga_because_it_is_true_damage():
@@ -230,7 +246,8 @@ def test_bayangan_attach_then_transfer_kills_host_and_hides_its_own_role():
     m.night_no = 2
     night(m, (1, "shadow_transfer"))
     assert not m.p(2).alive and not m.p(1).alive
-    assert m.p(1).revealed is False and m.p(1).st.get("hide_role")
+    assert m.p(1).revealed and m.p(1).st["cover_role"] == "Penerawang"       # tampil publik sebagai role tubuh yang diambil alih
+    assert "mati tercabik" in m.death_line(1) and "Rolenya: Penerawang" in m.death_line(1)
 
 
 def test_bayangan_dies_with_host_if_host_dies_before_transfer():
@@ -305,7 +322,8 @@ def test_vampir_heals_by_actual_drain_and_counts_kills():
 def test_vampir_loses_life_when_it_does_not_drain():
     m = make_match(pad(["Vampir", "Penerawang"]))
     rep = night(m)
-    assert not m.p(1).alive and "kehabisan nyawa" in rep["died"][1]
+    assert not m.p(1).alive and "starve" in rep["died"][1]
+    assert "mengering dan layu" in m.death_line(1)
 
 
 def test_cassel_absorbs_01_from_everyone_above_03():
@@ -430,46 +448,61 @@ def test_evil_team_may_attack_each_other_only_on_night_1():
     assert 2 not in next(s for s in night_slots(m, m.p(1)) if s["id"] == "claw")["targets"]
 
 
-# ---------------------------------------------------------------- Mata-mata yang belum terungkap
-def test_unrevealed_spy_stays_in_attack_lists_so_it_cannot_be_spotted_by_absence():
-    m = make_match(pad(["Werewolf", "Mata-mata", "Penerawang"]))
-    m.night_no = 2
-    claw = next(s for s in night_slots(m, m.p(1)) if s["id"] == "claw")
-    assert 2 in claw["targets"] and 3 in claw["targets"]
+# ---------------------------------------------------------------- Mata-mata penyusup
+def claw_targets(m, seat=1):
+    return next(s for s in night_slots(m, m.p(seat)) if s["id"] == "claw")["targets"]
 
 
-def test_evil_attack_on_an_unrevealed_spy_is_cancelled_and_the_attacker_is_told():
+def test_night_one_the_spy_can_be_attacked_like_anyone_else():
     m = make_match(pad(["Werewolf", "Mata-mata", "Sorcerer"]))
-    rep = night(m, (1, "claw", [2]), (3, "sorc_attack", [2]))
-    assert m.p(2).alive and m.p(2).hp == 10 and rep["died"] == {}
-    for attacker in (1, 3):
-        assert any("dibatalkan" in n["text"] for n in m.notes[attacker])
-        assert m.knowledge[attacker][2] == "Mata-mata"
-    assert m.notes[2] == []                                          # sang Mata-mata tidak diberi tahu apa pun
-
-
-def test_cancelled_attack_does_not_spend_or_apply_side_effects():
-    m = make_match(pad(["Dukun", "Mata-mata", "Penghasut"]))
-    m.p(3).st["stored"] = 2
-    night(m, (1, "dukun_attack", [2], None, ["curse"]), (3, "release", [2]))
-    assert m.p(2).hp == 10 and m.curses == {} and m.p(3).st["stored"] == 2
-
-
-def test_spy_can_be_attacked_after_the_sorcerer_reveals_it():
-    m = make_match(pad(["Werewolf", "Mata-mata"]))
-    m.spy_known.add(1)
+    assert 2 in claw_targets(m) and 3 in claw_targets(m)           # belum ada roster rekan: malam 1 semua bisa diserang
     night(m, (1, "claw", [2]))
     assert m.p(2).hp == 2
 
 
-def test_sorcerer_reveal_on_night_one_lets_only_the_sorcerer_attack_the_spy_that_night():
+def test_spy_joins_the_evil_roster_with_a_fake_role_and_cannot_be_targeted_from_night_two():
+    m = make_match(pad(["Werewolf", "Mata-mata", "Sorcerer", "Greed"]))
+    night(m)
+    morning(m)                                                       # pagi 1: roster dibentuk
+    fake = m.spy_fake[2]
+    real_evil = {x.role for x in m.players if x.faction == "evil"}
+    assert fake not in real_evil and ROLE_BY_NAME[fake].faction == "evil"      # role palsu: Tim Jahat tetapi bukan salah satu dari ketiganya
+    for e in (1, 3, 4):
+        assert 2 in m.evil_mates[e] and m.knowledge[e][2] == fake
+        assert any(f"pemain 2 ({fake})" in n["text"] for n in m.notes[e])
+    m.night_no = 2
+    for seat in (1, 3, 4):
+        assert 2 not in next(s for s in night_slots(m, m.p(seat)) if s["id"] in ("claw", "sorc_attack", "greed_attack"))["targets"]
+
+
+def test_sorcerer_divining_the_spy_from_night_two_exposes_it_to_the_whole_evil_team():
     m = make_match(pad(["Werewolf", "Mata-mata", "Sorcerer"]))
-    rep = night(m, (3, "sorc_divine", [2]), (3, "sorc_attack", [2]), (1, "claw", [2]))
-    assert not m.p(2).alive and "serangan sihir" in rep["died"][2] and "serangan fisik" not in rep["died"][2]
-    assert any("dibatalkan" in n["text"] for n in m.notes[1])        # rekan baru tahu besok pagi
-    m.night_no = 1
+    night(m)
     morning(m)
-    assert {1, 3} <= m.spy_known
+    m.night_no = 2
+    night(m, (3, "sorc_divine", [2]))
+    assert 2 not in m.spy_fake and all(2 not in mates for mates in m.evil_mates.values())
+    assert m.knowledge[1][2] == "Mata-mata" and 2 in claw_targets(m)
+    assert any("Mata-mata terungkap" in n["text"] for n in m.notes[1])
+
+
+def test_sorcerer_divining_the_spy_on_night_one_keeps_it_out_of_the_roster():
+    m = make_match(pad(["Werewolf", "Mata-mata", "Sorcerer"]))
+    night(m, (3, "sorc_divine", [2]))
+    assert m.sorc_pending_spy
+    morning(m)
+    assert m.spy_fake == {} and all(2 not in mates for mates in m.evil_mates.values())
+    assert any("Sorcerer mengungkap Mata-mata" in n["text"] for n in m.notes[1])
+    m.night_no = 2
+    assert 2 in claw_targets(m)
+
+
+def test_spy_visit_is_a_normal_info_action_with_no_special_cancel_message():
+    m = make_match(pad(["Mata-mata", "Sorcerer", "Penerawang"]))
+    rep = night(m, (2, "sorc_attack", [3]), (1, "visit", [3]))
+    assert 3 in rep["died"] and not m.p(3).alive
+    assert any("Pengintaian: pemain 3 terbunuh" in n["text"] for n in m.notes[1])
+    assert not any("dianggap" in n["text"] or "dibatalkan" in n["text"] for x in m.players for n in m.notes[x.seat])
 
 
 def test_neutral_and_good_attackers_are_not_blocked_by_spy_shield():
