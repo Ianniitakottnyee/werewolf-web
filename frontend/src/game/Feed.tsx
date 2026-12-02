@@ -1,11 +1,14 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ChatMsg, LogEntry } from '../types';
 import { Avatar } from '../ui';
 
 type Item = { k: 'chat'; key: string; ts: number; m: ChatMsg } | { k: 'log'; key: string; ts: number; e: LogEntry };
 const CH_LABEL: Record<string, string> = { evil: 'Tim Jahat', dead: 'Arwah' };
 
-/** Aliran obrolan + kejadian (log publik & catatan privat). Menempel ke bawah kecuali pemain menggulir ke atas. */
+/**
+ * Aliran obrolan + kejadian (log publik & catatan privat). Menempel ke bawah kecuali pemain menggulir ke atas.
+ * Gelembung baru muncul dengan animasi "pop"; riwayat yang sudah ada saat layar dibuka tidak dianimasikan.
+ */
 export function Feed({ chat, log, meSeat }: { chat: ChatMsg[]; log: LogEntry[]; meSeat: number }) {
   const items = useMemo<Item[]>(() => {
     const all: Item[] = [
@@ -15,6 +18,12 @@ export function Feed({ chat, log, meSeat }: { chat: ChatMsg[]; log: LogEntry[]; 
     all.sort((a, b) => a.ts - b.ts || (a.k === b.k ? 0 : a.k === 'log' ? -1 : 1));
     return all.slice(-160);
   }, [chat, log]);
+
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setLive(true), 500);
+    return () => clearTimeout(t);
+  }, []);
 
   const box = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
@@ -28,7 +37,7 @@ export function Feed({ chat, log, meSeat }: { chat: ChatMsg[]; log: LogEntry[]; 
   }, [items]);
 
   return (
-    <div className="feed" ref={box} onScroll={onScroll} role="log" aria-live="polite" aria-label="Obrolan dan kejadian">
+    <div className={`feed${live ? ' live' : ''}`} ref={box} onScroll={onScroll} role="log" aria-live="polite" aria-label="Obrolan dan kejadian">
       {items.map((it) =>
         it.k === 'chat' ? (
           <div key={it.key} className={`bubble ${it.m.channel}${it.m.seat === meSeat ? ' mine' : ''}`}>

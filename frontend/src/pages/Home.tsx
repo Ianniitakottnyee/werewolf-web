@@ -34,6 +34,8 @@ export function Home() {
         <nav className="home-menu" aria-label="Menu utama">
           <Btn kind="primary" block onClick={() => navigate('/start')}>▶ Mulai</Btn>
           <Btn kind="ghost" block onClick={() => navigate('/roles')}>🎭 Daftar Role</Btn>
+          <Btn kind="ghost" block onClick={() => navigate('/lore')}>📖 Lore &amp; Kisah Desa</Btn>
+          <Btn kind="ghost" block onClick={() => navigate('/history')}>🕘 Riwayat Pertandingan</Btn>
           <Btn kind="ghost" block onClick={() => navigate('/rules')}>📜 Aturan Game</Btn>
           {last && <Btn kind="gold" block onClick={() => navigate(`/room/${last}`)}>↩ Lanjutkan ruang {last}</Btn>}
         </nav>

@@ -49,7 +49,7 @@ export function Start() {
     setBusy(true);
     try {
       session.setProfile(prof.name.trim(), prof.avatar);
-      const r = await api.create(prof.name.trim(), prof.avatar);
+      const r = await api.create(prof.name.trim(), prof.avatar, session.clientId());
       session.setRoom(r.code, r.token, r.seat);
       navigate(`/room/${r.code}`);
     } catch (e) {

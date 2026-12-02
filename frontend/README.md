@@ -12,7 +12,7 @@ timer) datang dari server per pemain (`RoomView`, lihat `src/types.ts` ↔ `back
 | `npm run dev` | Vite dev server di http://localhost:5173, `/api` di-proxy ke backend `localhost:8000` |
 | `npm run build` | build produksi dengan Vite → `dist/` |
 | `npm run typecheck` | `tsc --noEmit` |
-| `npm run build:local` | build tanpa Vite memakai esbuild (hasil sama untuk server: `dist/index.html` + `dist/assets/app.{js,css}`) |
+| `npm run build:local` | build tanpa Vite memakai esbuild (hasil sama untuk server: `dist/index.html` + `dist/assets/app.{js,css}`; isi `public/` ikut disalin ke `dist/`) |
 
 `build:local` mencari esbuild di folder `NODE_TOOLS` (bawaan `/opt/npm-tools/node_modules`). Setelah `npm install`,
 esbuild sudah ada di `node_modules` (dependensi Vite), jadi:
@@ -56,12 +56,25 @@ src/
   types.ts        kontrak data (cermin views.py)
   format.ts       format tampilan (HP gaya Indonesia, nama tim)
   ui.tsx          komponen dasar (tombol, avatar, lencana faksi, modal, toast, ...)
-  pages/          Home, Start (buat/gabung), Roles, Rules, Join, Lobby, Room (pembungkus), Result
-  game/           layar permainan: Scene (latar malam/siang), Game, PlayerCard, TeamBar, Feed (chat + log),
-                  ChatBar, ActionSheet (aksi/vote dari prompt server), InfoSheet (tab Peranku, Catatan, Riwayat, Bantuan)
+  audio.ts        isyarat audio opsional (berkas di public/audio; dilewati diam-diam bila tidak ada)
+  pages/          Home, Start (buat/gabung), Roles (+ tab Patch Notes), Rules, Lore, History (daftar + rincian pertandingan),
+                  Join, Lobby (+ kartu peran), Room (pembungkus), Result (animasi menang/kalah/seri + kronologi)
+  game/           layar permainan: Scene (langit malam/siang dengan peralihan halus), Game (alur tekan-foto, layar peran,
+                  judul fase, animasi), PlayerCard (tanda penyerang, strip aksi, lencana pemilih, efek), TeamBar,
+                  Feed (chat + log; gelembung "pop"), ChatBar (tombol ⚡), ActionSheet (panel Aksi + tab Log Aksi),
+                  InfoSheet (tab Peranku, Catatan, Riwayat, Bantuan + sakelar suara)
   game/draft.ts   pilihan sementara pemain sebelum dikirim ke server
+  game/tap.ts     teks strip ("BUNUH", "VOTE", ...) & efek singkat untuk aksi tekan-foto — aturannya tetap di server (`prompt.tap`)
   style.css       seluruh gaya (mobile-first, juga rapi di desktop)
+public/audio/     tempat berkas suara (lihat ../AUDIO.md); isinya disalin apa adanya ke dist/audio/
 ```
+
+## Alur "tekan foto"
+
+Server menandai prompt dengan `tap: true` (peran pembunuh, Pemburu, Penghisap, Mata-mata, Impostor). Panel Aksi muncul ringkas di
+kolom tengah, sehingga kedua kolom foto tetap terlihat dan bisa ditekan. Bila aksinya hanya butuh satu target tanpa opsi/centang
+tambahan, satu ketukan langsung mengirim; menekan foto lain mengganti pilihan; "Batalkan" melewati aksi. Tanda penyerang
+(`GameView.night_marks`) hanya dikirim server ke Tim Jahat, jadi klien cukup menggambarnya.
 
 ## Menambah role atau skill baru
 

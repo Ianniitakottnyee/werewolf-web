@@ -1,0 +1,4 @@
+Letakkan berkas suara di folder ini. Nama berkas = nama isyarat, format .mp3 / .ogg / .wav.
+Contoh: malam_tiba.mp3  ("malam telah tiba, silakan pejamkan mata")
+Bila berkasnya tidak ada, isyarat itu dilewati diam-diam (permainan tetap berjalan normal).
+Daftar lengkap isyarat yang dirancang ada di AUDIO.md (folder utama proyek).

@@ -37,4 +37,7 @@ html = html
   .replace('<!--LOCAL_JS-->', '<script src="./assets/app.js" defer></script>')
   .replace(/\s*<script type="module" src="\/src\/main.tsx" data-dev-only><\/script>/, '');
 fs.writeFileSync(path.join(dist, 'index.html'), html);
+// Seperti `vite build`: isi folder public/ (mis. public/audio/*.mp3) disalin apa adanya ke dist/.
+const pub = path.join(root, 'public');
+if (fs.existsSync(pub)) fs.cpSync(pub, dist, { recursive: true });
 console.log('OK ->', dist, Object.keys(res.metafile.outputs).map((o) => path.basename(o)).join(', '));

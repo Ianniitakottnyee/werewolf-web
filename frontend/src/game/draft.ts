@@ -1,4 +1,5 @@
 import type { Prompt } from '../types';
+import { isTap } from './tap';
 
 /** Pilihan sementara pemain untuk satu prompt (belum dikirim ke server). */
 export interface Draft { option: string | null; targets: number[]; flags: string[]; editing: boolean }
@@ -12,7 +13,12 @@ export const editDraft = (p: Prompt): Draft => ({
   editing: true,
 });
 
-export const isEditable = (p: Prompt, d: Draft | undefined): boolean => p.status === 'open' || (p.status === 'submitted' && !!d?.editing);
+/** Prompt tekan-foto yang sudah terkirim tetap bisa diganti (tekan foto lain) selama belum terkunci. */
+export const isEditable = (p: Prompt, d: Draft | undefined): boolean =>
+  p.status === 'open' || (p.status === 'submitted' && (!!d?.editing || isTap(p)));
+
+/** Prompt yang dijawab dengan memilih pemain → panel ringkas di kolom tengah supaya kartu pemain tetap terlihat dan bisa ditekan. */
+export const wantsTargets = (p: Prompt): boolean => p.kind === 'pick' || p.options.some((o) => o.needs_target);
 
 /** Apakah prompt ini sekarang membutuhkan pemilihan target (lewat kartu pemain atau chip)? */
 export function needsTargets(p: Prompt, d: Draft): boolean {

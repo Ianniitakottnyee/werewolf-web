@@ -13,12 +13,14 @@ Hal yang perlu kamu putuskan/konfirmasi ada di **[ASUMSI.md](ASUMSI.md)** (atura
 
 | Halaman | Isi |
 |---|---|
-| Beranda | Tombol **Mulai**, **Daftar Role**, **Aturan Game** |
-| Lobi | 11 slot, tautan undangan, isi sisa slot dengan bot, pilihan kecepatan (Cepat/Normal/Santai), tombol mulai (khusus host), keluarkan pemain |
-| Daftar Role | 30 role: tim, atribut (HP, vote), skill singkat; kondisi menang tiap role netral ada di deskripsinya |
+| Beranda | Tombol **Mulai**, **Daftar Role**, **Lore**, **Riwayat Pertandingan**, **Aturan Game** |
+| Lobi | 11 slot, tautan undangan, isi sisa slot dengan bot, pilihan kecepatan (Cepat/Normal/Santai), **Kartu Peran** (pilih peran yang kamu inginkan; peluang 90%, belum dibatasi jumlah pemakaian), tombol mulai (khusus host), keluarkan pemain |
+| Daftar Role | 30 role: tim, atribut (HP, vote), skill singkat; kondisi menang tiap role netral ada di deskripsinya. Tab **Patch Notes**: ▲ buff (hijau), ▼ nerf (merah), ~ penyesuaian (abu-abu), ► revamp (ungu) — lengkap dengan waktu, deskripsi singkat, dan `[sebelum] → [sesudah]`; bisa disaring per jenis dan per role |
+| Lore | Cerita dunia dan lore tiap role beserta relasinya dengan role lain (arah relasi dijelaskan di halaman itu) |
+| Riwayat | Pertandingan yang pernah kamu ikuti di perangkat ini (tersimpan di SQLite server) + rincian: peran semua pemain, kronologi, dan linimasa lengkap setelah game selesai |
 | Aturan Game | Kondisi menang Tim Baik & Tim Jahat, siklus game, aturan voting, tips |
-| Permainan | Tampilan seperti contoh: latar malam/siang, tab hari, banner fase + hitung mundur, bar tim, kartu pemain kiri/kanan dengan lencana kursi, chat, aksi malam/voting, bilah ketik |
-| Hasil | Pemenang, peran & HP semua pemain, kronologi, tombol **Kembali ke Lobi** (main lagi dengan ruang yang sama) |
+| Permainan | Tampilan seperti contoh: latar malam/siang (peralihan langit halus + judul fase), tab hari, banner fase + hitung mundur, bar tim, kartu pemain kiri/kanan berjarak dengan lencana kursi, chat (gelembung muncul dengan animasi), bilah ketik. Sebelum malam pertama ada **layar peran** (peran, faksi, siapa yang kamu kenal) lalu suara pembuka bila berkasnya ada. Aksi dengan **menekan foto pemain** (peran pembunuh, Pemburu, Penghisap, Mata-mata, Impostor): strip merah muda "BUNUH" di foto target; tanda penyerang (lingkaran merah muda bernomor kursi) hanya terlihat Tim Jahat mulai malam 2. Voting: ketuk foto → strip "VOTE"; saat hasil sementara kartu berputar membuka lencana pemilih. Tombol ⚡ membuka panel **Aksi** dan tab **Log Aksi** (catatan pribadi semua aksimu) |
+| Hasil | Animasi menang/kalah/seri, pemenang, peran & HP semua pemain, kronologi lengkap, tombol **Kembali ke Lobi** (main lagi dengan ruang yang sama) |
 
 Cara kerja singkat: server memegang semua state dan aturan; setiap pemain hanya menerima **tampilan miliknya sendiri**
 (role, aksi yang boleh dipilih, hasil investigasi, catatan) sehingga rahasia tidak pernah sampai ke browser pemain lain.
@@ -54,8 +56,16 @@ browser sehingga bisa kembali ke ruang yang sama setelah refresh.
 Pengembangan frontend dengan hot reload: jalankan backend di port 8000 dan `npm run dev` di `frontend/` (port 5173, `/api` di-proxy).
 Detail frontend: [frontend/README.md](frontend/README.md).
 
-Variabel lingkungan: `WEREWOLF_DIST` (folder frontend yang disajikan, bawaan `frontend/dist`) dan `WEREWOLF_TIME_SCALE`
+Variabel lingkungan: `WEREWOLF_DIST` (folder frontend yang disajikan, bawaan `frontend/dist`), `WEREWOLF_DB` (berkas SQLite untuk
+riwayat pertandingan, bawaan `backend/data/werewolf.db`; dibuat otomatis), dan `WEREWOLF_TIME_SCALE`
 (khusus pengujian/demo: mempercepat jam permainan, mis. `6` = 6× lebih cepat; jangan diset saat bermain sungguhan).
+
+**Riwayat pertandingan.** Tanpa akun: browser membuat id acak perangkat (disimpan di localStorage, dikirim sebagai `client`
+saat membuat/bergabung ke ruang). Server menyimpan hasil tiap game yang selesai (peran, kronologi, linimasa) per id itu;
+token sesi tidak pernah ikut disimpan. Hanya pemilik id yang bisa membaca riwayatnya (`GET /api/play/history?client=…`).
+
+**Audio (opsional).** Letakkan berkas suara di `frontend/public/audio/<nama>.mp3` (lalu build ulang, atau salin langsung ke
+`frontend/dist/audio/`). Bila berkasnya tidak ada, isyarat dilewati. Daftar isyarat yang dirancang: [AUDIO.md](AUDIO.md).
 
 Bila kamu ingin satu server FastAPI untuk semuanya, `app/main.py` memasang mode bermain di `/api/play`
 (`uvicorn app.main:app`), tetapi untuk bermain cukup gunakan `app.play.asgi:app` di atas — itu yang diuji penuh (lihat batas di ASUMSI.md §D).
@@ -74,10 +84,15 @@ backend/app/play/
   room.py        ruang & mesin fase (lobi → malam → pagi → diskusi → voting → hasil → pasca-voting → ...), chat, bot terjadwal
   bots.py        strategi bot (hanya dari prompt sah + pengetahuan kursinya)
   views.py       tampilan JSON per pemain (satu-satunya pintu keluar data ke klien)
-  catalog.py     data role/aturan untuk halaman Daftar Role & Aturan (dari meta_data.json + app/roles.py)
-  api.py         HTTP (Starlette): buat/gabung ruang, aksi, sinkronisasi long-poll; pembersihan ruang; ticker
+  messages.py    teks pengumuman kematian & kejadian per penyebab (mengikuti dokumen "Pesan Kematian"); satu-satunya tempat mengganti kalimat
+  store.py       riwayat pertandingan (SQLite stdlib, per id perangkat, dipangkas otomatis)
+  catalog.py     data role/aturan untuk halaman Daftar Role & Aturan (dari meta_data.json + app/roles.py),
+                 Patch Notes (patch_notes.json) dan Lore (lore_data.json)
+  api.py         HTTP (Starlette): buat/gabung ruang, aksi, sinkronisasi long-poll, riwayat & lore; pembersihan ruang; ticker
   asgi.py        aplikasi mandiri: API + file frontend
 frontend/src/    React + TypeScript; hanya merender yang dikirim server (lihat frontend/README.md)
+  game/tap.ts    teks strip & efek singkat untuk aksi "tekan foto" (aturannya tetap di server)
+  audio.ts       isyarat audio opsional (dilewati bila berkas tidak ada)
 ```
 
 Menambah role/skill: tambahkan data role (`app/roles.py`, `meta_data.json` untuk kartu), definisikan slot di `abilities.py`,
@@ -90,7 +105,7 @@ sampai ada perubahan (maksimal 25 detik). Semua perubahan state menaikkan versi 
 
 ```bash
 cd backend
-python -m pytest -q          # 247 tes, ± 25 detik
+python -m pytest -q          # 322 tes, ± 1 menit
 ```
 
 Diuji dengan Python 3.13, Starlette 1.7.0, Uvicorn 0.54.0, pytest 9.1.1 (`pytest.ini` sudah mengatur `pythonpath`).
@@ -106,6 +121,9 @@ Diuji dengan Python 3.13, Starlette 1.7.0, Uvicorn 0.54.0, pytest 9.1.1 (`pytest
 | `test_play_bots.py` | bot tidak memakai rahasia, aksi bot selalu diterima server |
 | `test_play_http.py` | server uvicorn sungguhan: error JSON, CORS, long-poll, file frontend, satu game penuh → lobi → game kedua |
 | `test_play_manager.py` | kode ruang, pembersihan ruang, isolasi error ticker, katalog |
+| `test_play_playtest.py` | aturan hasil uji coba v0.15: kutukan Dukun, Pemulihan Massal Cassel, Legend saling kenal, Trait berpihak ke Tim Jahat, imunitas Survivor, Impostor opsional, tanda serangan, kartu peran, layar peran |
+| `test_play_history.py` | riwayat SQLite: simpan/baca, hak akses per id perangkat, pemangkasan, token tidak tersimpan, hook Manager, Patch Notes & Lore |
+| `conftest.py` | database riwayat selalu berkas sementara (tes tidak pernah menyentuh `backend/data`) |
 
 ## Simulation Lab v0.14.0 (engine simulasi asli)
 

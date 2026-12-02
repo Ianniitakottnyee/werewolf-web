@@ -5,6 +5,9 @@ export type Route =
   | { name: 'start' }
   | { name: 'roles' }
   | { name: 'rules' }
+  | { name: 'lore'; role: string | null }
+  | { name: 'history' }
+  | { name: 'match'; id: number }
   | { name: 'join'; code: string }
   | { name: 'room'; code: string };
 
@@ -14,6 +17,9 @@ export function parse(hash: string): Route {
   if (a === 'start') return { name: 'start' };
   if (a === 'roles') return { name: 'roles' };
   if (a === 'rules') return { name: 'rules' };
+  if (a === 'lore') return { name: 'lore', role: b ? decodeURIComponent(b) : null };
+  if (a === 'history' && b && /^\d+$/.test(b)) return { name: 'match', id: Number(b) };
+  if (a === 'history') return { name: 'history' };
   if (a === 'join' && b) return { name: 'join', code: decodeURIComponent(b).toUpperCase() };
   if (a === 'room' && b) return { name: 'room', code: decodeURIComponent(b).toUpperCase() };
   return { name: 'home' };

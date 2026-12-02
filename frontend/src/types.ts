@@ -43,7 +43,60 @@ export interface Meta {
   avatars: string[];                           // emoji pilihan avatar
   limits: { players: number; name_max: number; chat_max: number };
   timer_presets: TimerPreset[];
+  patch_notes: PatchNotes;                     // catatan perubahan (tab "Patch Notes" di Daftar Role)
 }
+
+// ───────────────────────── Patch notes (dalam /meta) ─────────────────────────
+export type PatchKindKey = 'buff' | 'nerf' | 'adjust' | 'revamp';
+export interface PatchKind { kind: PatchKindKey; symbol: string; label: string; color: string }
+export interface PatchEntry {
+  id: string;
+  kind: PatchKindKey;
+  at: string;                  // ISO 8601 (+07:00)
+  roles: string[];             // role yang terdampak (boleh kosong untuk aturan umum)
+  title: string;
+  before: string;
+  after: string;
+}
+export interface PatchNotes { version: string; kinds: PatchKind[]; entries: PatchEntry[] }
+
+// ───────────────────────── GET /api/play/lore ─────────────────────────
+export interface LoreItem { type: 'p' | 'bullet'; text: string }
+export interface LoreChapter { title: string; label: string; items: LoreItem[] }
+export interface LoreRelation { dir: string; target: string; rel: string; sentence: string; target_is_role: boolean }
+export interface LoreMention { dir: string; from: string; rel: string; sentence: string }
+export interface LoreRole {
+  name: string;
+  gender: string;
+  faction: Faction;
+  paragraphs: string[];
+  relations: LoreRelation[];
+  mentioned_by: LoreMention[];
+}
+export interface LoreDoc {
+  story: LoreChapter[];
+  relation_legend: string[];
+  factions: { key: Faction; label: string; roles: string[] }[];
+  roles: LoreRole[];
+}
+
+// ───────────────────────── GET /api/play/history ─────────────────────────
+export interface HistoryRow {
+  id: number;
+  code: string;
+  game_no: number;
+  started_at: number | null;
+  finished_at: number;         // epoch detik
+  headline: string;
+  winner_key: string;
+  days: number;
+  my_seat: number;
+  my_name: string;
+  my_role: string;
+  my_result: 'win' | 'lose' | 'draw';
+}
+/** GET /api/play/history/{id}?client= — hasil lengkap (semua role + kronologi) milik pertandingan yang pernah diikuti. */
+export type HistoryDetail = ResultView & { id: number; finished_at: number; my_seat: number };
 export interface TimerPreset { key: 'cepat' | 'normal' | 'santai'; label: string; night: number; discussion: number; voting: number }
 
 // ───────────────────────── Room / Lobby ─────────────────────────
@@ -60,7 +113,7 @@ export interface RoomView {
   server_time: number;
   code: string;
   status: 'lobby' | 'playing' | 'finished';
-  me: { seat: number | null; token_valid: boolean; is_host: boolean; name: string | null; avatar: string | null };
+  me: { seat: number | null; token_valid: boolean; is_host: boolean; name: string | null; avatar: string | null; card: string | null };
   host_seat: number | null;
   slots: Slot[];               // selalu 11 item
   settings: { timer_preset: 'cepat' | 'normal' | 'santai'; timers: { night: number; discussion: number; voting: number } };
@@ -72,7 +125,7 @@ export interface RoomView {
 
 // ───────────────────────── Game ─────────────────────────
 export type Phase =
-  | 'night' | 'morning' | 'discussion' | 'voting' | 'vote_review' | 'vote_result' | 'post_vote' | 'finished';
+  | 'intro' | 'night' | 'morning' | 'discussion' | 'voting' | 'vote_review' | 'vote_result' | 'post_vote' | 'finished';
 
 export interface PlayerView {
   seat: number;
@@ -86,6 +139,7 @@ export interface PlayerView {
   role_faction: Faction | null;// faksi dari role di atas bila diketahui
   tags: string[];              // label kecil mis. "Tim Jahat", "Terungkap", "Dicurigai tim jahat"
   vote_count: number | null;   // jumlah suara diterima (hanya saat vote_review / vote_result)
+  exposed: boolean;            // Impostor yang sudah membunuh: namanya tampil merah
 }
 export interface Chip { label: string; tone: 'info' | 'good' | 'warn' | 'bad' }
 export interface MeView {
@@ -126,6 +180,7 @@ export interface Prompt {
   options: PromptOption[];
   flags: PromptFlag[];
   required: boolean;           // true = harus diisi (mis. Impostor, sidang Hakim)
+  tap?: boolean;               // true = pilih target dengan menekan foto pemain (peran pembunuh, Mata-mata, dst.)
   status: 'open' | 'submitted' | 'locked';
   chosen: { option: string | null; targets: number[]; flags: string[] } | null;
   result: string | null;       // hasil instan (mis. "Pemain 6 adalah Penjaga")
@@ -151,6 +206,12 @@ export interface VotingView {
   votes: { voter: number; choice: string; target: number | null }[] | null; // review/result (bobot suara tidak dikirim)
   outcome: { eliminated: number | null; text: string } | null;                              // result
 }
+/** Tanda serangan di foto target — hanya dikirim ke Tim Jahat saat fase malam (mulai malam 2). */
+export interface NightMark { from: number; to: number }
+/** Log aksi pribadi (tab "Aksi" di menu ⚡). */
+export interface ActionEntry { id: number; stage: string; kind: 'act' | 'passive' | 'vote' | string; text: string }
+/** Kronologi lengkap (hanya setelah permainan selesai). */
+export interface ChronicleEntry { id: number; stage: string; kind: 'act' | 'vote' | 'heal' | 'info' | 'death' | 'hit' | 'sys' | 'revive' | string; text: string; seats: number[] }
 export interface ResultPlayer {
   seat: number; name: string; avatar: string; role: string; orig_role: string;
   faction: Faction; alive: boolean; won: boolean; hp: number;
@@ -165,6 +226,7 @@ export interface ResultView {
   players: ResultPlayer[];
   days: number;
   timeline: LogEntry[];        // log publik lengkap
+  chronicle: ChronicleEntry[]; // kronologi detail per malam/hari (siapa melakukan apa pada siapa)
 }
 export interface GameView {
   day: number;
@@ -183,11 +245,16 @@ export interface GameView {
   log: LogEntry[];
   voting: VotingView | null;
   result: ResultView | null;
+  night_marks: NightMark[];    // lihat NightMark
+  actions: ActionEntry[];      // log aksi pribadi (maks. 250 terakhir)
 }
 
 // ───────────────────────── Request bodies ─────────────────────────
-// POST /api/play/rooms                {name, avatar}            → {code, token, seat}
-// POST /api/play/rooms/{code}/join    {name, avatar, token?}    → {code, token, seat}
+// POST /api/play/rooms                {name, avatar, client?}         → {code, token, seat}
+// POST /api/play/rooms/{code}/join    {name, avatar, token?, client?} → {code, token, seat}
+// GET  /api/play/lore                                              → LoreDoc
+// GET  /api/play/history?client=&limit=                            → {matches: HistoryRow[]}
+// GET  /api/play/history/{id}?client=                              → HistoryDetail
 // GET  /api/play/rooms/{code}?token=&since=&wait=20             → RoomView | {unchanged:true, version}
 // POST /api/play/rooms/{code}/act     ActBody                   → {ok:true, view:RoomView} | {ok:false, error:string}
 export interface JoinResult { code: string; token: string; seat: number }
@@ -196,5 +263,6 @@ export type ActBody =
   | { token: string; type: 'kick'; seat: number }
   | { token: string; type: 'settings'; timer_preset: 'cepat' | 'normal' | 'santai' }
   | { token: string; type: 'rename'; name: string; avatar?: string }
+  | { token: string; type: 'card'; role: string | null }              // kartu peran di lobi (null = lepas kartu)
   | { token: string; type: 'chat'; text: string; channel: 'all' | 'evil' | 'dead' }
   | { token: string; type: 'submit'; prompt_id: string; option?: string | null; targets?: number[]; flags?: string[]; skip?: boolean };

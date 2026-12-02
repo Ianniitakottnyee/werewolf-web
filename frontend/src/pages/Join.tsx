@@ -40,7 +40,7 @@ export function Join({ code }: { code: string }) {
     setBusy(true);
     try {
       session.setProfile(name, prof.avatar);
-      const r = await api.join(code, name, prof.avatar, existing?.token);
+      const r = await api.join(code, name, prof.avatar, existing?.token, session.clientId());
       session.setRoom(r.code, r.token, r.seat);
       navigate(`/room/${r.code}`);
     } catch (e) {

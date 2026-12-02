@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { hp } from '../format';
+import { session } from '../session';
 import type { GameView, LogEntry } from '../types';
 import { FactionBadge, Modal } from '../ui';
 
@@ -8,6 +9,7 @@ const TABS: [Tab, string][] = [['role', 'Peranku'], ['notes', 'Catatan'], ['log'
 const KIND: Record<string, string> = { aktif: 'Aktif', pasif: 'Pasif', voting: 'Voting', kemenangan: 'Menang' };
 
 const HELP: Record<string, string> = {
+  intro: 'Pembagian peran: baca perananmu dan siapa yang kamu kenal. Malam pertama dimulai sesaat lagi.',
   night: 'Malam: gunakan kemampuanmu lewat tombol ⚡. Semua aksi dihitung bersamaan saat malam berakhir.',
   morning: 'Pagi: kejadian semalam diumumkan. Role pemain yang gugur ikut terungkap.',
   discussion: 'Diskusi: bicara dan cari tahu siapa Tim Jahat. Pemain yang gugur hanya bisa mengobrol di kanal Arwah.',
@@ -35,6 +37,7 @@ function Log({ log }: { log: LogEntry[] }) {
 
 export function InfoSheet({ game, onClose }: { game: GameView; onClose: () => void }) {
   const [tab, setTab] = useState<Tab>('role');
+  const [sound, setSound] = useState(session.sound());
   const me = game.me;
   if (!me) return null;
   const pct = Math.max(0, Math.min(100, (me.hp / (me.max_hp || 1)) * 100));
@@ -89,7 +92,10 @@ export function InfoSheet({ game, onClose }: { game: GameView; onClose: () => vo
         <div className="help">
           <p><b>{game.phase_label}.</b> {HELP[game.phase]}</p>
           <p className="muted">Nomor di kartu = nomor kursi. Kartu emas = kamu. Tanda ✝ = gugur. HP pemain lain disembunyikan agar role tidak bocor.</p>
-          <p><a href="#/rules" target="_blank" rel="noreferrer">Aturan lengkap ↗</a> · <a href="#/roles" target="_blank" rel="noreferrer">Daftar role ↗</a></p>
+          <label className="flags sound-toggle">
+            <span className="row gap"><input type="checkbox" checked={sound} onChange={(e) => { setSound(e.target.checked); session.setSound(e.target.checked); }} /> 🔊 Suara &amp; isyarat audio (bila berkas audionya tersedia)</span>
+          </label>
+          <p><a href="#/rules" target="_blank" rel="noreferrer">Aturan lengkap ↗</a> · <a href="#/roles" target="_blank" rel="noreferrer">Daftar role ↗</a> · <a href="#/lore" target="_blank" rel="noreferrer">Lore ↗</a></p>
         </div>
       )}
     </Modal>

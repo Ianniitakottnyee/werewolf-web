@@ -1,4 +1,4 @@
-import type { ActBody, JoinResult, Meta, RoomView } from './types';
+import type { ActBody, HistoryDetail, HistoryRow, JoinResult, LoreDoc, Meta, RoomView } from './types';
 
 /** Basis URL API. Kosong = origin yang sama (produksi lewat asgi.py, atau dev lewat proxy Vite). */
 const BASE: string = (globalThis as { WW_API_BASE?: string }).WW_API_BASE ?? '';
@@ -41,9 +41,15 @@ export type PollResult = RoomView | { unchanged: true; version: number };
 
 export const api = {
   meta: () => req<Meta>('GET', '/meta'),
-  create: (name: string, avatar: string) => req<JoinResult>('POST', '/rooms', { name, avatar }),
-  join: (code: string, name: string, avatar: string, token?: string | null) =>
-    req<JoinResult>('POST', `/rooms/${encodeURIComponent(code)}/join`, { name, avatar, token: token ?? undefined }),
+  lore: () => req<LoreDoc>('GET', '/lore'),
+  /** Riwayat pertandingan milik id perangkat ini (tanpa akun). */
+  history: (client: string, limit = 50) =>
+    req<{ matches: HistoryRow[] }>('GET', `/history?client=${encodeURIComponent(client)}&limit=${limit}`),
+  historyDetail: (id: number, client: string) =>
+    req<HistoryDetail>('GET', `/history/${id}?client=${encodeURIComponent(client)}`),
+  create: (name: string, avatar: string, client?: string) => req<JoinResult>('POST', '/rooms', { name, avatar, client }),
+  join: (code: string, name: string, avatar: string, token?: string | null, client?: string) =>
+    req<JoinResult>('POST', `/rooms/${encodeURIComponent(code)}/join`, { name, avatar, token: token ?? undefined, client }),
   get: (code: string, token: string | null, since: number, wait: number, signal?: AbortSignal) =>
     req<PollResult>(
       'GET',

@@ -51,9 +51,11 @@ Jika terjadi seri dan jumlah suara tertinggi melebihi jumlah skip, tidak ada pem
 
 - Althea hanya dapat menempel pada satu pemain hidup dan tidak dapat menempel pada Althea lain.
 - Setelah menempel, vote Althea menjadi 0. Host mendapat satu vote tambahan yang dapat dipilih kapan digunakan.
+- Saat menempel, host dan Althea saling melihat role. Bila host berada di Tim Jahat atau tim Myth, seluruh timnya ikut melihat Althea (agar tidak membunuhnya).
 - Buff aktif harus diaktifkan oleh Althea. Setelah aktif, host bebas menggunakan kesempatan tambahan saat itu atau pada malam berikutnya; kesempatan tidak hangus selama Althea hidup.
 - Buff pasif berjalan otomatis. Mekanisme tiap buff mengikuti role host.
 - Jika host mati karena sebab apa pun, Althea langsung mati. Jika host dibangkitkan Soulweaver, Althea tetap mati. Kematian Althea dicatat sebagai akibat kematian host dan buff yang belum digunakan hangus.
+- **Pengecualian host Ghost (v0.15):** buff Althea tetap berlaku di wujud arwah dan tetap berlaku walau Althea gugur lebih dulu; Althea yang menempel pada Ghost tetap otomatis gugur saat Ghost gugur. Buff baru Ghost: setelah diaktifkan Althea, Ghost boleh bunuh diri 1× agar langsung menjadi arwah dan menyerang di malam yang sama.
 - Buff Victim: pada pengorbanan pertama, Althea menggantikan Victim dan mati. Victim tetap hidup dan masih dapat melakukan satu pengorbanan berikutnya. Vote tambahan Althea ikut hangus.
 - Jika Althea mati sementara host masih hidup, vote tambahan dan buff yang belum digunakan juga hilang.
 
@@ -77,8 +79,8 @@ Bayangan tidak dapat mengganti target. Jika host yang ditempeli mati karena fakt
 - Pada malam pertama, anggota tim jahat masih dapat saling menyerang; serangan tetap dihitung normal dan kedua pihak dapat mati.
 - Sorcerer dapat meramal satu role pada malam pertama; hasil hanya diketahui Sorcerer. Mulai malam kedua, hasil ramalan langsung dibagikan kepada seluruh tim jahat.
 - Mulai malam kedua, anggota tim jahat tidak dapat menyerang rekan satu tim.
-- Mata-mata dipersepsikan sebagai anggota tim jahat. Kunjungannya terlihat sebagai tindakan menyerang.
-- Tim jahat tidak dapat menyerang Mata-mata sampai Sorcerer mengungkap role aslinya. Jika terungkap pada malam kedua atau berikutnya, persepsi berubah langsung pada malam tersebut.
+- Mata-mata dipersepsikan sebagai anggota tim jahat: sejak pagi pertama ia tampil sebagai rekan dengan role tim jahat palsu, boleh membaca dan mengirim chat tim jahat secara anonim. Kunjungannya terlihat sebagai tanda serangan biasa.
+- Pada malam pertama Mata-mata masih bisa diserang (belum ada perlindungan). Mulai malam kedua tim jahat tidak dapat menyerang Mata-mata sampai Sorcerer mengungkap role aslinya. Jika terungkap pada malam kedua atau berikutnya, persepsi berubah langsung pada malam tersebut; Mata-mata lalu tampil sebagai dirinya, boleh diserang, dan tidak lagi mengikuti chat tim jahat.
 
 ## Damage, Victim, dan kebangkitan
 
@@ -90,6 +92,19 @@ Bayangan tidak dapat mengganti target. Jika host yang ditempeli mati karena fakt
 - Victim tetap mati jika menggunakan pengorbanan normal meskipun tidak ada pemain yang diselamatkan.
 - Dengan buff Althea, pengorbanan pertama digantikan Althea; Victim tetap hidup untuk satu pengorbanan berikutnya.
 - Soulweaver dapat membangkitkan pemain yang mati dengan 0.1 HP. Jika host Althea dibangkitkan, Althea tetap mati.
+
+## Pembaruan aturan v0.15 (mode bermain)
+
+Ringkasan; rincian sebelum → sesudah ada di **Daftar Role → Patch Notes** dan keputusan implementasinya di [ASUMSI.md](ASUMSI.md) bagian E.
+
+- **Survivor:** pasif, lolos dari satu kematian di malam hari (termasuk true damage) dengan HP tersisa 0.1. Buff Althea menambah satu imunitas lagi.
+- **Trait:** tidak bisa membunuh Survivor; bila keduanya ada, saling tahu role sejak awal. Trait yang sudah membunuh berpihak pada Tim Jahat: ikut menang bersama mereka (walau mati), tidak dihitung dalam jumlah Tim Jahat dan tidak menghalangi kemenangan mereka; Tim Baik tetap harus menyingkirkannya. Jatah vote Trait 0 → menu voting dinonaktifkan (sama untuk Myth dan Althea yang sudah menempel).
+- **Cassel:** drain pasif hanya pada pemain ber-HP > 0.3; skill aktif 1× *Pemulihan Massal*: semua pemain hidup lain pulih ke HP maksimal, Cassel pulih 0.1 per pemain tereliminasi.
+- **Dukun:** kutukan dipasang opsional saat menyerang, bisa ditahan lewat *Kutukan Aktif*; bila Dukun gugur kutukannya berlaku sekali lagi lalu berhenti.
+- **Legend:** Legend baru, Legend lain, dan Myth saling mengenal begitu rekrutmen selesai.
+- **Penyihir:** ramuan yang baru dibuat baru siap dipakai di malam berikutnya.
+- **Impostor:** pembunuhan setelah voting opsional; namanya merah bagi semua pemain setelah membunuh.
+- **Penghasut:** pembatalan voting tidak diikuti pemungutan suara ulang — langsung lanjut ke malam.
 
 ## Batas implementasi v0.14.0
 

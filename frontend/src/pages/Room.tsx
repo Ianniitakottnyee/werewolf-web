@@ -64,7 +64,7 @@ export function RoomPage({ code }: { code: string }) {
   if (view.status === 'playing' && view.game) {
     return <Game view={view} act={act} now={now} code={code} offline={offline} maxChat={meta?.limits.chat_max ?? 200} />;
   }
-  if (showResult && result) return <Result result={result} onBack={back} onLeave={leave} busy={busy} />;
+  if (showResult && result) return <Result result={result} mySeat={view.me.seat} onBack={back} onLeave={leave} busy={busy} />;
   if (view.status === 'finished') {
     // hasil sudah ditutup tetapi ruang belum dikembalikan ke lobi: kembalikan sekarang.
     return <Page title="Ruang" back={null}><div className="card center"><p>Permainan selesai.</p><Btn busy={busy} onClick={back}>Kembali ke Lobi</Btn></div></Page>;

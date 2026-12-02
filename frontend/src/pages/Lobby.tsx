@@ -3,9 +3,61 @@ import { copyText } from '../format';
 import { navigate, inviteLink } from '../router';
 import { useMeta } from '../meta';
 import { session } from '../session';
-import type { RoomView, TimerPreset } from '../types';
-import { Avatar, Btn, Confirm, Page, toast } from '../ui';
+import type { Faction, RoleCard, RoomView, TimerPreset } from '../types';
+import { Avatar, Btn, Confirm, FactionBadge, Page, toast } from '../ui';
 import type { ActInput } from '../useRoom';
+
+const FAC_TABS: { key: 'all' | Faction; label: string }[] = [
+  { key: 'all', label: 'Semua' }, { key: 'good', label: 'Tim Baik' }, { key: 'evil', label: 'Tim Jahat' }, { key: 'neutral', label: 'Netral' },
+];
+
+/** Kartu peran: pilih peran yang diinginkan (rahasia). Peluang 90% saat permainan dimulai; pemakaian tak terbatas selama pengembangan. */
+function RoleCardPicker({ card, roles, busy, onPick }: { card: string | null; roles: RoleCard[]; busy: boolean; onPick: (role: string | null) => void }) {
+  const [open, setOpen] = useState(false);
+  const [fac, setFac] = useState<'all' | Faction>('all');
+  const dealable = roles.filter((r) => r.name !== 'Legend');          // Legend hanya didapat lewat rekrutmen Myth
+  const cur = roles.find((r) => r.name === card) ?? null;
+  const list = dealable.filter((r) => fac === 'all' || r.faction === fac);
+  return (
+    <section className="card rolecard">
+      <div className="row between">
+        <h2 className="h2">🃏 Kartu Peran</h2>
+        <span className="tag gold" title="Peluang mendapat peran pilihanmu">90% · tak terbatas</span>
+      </div>
+      <p className="muted small-t">
+        Pilih satu peran yang kamu inginkan. Saat permainan dimulai kamu mendapatkannya dengan peluang 90% (bila perannya belum ada di komposisi,
+        satu peran lain di tim yang sama digantikan). Pilihanmu rahasia dan belum dibatasi jumlah pemakaiannya. Penerawang dan Sorcerer selalu ada.
+      </p>
+      {cur ? (
+        <div className={`rc-current ${cur.faction}`}>
+          <div><b>{cur.name}</b> <FactionBadge faction={cur.faction} label={cur.faction_label} /></div>
+          <p className="small-t">{cur.tagline}</p>
+          <Btn kind="ghost" small busy={busy} onClick={() => onPick(null)}>Lepas kartu</Btn>
+        </div>
+      ) : (
+        <p className="muted">Belum memakai kartu — perannya diacak.</p>
+      )}
+      <button className="linkish" onClick={() => setOpen(!open)} aria-expanded={open}>{open ? 'Tutup pilihan ▲' : (cur ? 'Ganti peran ▼' : 'Pilih peran ▼')}</button>
+      {open && (
+        <>
+          <div className="tabs small" role="tablist">
+            {FAC_TABS.map((t) => (
+              <button key={t.key} role="tab" aria-selected={fac === t.key} className={fac === t.key ? 'on' : ''} onClick={() => setFac(t.key)}>{t.label}</button>
+            ))}
+          </div>
+          <div className="rc-grid" role="radiogroup" aria-label="Pilih peran untuk kartu">
+            {list.map((r) => (
+              <button key={r.name} role="radio" aria-checked={r.name === card} disabled={busy} title={r.tagline}
+                      className={`rc-opt ${r.faction}${r.name === card ? ' on' : ''}`} onClick={() => onPick(r.name)}>
+                {r.name}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
 
 export function Lobby({ view, act, code }: { view: RoomView; act: (b: ActInput) => Promise<RoomView>; code: string }) {
   const { meta } = useMeta();
@@ -83,6 +135,9 @@ export function Lobby({ view, act, code }: { view: RoomView; act: (b: ActInput) 
               </div>
             )}
           </section>
+
+          <RoleCardPicker card={view.me.card ?? null} roles={meta?.roles ?? []} busy={busy === 'card'}
+                          onPick={(role) => run('card', { type: 'card', role })} />
         </div>
 
         <section className="card slots-card">

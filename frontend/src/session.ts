@@ -7,9 +7,22 @@ interface Store {
   last: string | null;
   rooms: Record<string, { token: string; seat: number }>;
   dismissed: Record<string, number>; // kode ruang -> game_no hasil yang sudah ditutup
+  client: string;                    // id acak perangkat ini (untuk riwayat pertandingan; bukan akun)
+  sound: boolean;                    // suara/isyarat audio menyala
 }
 
-const empty = (): Store => ({ name: '', avatar: '', last: null, rooms: {}, dismissed: {} });
+const empty = (): Store => ({ name: '', avatar: '', last: null, rooms: {}, dismissed: {}, client: '', sound: true });
+
+/** Id acak 8-64 karakter huruf/angka/-/_ (sesuai syarat server). */
+function randomId(): string {
+  try {
+    const id = globalThis.crypto?.randomUUID?.();
+    if (id) return id;
+  } catch { /* lanjut ke cadangan */ }
+  let s = '';
+  for (let i = 0; i < 32; i++) s += Math.floor(Math.random() * 16).toString(16);
+  return s;
+}
 let mem: Store | null = null;
 
 function load(): Store {
@@ -48,6 +61,20 @@ export const session = {
     const s = load();
     delete s.rooms[code.toUpperCase()];
     if (s.last === code.toUpperCase()) s.last = null;
+    save();
+  },
+  /** Id perangkat (dibuat sekali, disimpan di peramban). Dikirim saat buat/gabung ruang agar riwayat bisa dibaca kembali. */
+  clientId(): string {
+    const s = load();
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(s.client)) {
+      s.client = randomId();
+      save();
+    }
+    return s.client;
+  },
+  sound: () => load().sound !== false,
+  setSound(on: boolean) {
+    load().sound = on;
     save();
   },
   last: () => load().last,
